@@ -814,7 +814,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
           </div>
           <p class="review-hint" data-i18n="reviewModerationHint">نظرات پس از بررسی مدیر در سایت نمایش داده می‌شوند.</p>
           <button id="reviewSubmit" class="btn primary review-submit" type="submit" data-i18n="reviewSubmit">ارسال نظر</button>
-          <p id="reviewStatus" class="review-status" role="status" aria-live="polite" data-i18n="reviewsUnavailable">ثبت نظرات هنوز به پایگاه داده متصل نشده است.</p>
+          <p id="reviewStatus" class="review-status" role="status" aria-live="polite">ثبت نظرات هنوز به پایگاه داده متصل نشده است.</p>
         </form>
       </div>
       <div class="reviews-panel">
@@ -1841,6 +1841,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     const ratingGroup = $("reviewRating");
     if (ratingGroup) ratingGroup.setAttribute("aria-label", t("reviewRatingLabel"));
     updateReviewRatingUI();
+    renderReviewList(reviewState.items);
 
     updateTimerUI();
     updateDailyPanel();
