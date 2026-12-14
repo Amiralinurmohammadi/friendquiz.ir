@@ -1672,9 +1672,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   function reviewHeaders(extra) {
     const key = String(REVIEW_CONFIG.supabaseAnonKey || "");
+    // Publishable keys are API keys, not user JWTs: send them via apikey only.
     return Object.assign({
       apikey: key,
-      Authorization: "Bearer " + key,
       "Content-Type": "application/json"
     }, extra || {});
   }
