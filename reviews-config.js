@@ -1,0 +1,15 @@
+/*
+ * FriendQuiz public reviews configuration.
+ *
+ * Create a Supabase project, run supabase/reviews.sql in its SQL Editor,
+ * then paste your Project URL and the PUBLIC anon/publishable key below.
+ *
+ * IMPORTANT:
+ * - This file is public. Use only the anon/publishable key.
+ * - NEVER put a service_role or secret key in this file.
+ * - Row Level Security in supabase/reviews.sql protects pending reviews.
+ */
+window.FRIENDQUIZ_REVIEW_CONFIG = {
+  supabaseUrl: "",
+  supabaseAnonKey: ""
+};
