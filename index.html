@@ -617,6 +617,44 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 
 /* The intro screen is active by default; keep its editorial grid. */
 .screen.active.intro{display:grid}
+
+/* User reviews — FriendQuiz */
+.reviews-section{scroll-margin-top:24px}
+.reviews-heading{margin-bottom:18px}
+.reviews-heading p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.reviews-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.reviews-panel{min-width:0;padding:18px;border:1px solid var(--border);border-radius:18px;background:var(--card)}
+.reviews-panel h4{margin:0 0 14px;font-size:17px;color:var(--text)}
+.review-field{display:grid;gap:7px;margin:0 0 13px}
+.review-field label,.review-field-label{font-size:13px;font-weight:800;color:var(--text)}
+.review-field input,.review-field textarea{width:100%;min-width:0;border:1px solid var(--border);border-radius:12px;padding:12px 13px;background:var(--bg);color:var(--text);font:inherit;line-height:1.7;outline:none}
+.review-field input:focus,.review-field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 16%,transparent)}
+.review-field textarea{min-height:112px;resize:vertical}
+.review-field input::placeholder,.review-field textarea::placeholder{color:var(--muted);opacity:.8}
+.review-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.review-star{border:0;background:transparent;color:#c4a8b5;padding:3px 4px;font-size:27px;line-height:1;cursor:pointer;transition:transform .15s,color .15s}
+.review-star:hover{transform:scale(1.12)}
+.review-star.active{color:#f2ad36}
+.review-star:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+.review-hint{margin:10px 0 14px;color:var(--muted);font-size:12px;line-height:1.8}
+.review-submit{width:100%}
+.review-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.review-status{min-height:22px;margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+.review-status.error{color:var(--red)}
+.review-status.success{color:var(--green)}
+.review-list{display:grid;gap:11px}
+.review-empty{padding:18px 12px;border:1px dashed var(--border);border-radius:14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.review-item{padding:14px;border:1px solid var(--border);border-radius:15px;background:var(--bg)}
+.review-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.review-author{font-size:13px;font-weight:900;color:var(--text);overflow-wrap:anywhere}
+.review-item-stars{color:#e6a32e;letter-spacing:1px;font-size:13px;white-space:nowrap}
+.review-item p{margin:9px 0;color:var(--text);font-size:13px;line-height:1.9;overflow-wrap:anywhere;white-space:pre-wrap}
+.review-date{color:var(--muted);font-size:11px}
+.review-summary{display:flex;align-items:center;gap:8px;margin:-5px 0 13px;color:var(--muted);font-size:12px}
+.review-summary strong{color:var(--text);font-size:15px}
+.review-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:680px){.reviews-layout{grid-template-columns:1fr}.reviews-panel{padding:15px}}
+
 </style>
 </head>
 
@@ -715,6 +753,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     <a href="#about-friendquiz">درباره فرند کوییز</a>
     <a href="#how-to-play">روش استفاده</a>
     <a href="#friendquiz-faq">سؤالات متداول</a>
+    <a href="#user-reviews">نظر کاربران</a>
   </nav>
 
   <section id="about-friendquiz" class="seo-content" aria-labelledby="about-title">
@@ -741,6 +780,52 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     <details class="faq-item"><summary>آیا می‌توان زبان آزمون را تغییر داد؟</summary><div class="faq-answer"><p>بله؛ فرند کوییز در حال حاضر از سه زبان فارسی، انگلیسی و آلمانی پشتیبانی می‌کند. برای تغییر زبان، دکمه انتخاب زبان را در نوار بالای صفحه بزنید. سپس زبان موردنظرتان را از پنجره نمایش‌داده‌شده انتخاب کنید. متن‌های اصلی آزمون با زبان انتخابی نمایش داده می‌شوند. هر زمان هم می‌توانید دوباره به این بخش برگردید و زبان را تغییر دهید. این تغییر بدون بارگذاری دوباره صفحه انجام می‌شود.</p></div></details>
     <details class="faq-item"><summary>نتیجه آزمون چه چیزی را نشان می‌دهد؟</summary><div class="faq-answer"><p>در پایان آزمون، تعداد پاسخ‌های درست و امتیاز نهایی شما نمایش داده می‌شود. خلاصه انتخاب‌ها نیز کمک می‌کند پاسخ‌های خود را با جواب درست مقایسه کنید. نتیجه برای گفت‌وگو و سرگرمی میان دوستان طراحی شده است. این امتیاز، شناخت واقعی افراد را به‌طور قطعی اندازه‌گیری نمی‌کند. همچنین آزمون ابزار علمی، روان‌شناختی یا سنجش شخصیت نیست و نباید به‌عنوان ارزیابی تخصصی در نظر گرفته شود.</p></div></details>
   </section>
+
+  <section id="user-reviews" class="seo-content reviews-section" aria-labelledby="reviews-title">
+    <div class="reviews-heading">
+      <h3 id="reviews-title" data-i18n="reviewsTitle">نظر کاربران</h3>
+      <p data-i18n="reviewsSubtitle">تجربه‌ات از فرندکوییز را با دیگران به اشتراک بگذار.</p>
+    </div>
+    <div class="reviews-layout">
+      <div class="reviews-panel">
+        <h4 data-i18n="reviewFormTitle">ثبت تجربه شما</h4>
+        <form id="reviewForm" novalidate>
+          <div class="review-field">
+            <label for="reviewName" data-i18n="reviewNameLabel">نام نمایشی</label>
+            <input id="reviewName" name="name" type="text" minlength="2" maxlength="40" autocomplete="nickname" required data-i18n-placeholder="reviewNamePlaceholder" placeholder="مثلاً دوست فرندکوییز">
+          </div>
+          <div class="review-field">
+            <span class="review-field-label" data-i18n="reviewRatingLabel">امتیاز شما</span>
+            <div id="reviewRating" class="review-rating" role="group" aria-label="امتیاز شما">
+              <button class="review-star active" type="button" data-rating="1" data-i18n-label="reviewStar1" aria-pressed="false">★</button>
+              <button class="review-star active" type="button" data-rating="2" data-i18n-label="reviewStar2" aria-pressed="false">★</button>
+              <button class="review-star active" type="button" data-rating="3" data-i18n-label="reviewStar3" aria-pressed="false">★</button>
+              <button class="review-star active" type="button" data-rating="4" data-i18n-label="reviewStar4" aria-pressed="false">★</button>
+              <button class="review-star active" type="button" data-rating="5" data-i18n-label="reviewStar5" aria-pressed="true">★</button>
+            </div>
+          </div>
+          <div class="review-field">
+            <label for="reviewComment" data-i18n="reviewCommentLabel">نظر شما</label>
+            <textarea id="reviewComment" name="comment" minlength="10" maxlength="500" required data-i18n-placeholder="reviewCommentPlaceholder" placeholder="تجربه‌ات را بنویس..."></textarea>
+          </div>
+          <div class="review-honeypot" aria-hidden="true">
+            <label for="reviewWebsite">Website</label>
+            <input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="review-hint" data-i18n="reviewModerationHint">نظرات پس از بررسی مدیر در سایت نمایش داده می‌شوند.</p>
+          <button id="reviewSubmit" class="btn primary review-submit" type="submit" data-i18n="reviewSubmit">ارسال نظر</button>
+          <p id="reviewStatus" class="review-status" role="status" aria-live="polite" data-i18n="reviewsUnavailable">ثبت نظرات هنوز به پایگاه داده متصل نشده است.</p>
+        </form>
+      </div>
+      <div class="reviews-panel">
+        <h4 data-i18n="reviewsListTitle">تجربه کاربران</h4>
+        <div id="reviewSummary" class="review-summary" hidden></div>
+        <div id="reviewList" class="review-list" aria-live="polite">
+          <div class="review-empty" data-i18n="reviewsUnavailable">ثبت نظرات هنوز به پایگاه داده متصل نشده است.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div></main>
 
 <div id="toast" class="toast" role="status"></div>
@@ -753,6 +838,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     <div id="langList" class="lang-list"></div>
   </div>
 </div>
+<script src="/reviews-config.js"></script>
 <script>
 (() => {
   "use strict";
@@ -865,7 +951,32 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       m40: "🙂 بد نبود، ولی هنوز جای یاد گرفتن هست.",
       m20: "😅 اوه! بهتره بیشتر با دوستت وقت بگذرانی.",
       m0: "🥲 دوستت را اصلاً نمی‌شناسی! وقتشه یه قهوه با هم بخورید ☕",
-      footer: "برای دریافت کوییز اختصاصی خودت، در تلگرام به این آیدی پیام بده:"
+            reviewsTitle: "نظر کاربران",
+      reviewsSubtitle: "تجربه‌ات از فرندکوییز را با دیگران به اشتراک بگذار.",
+      reviewFormTitle: "ثبت تجربه شما",
+      reviewNameLabel: "نام نمایشی",
+      reviewNamePlaceholder: "مثلاً دوست فرندکوییز",
+      reviewRatingLabel: "امتیاز شما",
+      reviewStar1: "۱ ستاره",
+      reviewStar2: "۲ ستاره",
+      reviewStar3: "۳ ستاره",
+      reviewStar4: "۴ ستاره",
+      reviewStar5: "۵ ستاره",
+      reviewCommentLabel: "نظر شما",
+      reviewCommentPlaceholder: "تجربه‌ات را بنویس...",
+      reviewModerationHint: "برای حفظ کیفیت، نظرات پس از بررسی مدیر در سایت نمایش داده می‌شوند.",
+      reviewSubmit: "ارسال نظر",
+      reviewsListTitle: "تجربه کاربران",
+      reviewsUnavailable: "ثبت و نمایش عمومی نظرات هنوز به پایگاه داده متصل نشده است.",
+      reviewsLoading: "در حال دریافت نظرات...",
+      reviewsEmpty: "هنوز نظری منتشر نشده است. اولین نفر باش!",
+      reviewsLoadError: "دریافت نظرات ممکن نشد. لطفاً بعداً دوباره تلاش کن.",
+      reviewInvalid: "نام باید حداقل ۲ و نظر باید حداقل ۱۰ نویسه داشته باشد.",
+      reviewSending: "در حال ارسال نظر...",
+      reviewSubmitted: "نظر شما دریافت شد و پس از بررسی مدیر منتشر می‌شود.",
+      reviewSendError: "ارسال نظر انجام نشد. لطفاً کمی بعد دوباره تلاش کن.",
+      reviewCountLabel: "نظر منتشرشده",
+footer: "برای دریافت کوییز اختصاصی خودت، در تلگرام به این آیدی پیام بده:"
     },
     en: {
       title: "Friend Interest Quiz",
@@ -910,7 +1021,32 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       m40: "🙂 Not bad, but there's still more to learn.",
       m20: "😅 Oops! Time to hang out with your friend more.",
       m0: "🥲 You hardly know your friend! Time for a coffee together ☕",
-      footer: "Want your own custom quiz? Message me on Telegram:"
+            reviewsTitle: "Community reviews",
+      reviewsSubtitle: "Share your experience with FriendQuiz.",
+      reviewFormTitle: "Leave a review",
+      reviewNameLabel: "Display name",
+      reviewNamePlaceholder: "e.g. FriendQuiz user",
+      reviewRatingLabel: "Your rating",
+      reviewStar1: "1 star",
+      reviewStar2: "2 stars",
+      reviewStar3: "3 stars",
+      reviewStar4: "4 stars",
+      reviewStar5: "5 stars",
+      reviewCommentLabel: "Your review",
+      reviewCommentPlaceholder: "Tell us about your experience...",
+      reviewModerationHint: "Reviews appear publicly after moderation.",
+      reviewSubmit: "Submit review",
+      reviewsListTitle: "What users say",
+      reviewsUnavailable: "Public reviews are not connected to a database yet.",
+      reviewsLoading: "Loading reviews...",
+      reviewsEmpty: "No reviews have been published yet. Be the first!",
+      reviewsLoadError: "Could not load reviews. Please try again later.",
+      reviewInvalid: "Your name must be at least 2 characters and your review at least 10.",
+      reviewSending: "Submitting your review...",
+      reviewSubmitted: "Your review was received and will appear after moderation.",
+      reviewSendError: "Your review could not be submitted. Please try again shortly.",
+      reviewCountLabel: "published reviews",
+footer: "Want your own custom quiz? Message me on Telegram:"
     },
     de: {
       title: "Freundes-Interessen-Quiz",
@@ -955,7 +1091,32 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       m40: "🙂 Nicht schlecht, aber es gibt noch einiges zu lernen.",
       m20: "😅 Ups! Zeit, mehr mit deinem Freund zu unternehmen.",
       m0: "🥲 Du kennst deinen Freund kaum! Zeit für einen gemeinsamen Kaffee ☕",
-      footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
+            reviewsTitle: "Bewertungen der Nutzer",
+      reviewsSubtitle: "Teile deine Erfahrungen mit FriendQuiz.",
+      reviewFormTitle: "Bewertung abgeben",
+      reviewNameLabel: "Anzeigename",
+      reviewNamePlaceholder: "z. B. FriendQuiz-Nutzer",
+      reviewRatingLabel: "Deine Bewertung",
+      reviewStar1: "1 Stern",
+      reviewStar2: "2 Sterne",
+      reviewStar3: "3 Sterne",
+      reviewStar4: "4 Sterne",
+      reviewStar5: "5 Sterne",
+      reviewCommentLabel: "Dein Kommentar",
+      reviewCommentPlaceholder: "Wie war deine Erfahrung?",
+      reviewModerationHint: "Bewertungen werden erst nach Prüfung öffentlich angezeigt.",
+      reviewSubmit: "Bewertung senden",
+      reviewsListTitle: "Erfahrungen der Nutzer",
+      reviewsUnavailable: "Öffentliche Bewertungen sind noch nicht mit einer Datenbank verbunden.",
+      reviewsLoading: "Bewertungen werden geladen...",
+      reviewsEmpty: "Noch keine Bewertungen veröffentlicht. Sei die erste Person!",
+      reviewsLoadError: "Bewertungen konnten nicht geladen werden. Bitte später erneut versuchen.",
+      reviewInvalid: "Der Name muss mindestens 2 Zeichen und der Kommentar mindestens 10 Zeichen enthalten.",
+      reviewSending: "Bewertung wird gesendet...",
+      reviewSubmitted: "Deine Bewertung wurde empfangen und nach Prüfung veröffentlicht.",
+      reviewSendError: "Die Bewertung konnte nicht gesendet werden. Bitte später erneut versuchen.",
+      reviewCountLabel: "veröffentlichte Bewertungen",
+footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     }
   };
 
@@ -1486,6 +1647,178 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   }
 
   // ------------------------------------------------------------------
+  // Community reviews / نظر کاربران
+  // ------------------------------------------------------------------
+  const REVIEW_CONFIG = window.FRIENDQUIZ_REVIEW_CONFIG || {};
+  const REVIEW_TABLE = "friendquiz_reviews";
+  const reviewState = { rating: 5, sending: false, items: [] };
+
+  function reviewsConfigured() {
+    try {
+      const endpoint = new URL(String(REVIEW_CONFIG.supabaseUrl || ""));
+      return endpoint.protocol === "https:" &&
+        !!endpoint.hostname &&
+        typeof REVIEW_CONFIG.supabaseAnonKey === "string" &&
+        REVIEW_CONFIG.supabaseAnonKey.trim().length > 20;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function reviewEndpoint(query) {
+    const base = String(REVIEW_CONFIG.supabaseUrl || "").replace(/\/+$/, "");
+    return base + "/rest/v1/" + REVIEW_TABLE + query;
+  }
+
+  function reviewHeaders(extra) {
+    const key = String(REVIEW_CONFIG.supabaseAnonKey || "");
+    return Object.assign({
+      apikey: key,
+      Authorization: "Bearer " + key,
+      "Content-Type": "application/json"
+    }, extra || {});
+  }
+
+  function setReviewStatus(message, kind) {
+    const node = $("reviewStatus");
+    if (!node) return;
+    node.textContent = message;
+    node.className = "review-status" + (kind ? " " + kind : "");
+  }
+
+  function updateReviewRatingUI() {
+    const group = $("reviewRating");
+    if (!group) return;
+    group.querySelectorAll("[data-rating]").forEach((button) => {
+      const value = Number(button.dataset.rating);
+      button.classList.toggle("active", value <= reviewState.rating);
+      button.setAttribute("aria-pressed", value === reviewState.rating ? "true" : "false");
+    });
+  }
+
+  function formatReviewDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const locale = state.lang === "fa" ? "fa-IR" : state.lang === "de" ? "de-DE" : "en-US";
+    try { return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date); }
+    catch (e) { return date.toLocaleDateString(); }
+  }
+
+  function renderReviewList(items) {
+    const list = $("reviewList");
+    const summary = $("reviewSummary");
+    if (!list || !summary) return;
+    list.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement("div");
+      empty.className = "review-empty";
+      empty.textContent = reviewsConfigured() ? t("reviewsEmpty") : t("reviewsUnavailable");
+      list.appendChild(empty);
+      summary.hidden = true;
+      return;
+    }
+    const average = items.reduce((sum, item) => sum + Number(item.rating || 0), 0) / items.length;
+    summary.hidden = false;
+    const score = document.createElement("strong");
+    score.textContent = average.toFixed(1) + " ★";
+    const count = document.createElement("span");
+    count.textContent = items.length.toLocaleString(state.lang === "fa" ? "fa-IR" : state.lang) + " " + t("reviewCountLabel");
+    summary.replaceChildren(score, count);
+
+    items.forEach((review) => {
+      const article = document.createElement("article");
+      article.className = "review-item";
+      const head = document.createElement("div");
+      head.className = "review-item-head";
+      const author = document.createElement("strong");
+      author.className = "review-author";
+      author.textContent = review.name || "FriendQuiz user";
+      const stars = document.createElement("span");
+      stars.className = "review-item-stars";
+      const rating = Math.max(0, Math.min(5, Number(review.rating) || 0));
+      stars.setAttribute("aria-label", String(rating) + "/5");
+      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+      head.append(author, stars);
+      const comment = document.createElement("p");
+      comment.textContent = review.comment || "";
+      const date = document.createElement("time");
+      date.className = "review-date";
+      date.dateTime = review.created_at || "";
+      date.textContent = formatReviewDate(review.created_at);
+      article.append(head, comment, date);
+      list.appendChild(article);
+    });
+  }
+
+  async function loadReviews() {
+    const submit = $("reviewSubmit");
+    if (!reviewsConfigured()) {
+      if (submit) submit.disabled = true;
+      setReviewStatus(t("reviewsUnavailable"), "");
+      renderReviewList([]);
+      return;
+    }
+    if (submit) submit.disabled = false;
+    setReviewStatus(t("reviewsLoading"), "");
+    try {
+      const query = "?select=id,name,rating,comment,created_at&status=eq.approved&order=created_at.desc&limit=8";
+      const response = await fetch(reviewEndpoint(query), {
+        method: "GET",
+        headers: reviewHeaders({ Accept: "application/json" })
+      });
+      if (!response.ok) throw new Error("Reviews request failed: " + response.status);
+      const items = await response.json();
+      reviewState.items = Array.isArray(items) ? items : [];
+      renderReviewList(reviewState.items);
+      setReviewStatus("", "");
+    } catch (error) {
+      console.error("FriendQuiz reviews:", error);
+      renderReviewList([]);
+      setReviewStatus(t("reviewsLoadError"), "error");
+    }
+  }
+
+  async function submitReview(event) {
+    event.preventDefault();
+    if (reviewState.sending) return;
+    if (!reviewsConfigured()) {
+      setReviewStatus(t("reviewsUnavailable"), "error");
+      return;
+    }
+    if ($("reviewWebsite").value.trim()) return;
+    const name = $("reviewName").value.trim();
+    const comment = $("reviewComment").value.trim();
+    if (name.length < 2 || name.length > 40 || comment.length < 10 || comment.length > 500) {
+      setReviewStatus(t("reviewInvalid"), "error");
+      return;
+    }
+    reviewState.sending = true;
+    $("reviewSubmit").disabled = true;
+    setReviewStatus(t("reviewSending"), "");
+    try {
+      const response = await fetch(reviewEndpoint(""), {
+        method: "POST",
+        headers: reviewHeaders({ Prefer: "return=minimal" }),
+        body: JSON.stringify({ name, rating: reviewState.rating, comment })
+      });
+      if (!response.ok) {
+        const detail = await response.text().catch(() => "");
+        throw new Error("Review submission failed: " + response.status + " " + detail.slice(0, 180));
+      }
+      $("reviewForm").reset();
+      reviewState.rating = 5;
+      updateReviewRatingUI();
+      setReviewStatus(t("reviewSubmitted"), "success");
+    } catch (error) {
+      console.error("FriendQuiz review submission:", error);
+      setReviewStatus(t("reviewSendError"), "error");
+    } finally {
+      reviewState.sending = false;
+      $("reviewSubmit").disabled = false;
+    }
+  }
+
+  // ------------------------------------------------------------------
   // Static texts / متن‌های ثابت / Feste Texte
   // ------------------------------------------------------------------
 
@@ -1502,6 +1835,12 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       el.setAttribute("aria-label", label);
       el.title = label;
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+    const ratingGroup = $("reviewRating");
+    if (ratingGroup) ratingGroup.setAttribute("aria-label", t("reviewRatingLabel"));
+    updateReviewRatingUI();
 
     updateTimerUI();
     updateDailyPanel();
@@ -1581,6 +1920,13 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   $("downloadCertificateBtn").addEventListener("click", downloadCertificate);
   $("shareCertificateBtn").addEventListener("click", shareCertificate);
   $("restartBtn").addEventListener("click", startQuiz);
+  $("reviewForm").addEventListener("submit", submitReview);
+  $("reviewRating").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-rating]");
+    if (!button) return;
+    reviewState.rating = Math.max(1, Math.min(5, Number(button.dataset.rating) || 5));
+    updateReviewRatingUI();
+  });
 
   $("themeBtn").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
@@ -1646,6 +1992,8 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   renderTexts();
   updateDailyPanel();
   updateSoundBtn();
+  updateReviewRatingUI();
+  loadReviews();
 
   if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
 
