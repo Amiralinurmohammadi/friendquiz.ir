@@ -3,9 +3,9 @@
   const LANG_KEY = "friendQuizLang";
   const DONE_PREFIX = "friendQuiz365ActivityDone:";
   const COPY = {
-    fa:{eyebrow:"پیشنهاد روزانه فرندکوییز",heading:"هر روز یک کار تازه با دوست یا خانواده",intro:"در هر روز سال یک کار کوچک و متفاوت با دوست یا خانواده انجام دهید. این ۳۶۵ پیشنهاد هر سال با همان ترتیب تکرار می‌شوند.",day:"روز {day} از ۳۶۵",today:"کار امروز",mark:"انجامش دادم ✓",doneButton:"امروز انجام شد ✓",pending:"بعد از انجام این کار، می‌توانی آن را علامت بزنی.",done:"آفرین! امروز برای باهم‌بودن وقت گذاشتی.",loadError:"پیشنهاد امروز بارگذاری نشد. صفحه را دوباره بارگذاری کنید.",share:"پیشنهاد امروز FriendQuiz:",shareButton:"اشتراک‌گذاری",copied:"متن پیشنهاد کپی شد.",shareFailed:"اشتراک‌گذاری انجام نشد."},
-    en:{eyebrow:"FriendQuiz daily idea",heading:"One small thing together, every day",intro:"Try one different activity with a friend or family member each day. The same 365 ideas return in the same order every Persian year.",day:"Day {day} of 365",today:"Today's idea",mark:"Mark as done ✓",doneButton:"Done for today ✓",pending:"Mark it when you have completed today's activity.",done:"Nice! You made time to connect today.",loadError:"Today's activity could not be loaded. Please reload the page.",share:"Today's FriendQuiz idea:",shareButton:"Share",copied:"Activity copied.",shareFailed:"Sharing was unavailable."},
-    de:{eyebrow:"Tägliche Idee von FriendQuiz",heading:"Jeden Tag eine gemeinsame Aktivität",intro:"Macht jeden Tag eine andere kleine Aktivität mit Freunden oder Familie. Dieselben 365 Ideen wiederholen sich jedes persische Jahr in derselben Reihenfolge.",day:"Tag {day} von 365",today:"Heutige Idee",mark:"Erledigt ✓",doneButton:"Heute erledigt ✓",pending:"Markiere die Idee, sobald ihr sie umgesetzt habt.",done:"Sehr schön! Ihr habt euch heute Zeit füreinander genommen.",loadError:"Die heutige Idee konnte nicht geladen werden. Bitte lade die Seite neu.",share:"Heutige FriendQuiz-Idee:",shareButton:"Teilen",copied:"Idee kopiert.",shareFailed:"Teilen war nicht möglich."}
+    fa:{eyebrow:"پیشنهاد روزانه فرندکوییز",heading:"هر روز یک کار تازه با دوست یا خانواده",intro:"در هر روز سال یک کار کوچک و متفاوت با دوست یا خانواده انجام دهید. این ۳۶۵ پیشنهاد هر سال با همان ترتیب تکرار می‌شوند.",day:"روز {day} از ۳۶۵",today:"کار امروز",mark:"انجامش دادم ✓",doneButton:"امروز انجام شد ✓",pending:"بعد از انجام این کار، می‌توانی آن را علامت بزنی.",done:"آفرین! امروز برای باهم‌بودن وقت گذاشتی.",loadError:"پیشنهاد امروز بارگذاری نشد. صفحه را دوباره بارگذاری کنید.",share:"پیشنهاد امروز FriendQuiz:",shareButton:"اشتراک‌گذاری",shared:"پنجره اشتراک‌گذاری باز شد.",copied:"متن فعالیت کپی شد؛ می‌توانی آن را ارسال کنی.",shareCancelled:"اشتراک‌گذاری لغو شد.",shareFailed:"نه اشتراک‌گذاری ممکن شد و نه کپی متن. مجوز مرورگر را بررسی کن."},
+    en:{eyebrow:"FriendQuiz daily idea",heading:"One small thing together, every day",intro:"Try one different activity with a friend or family member each day. The same 365 ideas return in the same order every Persian year.",day:"Day {day} of 365",today:"Today's idea",mark:"Mark as done ✓",doneButton:"Done for today ✓",pending:"Mark it when you have completed today's activity.",done:"Nice! You made time to connect today.",loadError:"Today's activity could not be loaded. Please reload the page.",share:"Today's FriendQuiz idea:",shareButton:"Share",shared:"Share menu opened.",copied:"Activity copied. You can paste it into a message.",shareCancelled:"Sharing was cancelled.",shareFailed:"Sharing and copying were unavailable. Check your browser permissions."},
+    de:{eyebrow:"Tägliche Idee von FriendQuiz",heading:"Jeden Tag eine gemeinsame Aktivität",intro:"Macht jeden Tag eine andere kleine Aktivität mit Freunden oder Familie. Dieselben 365 Ideen wiederholen sich jedes persische Jahr in derselben Reihenfolge.",day:"Tag {day} von 365",today:"Heutige Idee",mark:"Erledigt ✓",doneButton:"Heute erledigt ✓",pending:"Markiere die Idee, sobald ihr sie umgesetzt habt.",done:"Sehr schön! Ihr habt euch heute Zeit füreinander genommen.",loadError:"Die heutige Idee konnte nicht geladen werden. Bitte lade die Seite neu.",share:"Heutige FriendQuiz-Idee:",shareButton:"Teilen",shared:"Das Teilen-Menü wurde geöffnet.",copied:"Idee kopiert. Du kannst sie jetzt in eine Nachricht einfügen.",shareCancelled:"Teilen wurde abgebrochen.",shareFailed:"Teilen und Kopieren waren nicht möglich. Prüfe die Browserberechtigungen."}
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
@@ -55,17 +55,62 @@
     try{localStorage.setItem(DONE_PREFIX+key(p),"done");}catch(e){}
     render();
   }
+  async function copyActivityText(message){
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(message);
+        return true;
+      }
+    }catch(error){}
+    let field=null;
+    try{
+      field=document.createElement("textarea");
+      field.value=message;
+      field.setAttribute("readonly","");
+      field.style.position="fixed";
+      field.style.top="-1000px";
+      field.style.left="-1000px";
+      field.style.opacity="0";
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0,field.value.length);
+      return document.execCommand("copy");
+    }catch(error){
+      return false;
+    }finally{
+      if(field&&field.parentNode)field.parentNode.removeChild(field);
+    }
+  }
+
   async function share(){
     if(!data)return;
+    const button=$("activityShareBtn");
+    const status=$("dailyActivityStatus");
     const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
     const date=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);
     const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\nhttps://friendquiz.ir/";
+    button.disabled=true;
     try{
-      if(navigator.share){await navigator.share({text:message});return;}
-      await navigator.clipboard.writeText(message);
-      $("dailyActivityStatus").textContent=t("copied");
-    }catch(e){if(e&&e.name==="AbortError")return;$("dailyActivityStatus").textContent=t("shareFailed");}
+      if(typeof navigator.share==="function"){
+        try{
+          await navigator.share({title:"FriendQuiz",text:message});
+          status.textContent=t("shared");
+          return;
+        }catch(error){
+          if(error&&error.name==="AbortError"){
+            status.textContent=t("shareCancelled");
+            return;
+          }
+          // If the native share sheet fails, continue with copy as a fallback.
+        }
+      }
+      const copied=await copyActivityText(message);
+      status.textContent=t(copied?"copied":"shareFailed");
+    }finally{
+      button.disabled=false;
+    }
   }
   async function load(){
     try{
