@@ -765,6 +765,9 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
 .credential-card h3{position:relative;margin:0 0 6px;color:var(--credential-deep);font-size:19px;font-weight:900}
 .reviews-panel h3{margin:0 0 14px;font-size:17px;color:var(--text)}
 
+
+.game-card-title{display:block;margin:0;font-size:17px;font-weight:900;line-height:1.5}
+@media(max-width:600px){.game-card-title{font-size:16px}}
 </style>
 </head>
 
@@ -888,7 +891,7 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
         <span class="game-card-icon coin-emblem" aria-hidden="true"><span>FQ</span></span>
         <span class="game-card-copy">
           <span class="game-card-status available" data-i18n="gameAvailable">قابل بازی</span>
-          <strong class="game-card-title" data-i18n="friendCoinTitle">کوین دوستی</strong>
+          <h3 class="game-card-title" data-i18n="friendCoinTitle">کوین دوستی</h3>
           <span class="game-card-description" data-i18n="friendCoinDescription">با هر لمس سکه، یک FQ Coin مجازی جمع کن.</span>
           <span class="game-card-cta" data-i18n="gamePlayNow">ورود به بازی <span aria-hidden="true">←</span></span>
         </span>
@@ -897,7 +900,7 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
         <span class="game-card-icon board-emblem" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <span class="game-card-copy">
           <span class="game-card-status soon" data-i18n="gameComingSoon">به‌زودی</span>
-          <strong class="game-card-title" data-i18n="snakesLaddersTitle">مار و پله</strong>
+          <strong class="game-card-title" data-i18n="snakesLaddersTitle">مار و پله</h3>
           <span class="game-card-description" data-i18n="snakesLaddersDescription">یک بازی رومیزی کلاسیک برای رقابت دوستانه.</span>
         </span>
       </article>
@@ -919,11 +922,11 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
   </nav>
 
   <section id="about-friendquiz" class="seo-content" aria-labelledby="about-title">
-    <h2 id="about-title" data-i18n="aboutTitle"></h2><p data-i18n="aboutText1"></p><p data-i18n="aboutText2"></p>
+    <h2 id="about-title" data-i18n="aboutTitle">فرند کوییز چیست؟</h2><p data-i18n="aboutText1"></p><p data-i18n="aboutText2"></p>
   </section>
 
   <section id="how-to-play" class="seo-content" aria-labelledby="how-title">
-    <h2 id="how-title" data-i18n="howTitle"></h2>
+    <h2 id="how-title" data-i18n="howTitle">چطور از آزمون شناخت دوستان استفاده کنیم؟</h2>
     <ol><li data-i18n="howStep1"></li><li data-i18n="howStep2"></li><li data-i18n="howStep3"></li><li data-i18n="howStep4"></li></ol>
     <p data-i18n="howText"></p>
   </section>
@@ -968,7 +971,7 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
   </section>
 
   <section id="friendquiz-faq" class="seo-content" aria-labelledby="faq-title">
-    <h2 id="faq-title" data-i18n="faqTitle"></h2>
+    <h2 id="faq-title" data-i18n="faqTitle">سؤالات متداول فرند کوییز</h2>
     <details class="faq-item"><summary data-i18n="faq1Question"></summary><div class="faq-answer"><p data-i18n="faq1Answer"></p></div></details>
     <details class="faq-item"><summary data-i18n="faq2Question"></summary><div class="faq-answer"><p data-i18n="faq2Answer"></p></div></details>
     <details class="faq-item"><summary data-i18n="faq3Question"></summary><div class="faq-answer"><p data-i18n="faq3Answer"></p></div></details>
