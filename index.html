@@ -33,8 +33,17 @@
   "name": "FriendQuiz",
   "alternateName": "فرند کوییز",
   "url": "https://friendquiz.ir/",
-  "inLanguage": ["fa", "en", "de"],
-  "description": "آزمون رایگان شناخت دوستان و دریافت مدرک افتخاری دوستی با پشتیبانی از فارسی، انگلیسی و آلمانی."
+  "inLanguage": [
+    "fa",
+    "en",
+    "de"
+  ],
+  "description": "آزمون رایگان شناخت دوستان و دریافت مدرک افتخاری دوستی با پشتیبانی از فارسی، انگلیسی و آلمانی.",
+  "hasPart": {
+    "@type": "WebPage",
+    "name": "Friend Coin | FriendQuiz",
+    "url": "https://friendquiz.ir/games/friend-coin/"
+  }
 }
 </script>
 
@@ -750,6 +759,12 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
 .card,.reviews-panel{backdrop-filter:none}
 @media(prefers-reduced-motion:reduce){.game-card,.game-card-cta span{transition:none!important}}
 
+
+/* Semantic heading hierarchy for informational sections and cards */
+.seo-content h2{margin:0 0 10px;color:var(--text);font-size:21px;font-weight:900;line-height:1.5}
+.credential-card h3{position:relative;margin:0 0 6px;color:var(--credential-deep);font-size:19px;font-weight:900}
+.reviews-panel h3{margin:0 0 14px;font-size:17px;color:var(--text)}
+
 </style>
 </head>
 
@@ -904,11 +919,11 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
   </nav>
 
   <section id="about-friendquiz" class="seo-content" aria-labelledby="about-title">
-    <h3 id="about-title" data-i18n="aboutTitle"></h3><p data-i18n="aboutText1"></p><p data-i18n="aboutText2"></p>
+    <h2 id="about-title" data-i18n="aboutTitle"></h2><p data-i18n="aboutText1"></p><p data-i18n="aboutText2"></p>
   </section>
 
   <section id="how-to-play" class="seo-content" aria-labelledby="how-title">
-    <h3 id="how-title" data-i18n="howTitle"></h3>
+    <h2 id="how-title" data-i18n="howTitle"></h2>
     <ol><li data-i18n="howStep1"></li><li data-i18n="howStep2"></li><li data-i18n="howStep3"></li><li data-i18n="howStep4"></li></ol>
     <p data-i18n="howText"></p>
   </section>
@@ -916,35 +931,35 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
   <section id="friendship-certificates" class="seo-content credentials-section" aria-labelledby="credentials-title">
     <div class="credentials-heading">
       <span class="credentials-kicker" data-i18n="credentialKicker">FRIENDQUIZ · FRIENDSHIP AWARDS</span>
-      <h3 id="credentials-title" data-i18n="credentialsTitle">مدارک افتخاری دوستی</h3>
+      <h2 id="credentials-title" data-i18n="credentialsTitle">مدارک افتخاری دوستی</h2>
       <p data-i18n="credentialsIntro">با توجه به امتیاز آزمون، یکی از عنوان‌های افتخاری دوستی را دریافت کن.</p>
     </div>
     <div class="credential-grid">
       <article class="credential-card credential-diploma">
         <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
         <div class="credential-seal" aria-hidden="true">I</div>
-        <h4 data-i18n="credentialDiploma">دیپلم دوستی</h4>
+        <h3 data-i18n="credentialDiploma">دیپلم دوستی</h4>
         <span class="credential-range" data-i18n="credentialDiplomaBand">۱۰ تا ۲۰ از ۱۰۰</span>
         <p data-i18n="credentialDiplomaDesc">شروع مسیر شناخت دقیق‌تر دوستت.</p>
       </article>
       <article class="credential-card credential-bachelor">
         <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
         <div class="credential-seal" aria-hidden="true">II</div>
-        <h4 data-i18n="credentialBachelor">لیسانس دوستی</h4>
+        <h3 data-i18n="credentialBachelor">لیسانس دوستی</h4>
         <span class="credential-range" data-i18n="credentialBachelorBand">۳۰ تا ۴۰ از ۱۰۰</span>
         <p data-i18n="credentialBachelorDesc">شناخت خوب و قابل‌توجه از سلیقه‌های دوستت.</p>
       </article>
       <article class="credential-card credential-master">
         <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
         <div class="credential-seal" aria-hidden="true">MSc</div>
-        <h4 data-i18n="credentialMaster">فوق‌لیسانس دوستی</h4>
+        <h3 data-i18n="credentialMaster">فوق‌لیسانس دوستی</h4>
         <span class="credential-range" data-i18n="credentialMasterBand">۵۰ تا ۷۰ از ۱۰۰</span>
         <p data-i18n="credentialMasterDesc">آشنایی قوی با علایق و انتخاب‌های دوستت.</p>
       </article>
       <article class="credential-card credential-phd">
         <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
         <div class="credential-seal" aria-hidden="true">PhD</div>
-        <h4 data-i18n="credentialPhd">PHD دوستی</h4>
+        <h3 data-i18n="credentialPhd">PHD دوستی</h4>
         <span class="credential-range" data-i18n="credentialPhdBand">۸۰ تا ۱۰۰ از ۱۰۰</span>
         <p data-i18n="credentialPhdDesc">سطح عالی شناخت از دوستت؛ آفرین!</p>
       </article>
@@ -953,7 +968,7 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
   </section>
 
   <section id="friendquiz-faq" class="seo-content" aria-labelledby="faq-title">
-    <h3 id="faq-title" data-i18n="faqTitle"></h3>
+    <h2 id="faq-title" data-i18n="faqTitle"></h2>
     <details class="faq-item"><summary data-i18n="faq1Question"></summary><div class="faq-answer"><p data-i18n="faq1Answer"></p></div></details>
     <details class="faq-item"><summary data-i18n="faq2Question"></summary><div class="faq-answer"><p data-i18n="faq2Answer"></p></div></details>
     <details class="faq-item"><summary data-i18n="faq3Question"></summary><div class="faq-answer"><p data-i18n="faq3Answer"></p></div></details>
@@ -962,12 +977,12 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
 
   <section id="user-reviews" class="seo-content reviews-section" aria-labelledby="reviews-title" data-i18n-label="reviewsSectionLabel">
     <div class="reviews-heading">
-      <h3 id="reviews-title" data-i18n="reviewsTitle">نظر کاربران</h3>
+      <h2 id="reviews-title" data-i18n="reviewsTitle">نظر کاربران</h2>
       <p data-i18n="reviewsSubtitle">تجربه‌ات از فرندکوییز را با دیگران به اشتراک بگذار.</p>
     </div>
     <div class="reviews-layout">
       <div class="reviews-panel">
-        <h4 data-i18n="reviewFormTitle">ثبت تجربه شما</h4>
+        <h3 data-i18n="reviewFormTitle">ثبت تجربه شما</h4>
         <form id="reviewForm" novalidate aria-label="فرم ثبت نظر" data-i18n-label="reviewFormLabel">
           <div class="review-field">
             <label for="reviewName" data-i18n="reviewNameLabel">نام نمایشی</label>
@@ -997,7 +1012,7 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
         </form>
       </div>
       <div class="reviews-panel">
-        <h4 data-i18n="reviewsListTitle">تجربه کاربران</h4>
+        <h3 data-i18n="reviewsListTitle">تجربه کاربران</h4>
         <div id="reviewSummary" class="review-summary" hidden></div>
         <div id="reviewList" class="review-list" aria-live="polite">
           <div class="review-empty" data-i18n="reviewsUnavailable">ثبت نظرات هنوز به پایگاه داده متصل نشده است.</div>
