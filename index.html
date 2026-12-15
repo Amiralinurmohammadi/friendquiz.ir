@@ -2400,6 +2400,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
         schema.name = t("title");
         schema.description = t("pageDescription");
         schema.inLanguage = state.lang;
+        if (schema.hasPart && typeof schema.hasPart === "object") {
+          schema.hasPart.name = t("friendCoinTitle") + " | FriendQuiz";
+        }
         schemaNode.textContent = JSON.stringify(schema);
       } catch (error) {
         console.warn("FriendQuiz structured data could not be localised:", error);
