@@ -1,0 +1,22 @@
+/* FriendQuiz 365-day daily activity card */
+.daily-activity{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;min-height:300px;padding:27px;color:#fff3f8;background:var(--panel-strong);border:1px solid rgba(255,255,255,.08);border-radius:21px;text-align:start;box-shadow:none}
+.daily-activity:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;inset-inline-end:-105px;top:-115px;border:1px solid rgba(255,255,255,.10);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.018)}
+.activity-header{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.activity-overline{display:block;color:#f4b4cd;font-size:11px;font-weight:900;margin-bottom:8px}
+.activity-header h3{margin:0;max-width:290px;font-size:20px;line-height:1.55;font-weight:900}
+.activity-count{flex:none;padding:6px 9px;border-radius:8px;background:#f9dce8;color:#542039;font-size:11px;font-weight:900;white-space:nowrap}
+.activity-intro{position:relative;max-width:430px;margin:12px 0 16px;color:rgba(255,243,248,.72);font-size:12px;line-height:1.95}
+.activity-suggestion{padding:15px 16px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.055)}
+.activity-label{display:inline-block;color:#f4b4cd;font-size:11px;font-weight:900;margin-bottom:8px}
+.activity-suggestion p{margin:0;color:#fff7fa;font-size:15px;font-weight:850;line-height:2}
+.activity-date{margin-top:13px;color:rgba(255,243,248,.67);font-size:11px;font-weight:750}
+.activity-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
+.activity-done,.activity-share{min-height:42px;padding:9px 13px;border:1px solid transparent;border-radius:10px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:background .16s,transform .16s}
+.activity-done{color:#fff;background:var(--pink)}
+.activity-done:hover{background:#f06b9e;transform:translateY(-1px)}
+.activity-done:disabled{cursor:default;opacity:.62;transform:none}
+.activity-share{color:#fff3f8;background:transparent;border-color:rgba(255,255,255,.2)}
+.activity-share:hover{background:rgba(255,255,255,.08)}
+.activity-status{min-height:17px;margin-top:9px;color:#f6b8cf;font-size:11px;font-weight:800;line-height:1.7}
+@media(max-width:850px){.daily-activity{padding:22px;min-height:280px}}
+@media(max-width:680px){.daily-activity{min-height:0;padding:20px;border-radius:17px}.activity-header h3{font-size:18px}.activity-intro{margin:10px 0 14px}.activity-suggestion{padding:13px}.activity-suggestion p{font-size:14px}}

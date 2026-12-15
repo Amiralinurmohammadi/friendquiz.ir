@@ -169,12 +169,6 @@ h1{font-size:clamp(28px,5vw,43px);margin:10px 0 5px}
 .certificate-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 
 
-.daily-challenge{margin:16px 0 0;padding:18px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--pink-soft),var(--card));text-align:start}
-.daily-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.daily-challenge h3{margin:0;font-size:19px}.daily-date{font-size:12px;color:var(--muted);font-weight:800}
-.daily-challenge p{margin:8px 0 14px;color:var(--muted);font-size:13px;line-height:1.8}
-.daily-status{font-size:12px;font-weight:800;color:var(--pink-dark);margin-top:10px;min-height:18px}
-.daily-tag{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--card);color:var(--pink-dark);font-size:12px;font-weight:900}
 
 /* FriendQuiz visual polish — refreshed interface */
 :root{
@@ -237,11 +231,9 @@ h1{letter-spacing:-.7px;text-shadow:0 3px 18px rgba(217,47,112,.09)}
 }
 .primary:hover{box-shadow:0 14px 30px rgba(217,47,112,.3)}
 .secondary{box-shadow:none}
-.daily-challenge{
   border-radius:22px;padding:20px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(160,40,90,.06);
 }
-.daily-tag{box-shadow:0 3px 10px rgba(80,20,50,.06)}
 .progress-track{height:12px;box-shadow:inset 0 1px 3px rgba(80,20,50,.08)}
 .progress-fill{box-shadow:0 0 12px rgba(217,47,112,.28)}
 .option{
@@ -270,7 +262,6 @@ button:active{transform:scale(.985)}
   .brand{margin:8px 0 18px}
   .brand-heart{width:68px;height:68px;font-size:34px}
   .card{border-radius:23px}
-  .daily-challenge{padding:16px;border-radius:19px}
   .feature{padding:13px}
 }
 
@@ -325,7 +316,6 @@ h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1px;text-shadow:0 5px 25px rgb
 .feature{border-radius:22px;padding:20px 14px;background:linear-gradient(145deg,var(--pink-soft),rgba(255,255,255,.68));border-color:rgba(235,160,190,.48);box-shadow:0 9px 24px rgba(140,30,75,.055)}
 [data-theme="dark"] .feature{background:linear-gradient(145deg,#4a2637,#30202a);border-color:#604052}
 .feature strong{font-size:15px}
-.daily-challenge{border-radius:25px;padding:22px;background:linear-gradient(135deg,var(--pink-soft),var(--card) 78%);box-shadow:0 12px 30px rgba(150,35,85,.08);border-color:rgba(235,160,190,.55)}
 .btn{min-height:51px;border-radius:17px;padding:14px 24px;font-size:15px;box-shadow:0 9px 22px rgba(90,20,50,.1)}
 .primary{background:linear-gradient(120deg,#ff78ad,#f13e86 55%,#c92366);box-shadow:0 12px 27px rgba(217,47,112,.28),inset 0 1px 0 rgba(255,255,255,.4)}
 .primary:hover{box-shadow:0 16px 34px rgba(217,47,112,.34)}
@@ -388,7 +378,6 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
  .card{border-radius:24px;padding:19px}
  .features{gap:9px}
  .feature{padding:15px}
- .daily-challenge{padding:17px;border-radius:21px}
  .option{min-height:72px;border-radius:18px}
  .seo-content{padding:19px;border-radius:21px}
  .faq-item summary{padding-top:15px;padding-bottom:15px;font-size:14px}
@@ -435,16 +424,13 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   max-width:280px;
   min-width:0;
 }
-.daily-challenge .daily-top{
   align-items:center;
   gap:12px;
 }
-.daily-challenge .daily-top:nth-of-type(2){
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(190px,auto);
   align-items:center;
 }
-#dailyStartBtn{
   min-width:190px;
   white-space:normal;
 }
@@ -466,8 +452,6 @@ html[dir="ltr"] .faq-item summary:before{right:auto;left:17px}
   .toolbar{width:100%;justify-content:center;gap:8px;margin-bottom:14px}
   .actions{display:grid;grid-template-columns:1fr;gap:10px}
   .actions .btn{width:100%;max-width:none}
-  .daily-challenge .daily-top:nth-of-type(2){grid-template-columns:1fr}
-  #dailyStartBtn{width:100%;min-width:0}
   .next-row{grid-template-columns:1fr}
   .next-row .btn{width:100%;min-width:0}
   .certificate-actions{grid-template-columns:1fr}
@@ -515,18 +499,6 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 .primary:hover{background:var(--pink-dark);box-shadow:0 7px 18px rgba(189,53,107,.22)}
 .secondary{color:var(--text);background:var(--card);border:1px solid var(--border);box-shadow:none}
 .secondary:hover{background:var(--surface-2);border-color:var(--pink)}
-.daily-challenge{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;padding:28px;color:#fff3f8;background:var(--panel-strong);border:1px solid rgba(255,255,255,.07);border-radius:21px;text-align:start;box-shadow:none}
-.daily-challenge:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;inset-inline-end:-105px;top:-115px;border:1px solid rgba(255,255,255,.10);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.018)}
-.daily-challenge .daily-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.daily-challenge h3{margin:0;font-size:20px;line-height:1.5;font-weight:900}
-.daily-tag{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:8px;color:#542039;background:#f9dce8;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:none}
-.daily-challenge p{position:relative;max-width:390px;margin:14px 0 24px;color:rgba(255,243,248,.72);font-size:13px;line-height:2}
-.daily-challenge .daily-top:nth-of-type(2){display:flex;flex-direction:column;align-items:stretch;gap:13px;margin-top:auto}
-.daily-date{color:rgba(255,243,248,.65);font-size:12px;font-weight:700}
-#dailyStartBtn{width:100%;min-width:0;white-space:normal;color:#fff;background:var(--pink);border-color:transparent;box-shadow:none}
-#dailyStartBtn:hover{background:#f06b9e}
-#dailyStartBtn:disabled{cursor:not-allowed;opacity:.5}
-.daily-status{min-height:18px;margin-top:12px;color:#f6b8cf;font-size:12px;font-weight:700;line-height:1.7}
 .progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:700}
 .progress-top strong{color:var(--text);font-weight:900}
 .progress-track,.timer-track{width:100%;overflow:hidden;border-radius:99px;background:var(--surface-2)}
@@ -605,7 +577,6 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 .lang-list{display:grid;gap:9px;margin-top:20px}
 .lang-btn{width:100%;min-height:49px;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--card);font-size:14px;font-weight:900;cursor:pointer}
 .lang-btn:hover,.lang-btn.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-dark)}
-@media(max-width:850px){.app{padding:22px 18px 50px}.intro{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr);gap:24px}.card{padding:28px}.daily-challenge{padding:22px;min-height:280px}.intro h2{font-size:clamp(29px,4vw,39px)}}
 @media(max-width:680px){
  .app{padding:16px 13px 38px}.toolbar{gap:7px;margin-bottom:19px}.tool{width:42px;height:42px;min-width:42px;border-radius:11px}
  .brand{grid-template-columns:51px minmax(0,1fr);gap:0 12px;margin-bottom:20px}.brand-heart{width:51px;height:51px;border-radius:14px;font-size:15px}
@@ -613,7 +584,6 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
  .intro{grid-template-columns:minmax(0,1fr);gap:27px}.card{padding:21px;border-radius:20px}
  .intro h2{margin-top:14px;font-size:clamp(30px,8vw,39px);line-height:1.4}.intro p{font-size:14px;margin-bottom:21px}
  .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:18px}.actions .btn{width:100%;max-width:none}
- .daily-challenge{min-height:0;padding:21px;border-radius:17px}.daily-challenge h3{font-size:18px}.daily-challenge p{margin:12px 0 20px}
  .progress-top{flex-wrap:wrap;gap:6px 12px;font-size:12px}.question-title{margin-top:24px;font-size:23px}
  .options,.interest-list{grid-template-columns:minmax(0,1fr)}.option{min-height:66px;padding:12px 13px}
  .next-row{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}.next-row .btn{width:100%;min-width:0}
@@ -783,12 +753,11 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 .progress-fill{background:var(--pink)}
 .feature{background:var(--pink-soft);border:1px solid var(--border);border-radius:15px;box-shadow:none}
 [data-theme="dark"] .feature{background:var(--pink-soft);border-color:var(--border);box-shadow:none}
-.daily-challenge{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:none}
-[data-theme="dark"] .daily-challenge{background:var(--card);border-color:var(--border);box-shadow:none}
 .option:hover:not(:disabled){background:var(--pink-soft);box-shadow:none}
 .brand-heart{background:var(--pink-soft);border:1px solid var(--border);box-shadow:none;animation:none}
 
 </style>
+  <link rel="stylesheet" href="/assets/css/daily-activities.css">
 </head>
 
 <body>
@@ -833,17 +802,25 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
         <button id="startBtn" class="btn primary" type="button" data-i18n="start"></button>
       </div>
     </div>
-    <aside class="daily-challenge" aria-labelledby="dailyTitle">
-      <div class="daily-top">
-        <h3 id="dailyTitle" data-i18n="dailyTitle">چالش روزانه فرند کوییز</h3>
-        <span class="daily-tag" id="dailyQuestionCount" data-i18n="dailyCount">۵ سؤال روزانه</span>
+    <aside class="daily-activity" aria-labelledby="activityHeading">
+      <div class="activity-header">
+        <div>
+          <span class="activity-overline" id="activityEyebrow">پیشنهاد روزانه فرندکوییز</span>
+          <h3 id="activityHeading">هر روز یک کار تازه با دوست یا خانواده</h3>
+        </div>
+        <span class="activity-count" id="activityDayNumber">روز ۱ از ۳۶۵</span>
       </div>
-      <p id="dailyDescription" data-i18n="dailyDescription">هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.</p>
-      <div class="daily-top">
-        <span class="daily-date" id="dailyDate"></span>
-        <button id="dailyStartBtn" class="btn primary" type="button" data-i18n="dailyStart">شروع چالش امروز</button>
+      <p class="activity-intro" id="activityIntro">در هر روز سال یک کار کوچک و متفاوت با دوست یا خانواده انجام دهید. این ۳۶۵ پیشنهاد هر سال با همان ترتیب تکرار می‌شوند.</p>
+      <div class="activity-suggestion">
+        <span class="activity-label" id="activityTodayLabel">کار امروز</span>
+        <p id="dailyActivityText" aria-live="polite">در حال بارگذاری پیشنهاد امروز...</p>
       </div>
-      <div class="daily-status" id="dailyStatus" aria-live="polite"></div>
+      <div class="activity-date" id="dailyActivityDate"></div>
+      <div class="activity-actions">
+        <button id="activityDoneBtn" class="activity-done" type="button">انجامش دادم ✓</button>
+        <button id="activityShareBtn" class="activity-share" type="button">اشتراک‌گذاری</button>
+      </div>
+      <div class="activity-status" id="dailyActivityStatus" aria-live="polite"></div>
     </aside>
   </section>
 
@@ -1047,6 +1024,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <div id="langList" class="lang-list"></div>
   </div>
 </div>
+<script src="/assets/js/daily-activities.js"></script>
 <script src="/reviews-config.js"></script>
 <script>
 (() => {
@@ -1113,9 +1091,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   // Texts / متن‌ها / Texte
   // ------------------------------------------------------------------
 
-  const DAILY_KEY = "friendQuizDailyCompleted";
-  const DAILY_COUNT = 5;
-
   const COPY = {
     fa: {
       title: "کوییز علایق دوستت",
@@ -1175,7 +1150,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       certificateScoreLabel: "امتیاز آزمون",
       certificateDate: "تاریخ صدور",
       certificateSite: "FriendQuiz • گواهی افتخاری",
-      dailyTitle: "چالش روزانه FriendQuiz", dailyDescription: "هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.", dailyCount: "۵ سؤال روزانه", dailyStart: "شروع چالش امروز", dailyDone: "چالش امروز را کامل کردی! فردا برای سؤال‌های تازه برگرد.", dailyLabel: "چالش روزانه فرند کوییز",
       langTitle: "زبانت را انتخاب کن",
       langText: "با انتخاب زبان، همه‌ی متن‌های سایت عوض می‌شود. هر وقت خواستی از دکمه‌ی 🌐 بالای صفحه هم می‌توانی عوضش کنی.",
       soundLabel: "صدا روشن/خاموش",
@@ -1290,7 +1264,6 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       certificateScoreLabel: "Quiz score",
       certificateDate: "Date issued",
       certificateSite: "FriendQuiz • Honorary award",
-      dailyTitle: "FriendQuiz Daily Challenge", dailyDescription: "Answer 5 selected questions every day. Everyone gets the same questions today; they change tomorrow.", dailyCount: "5 daily questions", dailyStart: "Start today’s challenge", dailyDone: "You completed today’s challenge! Come back tomorrow for fresh questions.", dailyLabel: "FriendQuiz Daily Challenge",
       langTitle: "Choose your language",
       langText: "This changes every text on the site. You can switch any time with the 🌐 button at the top.",
       soundLabel: "Sound on/off",
@@ -1405,7 +1378,6 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       certificateScoreLabel: "Quiz-Ergebnis",
       certificateDate: "Ausstellungsdatum",
       certificateSite: "FriendQuiz • Ehrenurkunde",
-      dailyTitle: "FriendQuiz Tages-Challenge", dailyDescription: "Beantworte jeden Tag 5 ausgewählte Fragen. Heute sind sie für alle gleich und morgen ändern sie sich.", dailyCount: "5 Tagesfragen", dailyStart: "Heutige Challenge starten", dailyDone: "Du hast die heutige Challenge abgeschlossen! Komm morgen für neue Fragen zurück.", dailyLabel: "FriendQuiz Tages-Challenge",
       langTitle: "Wähle deine Sprache",
       langText: "Das ändert alle Texte der Seite. Mit dem 🌐-Button oben kannst du jederzeit wechseln.",
       soundLabel: "Ton an/aus",
@@ -1739,36 +1711,13 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     const langIndex = LANGS.indexOf(state.lang);
     const sourceIndices = Array.isArray(indices) ? indices.slice() : BUILTIN.map((_, i) => i);
     return {
-      title: state.active && state.active.daily ? t("dailyLabel") : t("title"),
-      total: sourceIndices.length, daily: !!(state.active && state.active.daily), sourceIndices,
+      title: t("title"),
+      total: sourceIndices.length, sourceIndices,
       questions: sourceIndices.map((sourceIndex) => {
         const q = BUILTIN[sourceIndex];
         return { text: q[state.lang] || q.fa, options: q.options.map((o) => o[langIndex] || o[0]) };
       })
     };
-  }
-
-  function localDateKey() {
-    const d = new Date();
-    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  }
-
-  function dailyQuestionIndices() {
-    const key=localDateKey(); let seed=0;
-    for(let i=0;i<key.length;i++) seed=(seed*31+key.charCodeAt(i))>>>0;
-    const pool=BUILTIN.map((_,i)=>i);
-    for(let i=pool.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
-    return pool.slice(0,Math.min(DAILY_COUNT,pool.length));
-  }
-
-  function updateDailyPanel() {
-    const locale=state.lang==="fa"?"fa-IR":state.lang==="de"?"de-DE":"en-US";
-    $("dailyDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(new Date());
-    const done=store.get(DAILY_KEY)===localDateKey();
-    $("dailyTitle").textContent=t("dailyTitle"); $("dailyDescription").textContent=t("dailyDescription");
-    $("dailyQuestionCount").textContent=t("dailyCount"); $("dailyStartBtn").textContent=t("dailyStart");
-    $("dailyStartBtn").disabled=done; $("dailyStartBtn").style.opacity=done?".55":"1";
-    $("dailyStatus").textContent=done?t("dailyDone"):"";
   }
 
   function resetPlay() {
@@ -1779,16 +1728,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
   function startQuiz() {
-    state.active = { daily: false };
-    state.active = builtinQuiz();
-    resetPlay(); show("quiz"); renderQuestion(); startTimer();
-  }
 
-  function startDailyQuiz() {
-    if(store.get(DAILY_KEY)===localDateKey()) return;
-    state.active={daily:true};
-    state.active=builtinQuiz(dailyQuestionIndices());
-    state.active.daily=true; state.active.title=t("dailyLabel");
+    state.active = builtinQuiz();
     resetPlay(); show("quiz"); renderQuestion(); startTimer();
   }
 
@@ -1932,7 +1873,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       startTimer();
     } else {
       stopTimer();
-      if(state.active.daily){store.set(DAILY_KEY,localDateKey());updateDailyPanel();}
+
       renderResult();
       show("result");
       if (resultTier(Math.round((state.score / state.active.total) * 100)).key === "m80" ||
@@ -2439,13 +2380,11 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     renderReviewList(reviewState.items);
 
     updateTimerUI();
-    updateDailyPanel();
-
+    if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
     // Rebuild the open screen in the new language (answers are kept)
     if (state.screen === "quiz" || state.screen === "result") {
-      const wasDaily=!!state.active.daily, indices=state.active.sourceIndices;
-      state.active=builtinQuiz(indices); state.active.daily=wasDaily;
-      if(wasDaily) state.active.title=t("dailyLabel");
+      const indices=state.active.sourceIndices;
+      state.active=builtinQuiz(indices);
       if (state.screen === "quiz") renderQuestion(); else renderResult();
     }
   }
@@ -2509,7 +2448,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", startQuiz);
-  $("dailyStartBtn").addEventListener("click", startDailyQuiz);
+
   $("nextBtn").addEventListener("click", nextQuestion);
   $("shareBtn").addEventListener("click", shareResult);
   $("makeCertificateBtn").addEventListener("click", drawCertificate);
@@ -2587,7 +2526,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   applyTheme();
   applyAccent();
   renderTexts();
-  updateDailyPanel();
+    if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
   updateSoundBtn();
   updateReviewRatingUI();
   loadReviews();

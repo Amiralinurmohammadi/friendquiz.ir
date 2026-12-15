@@ -1,0 +1,87 @@
+(() => {
+  "use strict";
+  const LANG_KEY = "friendQuizLang";
+  const DONE_PREFIX = "friendQuiz365ActivityDone:";
+  const COPY = {
+    fa:{eyebrow:"پیشنهاد روزانه فرندکوییز",heading:"هر روز یک کار تازه با دوست یا خانواده",intro:"در هر روز سال یک کار کوچک و متفاوت با دوست یا خانواده انجام دهید. این ۳۶۵ پیشنهاد هر سال با همان ترتیب تکرار می‌شوند.",day:"روز {day} از ۳۶۵",today:"کار امروز",mark:"انجامش دادم ✓",doneButton:"امروز انجام شد ✓",pending:"بعد از انجام این کار، می‌توانی آن را علامت بزنی.",done:"آفرین! امروز برای باهم‌بودن وقت گذاشتی.",loadError:"پیشنهاد امروز بارگذاری نشد. صفحه را دوباره بارگذاری کنید.",share:"پیشنهاد امروز FriendQuiz:",shareButton:"اشتراک‌گذاری",copied:"متن پیشنهاد کپی شد.",shareFailed:"اشتراک‌گذاری انجام نشد."},
+    en:{eyebrow:"FriendQuiz daily idea",heading:"One small thing together, every day",intro:"Try one different activity with a friend or family member each day. The same 365 ideas return in the same order every Persian year.",day:"Day {day} of 365",today:"Today's idea",mark:"Mark as done ✓",doneButton:"Done for today ✓",pending:"Mark it when you have completed today's activity.",done:"Nice! You made time to connect today.",loadError:"Today's activity could not be loaded. Please reload the page.",share:"Today's FriendQuiz idea:",shareButton:"Share",copied:"Activity copied.",shareFailed:"Sharing was unavailable."},
+    de:{eyebrow:"Tägliche Idee von FriendQuiz",heading:"Jeden Tag eine gemeinsame Aktivität",intro:"Macht jeden Tag eine andere kleine Aktivität mit Freunden oder Familie. Dieselben 365 Ideen wiederholen sich jedes persische Jahr in derselben Reihenfolge.",day:"Tag {day} von 365",today:"Heutige Idee",mark:"Erledigt ✓",doneButton:"Heute erledigt ✓",pending:"Markiere die Idee, sobald ihr sie umgesetzt habt.",done:"Sehr schön! Ihr habt euch heute Zeit füreinander genommen.",loadError:"Die heutige Idee konnte nicht geladen werden. Bitte lade die Seite neu.",share:"Heutige FriendQuiz-Idee:",shareButton:"Teilen",copied:"Idee kopiert.",shareFailed:"Teilen war nicht möglich."}
+  };
+  let data=null;
+  const $=(id)=>document.getElementById(id);
+  function lang(){try{const v=localStorage.getItem(LANG_KEY);return ["fa","en","de"].includes(v)?v:"fa";}catch(e){return "fa";}}
+  function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
+  function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
+  function persianParts(date){
+    try{
+      const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
+      const get=(type)=>Number(p.find(x=>x.type===type)?.value);
+      const year=get("year"),month=get("month"),day=get("day");
+      if(year&&month>=1&&month<=12&&day>=1&&day<=31)return {year,month,day,persian:true};
+    }catch(e){}
+    const start=new Date(date.getFullYear(),0,0);
+    return {year:date.getFullYear(),month:date.getMonth()+1,day:date.getDate(),dayOfYear:Math.floor((date-start)/86400000),persian:false};
+  }
+  function dayNumber(p){
+    if(!p.persian)return Math.min(365,Math.max(1,p.dayOfYear||1));
+    const n=p.month<=6?(p.month-1)*31+p.day:186+(p.month-7)*30+p.day;
+    // Leap-year Esfand 30 repeats activity 365; there are still exactly 365 activities.
+    return Math.min(365,Math.max(1,n));
+  }
+  function key(p){return p.year+"-"+String(p.month).padStart(2,"0")+"-"+String(p.day).padStart(2,"0");}
+  function render(){
+    const l=lang();
+    document.documentElement.lang=l;
+    $("activityEyebrow").textContent=t("eyebrow");
+    $("activityHeading").textContent=t("heading");
+    $("activityIntro").textContent=t("intro");
+    $("activityTodayLabel").textContent=t("today");
+    $("activityShareBtn").textContent=t("shareButton");
+    if(!data||data.items.length!==365)return;
+    const now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
+    $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
+    $("dailyActivityText").textContent=item[l]||item.fa;
+    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
+    try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(now);}
+    catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{dateStyle:"full"}).format(now);}
+    let done=false;try{done=localStorage.getItem(DONE_PREFIX+key(p))==="done";}catch(e){}
+    $("activityDoneBtn").disabled=done;
+    $("activityDoneBtn").textContent=t(done?"doneButton":"mark");
+    $("dailyActivityStatus").textContent=t(done?"done":"pending");
+  }
+  function markDone(){
+    if(!data)return;
+    const p=persianParts(new Date());
+    try{localStorage.setItem(DONE_PREFIX+key(p),"done");}catch(e){}
+    render();
+  }
+  async function share(){
+    if(!data)return;
+    const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
+    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
+    const date=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(now);
+    const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\nhttps://friendquiz.ir/";
+    try{
+      if(navigator.share){await navigator.share({text:message});return;}
+      await navigator.clipboard.writeText(message);
+      $("dailyActivityStatus").textContent=t("copied");
+    }catch(e){if(e&&e.name==="AbortError")return;$("dailyActivityStatus").textContent=t("shareFailed");}
+  }
+  async function load(){
+    try{
+      const response=await fetch("/assets/data/daily-activities.json",{cache:"no-cache"});
+      if(!response.ok)throw new Error("Request failed");
+      const loaded=await response.json();
+      if(!loaded||!Array.isArray(loaded.items)||loaded.items.length!==365||!loaded.items.every(x=>x&&x.fa&&x.en&&x.de)||new Set(loaded.items.map(x=>x.fa)).size!==365)throw new Error("Invalid 365-day activity list");
+      data=loaded;render();
+    }catch(e){
+      $("dailyActivityText").textContent=t("loadError");
+      $("activityDoneBtn").disabled=true;
+      $("dailyActivityStatus").textContent="";
+    }
+  }
+  $("activityDoneBtn").addEventListener("click",markDone);
+  $("activityShareBtn").addEventListener("click",share);
+  window.renderFriendQuizDailyActivity=render;
+  load();
+})();
