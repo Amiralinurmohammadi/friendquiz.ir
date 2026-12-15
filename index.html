@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#ff4f91" />
-<meta name="description" content="با آزمون رایگان فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک افتخاری دوستی بگیرید و نتیجه را به اشتراک بگذارید؛ فارسی، انگلیسی و آلمانی." />
+<meta name="description" content="با آزمون فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک افتخاری دوستی دریافت کنید و بازی کوین دوستی را تجربه کنید." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://friendquiz.ir/" />
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/" />
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="fa_IR" />
 <meta property="og:site_name" content="FriendQuiz" />
 <meta property="og:title" content="فرند کوییز | آزمون شناخت دوستان و مدرک دوستی" />
-<meta property="og:description" content="با آزمون رایگان فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک افتخاری دوستی بگیرید و نتیجه را به اشتراک بگذارید." />
+<meta property="og:description" content="آزمون آنلاین دوستی، مدرک افتخاری قابل‌اشتراک و بازی کوین دوستی در FriendQuiz." />
 <meta property="og:url" content="https://friendquiz.ir/" />
 <meta property="og:image" content="https://friendquiz.ir/assets/friendquiz-og.svg" />
 <meta property="og:image:secure_url" content="https://friendquiz.ir/assets/friendquiz-og.svg" />
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://friendquiz.ir/assets/friendquiz-og.svg" />
 <meta name="twitter:title" content="فرند کوییز | آزمون شناخت دوستان و مدرک دوستی" />
-<meta name="twitter:description" content="آزمون رایگان شناخت دوستان، دریافت مدرک افتخاری دوستی و اشتراک‌گذاری نتیجه." />
+<meta name="twitter:description" content="آزمون آنلاین دوستی، مدرک افتخاری قابل‌اشتراک و بازی کوین دوستی در FriendQuiz." />
 <title>فرند کوییز | آزمون شناخت دوستان و مدرک دوستی</title>
 <script type="application/ld+json">
 {
@@ -768,6 +768,26 @@ a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
 
 .game-card-title{display:block;margin:0;font-size:17px;font-weight:900;line-height:1.5}
 @media(max-width:600px){.game-card-title{font-size:16px}}
+
+/* Final visual refinement: lighter surfaces, calmer depth, original FriendQuiz palette. */
+:root{--shadow:0 10px 28px rgba(110,35,70,.08);--radius:18px}
+[data-theme="dark"]{--shadow:0 10px 28px rgba(0,0,0,.24)}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,rgba(232,90,141,.055),transparent 34%);background-attachment:initial}
+[data-theme="dark"] body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,rgba(232,90,141,.075),transparent 36%)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:none}
+[data-theme="dark"] .card{background:var(--card);border-color:var(--border);box-shadow:var(--shadow)}
+.seo-content{background:var(--card);border-color:var(--border);border-radius:16px;box-shadow:none}
+[data-theme="dark"] .seo-content{background:var(--card);border-color:var(--border);box-shadow:none}
+.primary{background:var(--pink-dark);box-shadow:0 6px 16px rgba(217,47,112,.16)}
+.primary:hover{box-shadow:0 8px 18px rgba(217,47,112,.2)}
+.progress-fill{background:var(--pink)}
+.feature{background:var(--pink-soft);border:1px solid var(--border);border-radius:15px;box-shadow:none}
+[data-theme="dark"] .feature{background:var(--pink-soft);border-color:var(--border);box-shadow:none}
+.daily-challenge{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:none}
+[data-theme="dark"] .daily-challenge{background:var(--card);border-color:var(--border);box-shadow:none}
+.option:hover:not(:disabled){background:var(--pink-soft);box-shadow:none}
+.brand-heart{background:var(--pink-soft);border:1px solid var(--border);box-shadow:none;animation:none}
+
 </style>
 </head>
 
@@ -1453,8 +1473,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     fa: {
       credentialKicker: "FRIENDQUIZ · مدارک دوستی",
       pageTitle:"فرند کوییز | آزمون شناخت دوستان و مدرک دوستی",
-      pageDescription:"با آزمون رایگان فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک دوستی دریافت کنید و نتیجه را به اشتراک بگذارید.",
-      socialDescription:"آزمون آنلاین شناخت دوستان، نتیجه فوری و دریافت مدرک دوستی در FriendQuiz.",
+      pageDescription:"با آزمون فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک افتخاری دوستی دریافت کنید و بازی کوین دوستی را تجربه کنید.",
+      socialDescription:"آزمون آنلاین دوستی، مدرک افتخاری قابل‌اشتراک و بازی کوین دوستی در FriendQuiz.",
       skipContent:"رفتن به محتوای اصلی",primaryNavLabel:"ناوبری اصلی فرند کوییز",
       profileComingSoon:"پروفایل کاربری؛ به‌زودی",questionPlaceholder:"سؤال‌های آزمون شناخت دوستان",
       answerSummaryLabel:"خلاصه پاسخ‌های آزمون",certificateCanvasLabel:"تصویر مدرک دوستی FriendQuiz",
@@ -1487,8 +1507,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     en: {
       credentialKicker: "FRIENDQUIZ · FRIENDSHIP AWARDS",
       pageTitle:"FriendQuiz | Friendship Quiz and Awards",
-      pageDescription:"Take the free FriendQuiz to see how well you know your friends, earn a friendship award and share your result.",
-      socialDescription:"An online friendship quiz with instant results and shareable friendship awards.",
+      pageDescription:"Take the free FriendQuiz to test how well you know your friends, earn a shareable friendship award and play Friend Coin.",
+      socialDescription:"An online friendship quiz, shareable awards and the Friend Coin mini-game on FriendQuiz.",
       skipContent:"Skip to main content",primaryNavLabel:"FriendQuiz main navigation",
       profileComingSoon:"User profile; coming soon",questionPlaceholder:"Friendship quiz question",
       answerSummaryLabel:"Quiz answer summary",certificateCanvasLabel:"FriendQuiz friendship award image",
@@ -1521,8 +1541,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     de: {
       credentialKicker: "FRIENDQUIZ · FREUNDSCHAFTSURKUNDEN",
       pageTitle:"FriendQuiz | Freundschaftsquiz und Auszeichnungen",
-      pageDescription:"Spiele das kostenlose FriendQuiz, teste, wie gut du deine Freunde kennst, erhalte eine Freundschaftsurkunde und teile dein Ergebnis.",
-      socialDescription:"Ein Online-Freundschaftsquiz mit sofortigem Ergebnis und teilbaren Freundschaftsurkunden.",
+      pageDescription:"Teste im kostenlosen FriendQuiz, wie gut du deine Freunde kennst, erhalte eine teilbare Freundschaftsurkunde und spiele Friend Coin.",
+      socialDescription:"Ein Online-Freundschaftsquiz, teilbare Auszeichnungen und das Friend-Coin-Minispiel bei FriendQuiz.",
       skipContent:"Zum Hauptinhalt springen",primaryNavLabel:"Hauptnavigation von FriendQuiz",
       profileComingSoon:"Benutzerprofil; demnächst verfügbar",questionPlaceholder:"Frage des Freundschaftsquiz",
       answerSummaryLabel:"Zusammenfassung der Quizantworten",certificateCanvasLabel:"Bild der FriendQuiz-Freundschaftsurkunde",
