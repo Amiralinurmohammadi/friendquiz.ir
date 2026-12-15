@@ -694,6 +694,386 @@
       "fa": "یک فهرست از خوراکی‌های موردعلاقه اعضای خانواده تهیه کنید.",
       "en": "Make a list of the family's favourite snacks.",
       "de": "Erstellt eine Liste der Lieblingssnacks eurer Familie."
+    },
+    {
+      "fa": "در یک پارک یا فضای عمومی امن، قدم‌زدن آرام و کوتاهی انجام دهید.",
+      "en": "Take a relaxed short walk in a safe public park or area.",
+      "de": "Macht einen entspannten kurzen Spaziergang in einem sicheren öffentlichen Park oder Bereich."
+    },
+    {
+      "fa": "در مسیر پیاده‌روی پنج رنگ مختلف از طبیعت پیدا کنید.",
+      "en": "Find five different colours in nature during a walk.",
+      "de": "Entdeckt bei einem Spaziergang fünf verschiedene Farben in der Natur."
+    },
+    {
+      "fa": "ابرها را نگاه کنید و هر نفر یک شکل خیالی در آن‌ها پیدا کند.",
+      "en": "Look at the clouds and find an imaginary shape in them.",
+      "de": "Betrachtet die Wolken und entdeckt jeweils eine Fantasieform."
+    },
+    {
+      "fa": "یک مسیر تازه و امن در محله را با همراهی مناسب انتخاب کنید.",
+      "en": "Choose a new safe neighbourhood route with appropriate company.",
+      "de": "Wählt mit passender Begleitung eine neue sichere Route in eurer Umgebung."
+    },
+    {
+      "fa": "از یک گیاه یا درخت نزدیک خودتان سه ویژگی مشاهده کنید.",
+      "en": "Observe three features of a nearby plant or tree.",
+      "de": "Beobachtet drei Merkmale einer Pflanze oder eines Baumes in eurer Nähe."
+    },
+    {
+      "fa": "در حیاط یا پارک، به پنج صدای پرنده یا طبیعت با دقت گوش کنید.",
+      "en": "Listen carefully for five bird or nature sounds in a garden or park.",
+      "de": "Hört im Garten oder Park aufmerksam auf fünf Vogel- oder Naturgeräusche."
+    },
+    {
+      "fa": "یک گردش کوتاه خانوادگی برای دیدن غروب یا طلوع برنامه‌ریزی کنید.",
+      "en": "Plan a short family outing to watch a sunset or sunrise.",
+      "de": "Plant einen kurzen Familienausflug, um Sonnenaufgang oder Sonnenuntergang zu sehen."
+    },
+    {
+      "fa": "از یک منظره معمولی یک عکس هنری بگیرید، بدون ثبت افراد ناشناس.",
+      "en": "Take an artistic photo of an ordinary view without including strangers.",
+      "de": "Macht ein künstlerisches Foto einer alltäglichen Aussicht, ohne fremde Personen aufzunehmen."
+    },
+    {
+      "fa": "در خانه یا حیاط یک گلدان را با هم مرتب یا آبیاری کنید.",
+      "en": "Tidy or water a plant together at home.",
+      "de": "Pflegt oder gießt gemeinsam eine Pflanze zu Hause."
+    },
+    {
+      "fa": "یک بازی پیدا کردن شکل‌های طبیعی مثل برگ و سنگ انجام دهید.",
+      "en": "Play a game of spotting natural shapes such as leaves and stones.",
+      "de": "Spielt ein Spiel, bei dem ihr natürliche Formen wie Blätter und Steine entdeckt."
+    },
+    {
+      "fa": "در یک فضای امن، پنج دقیقه بدون تلفن به محیط اطراف توجه کنید.",
+      "en": "Spend five minutes noticing your surroundings without phones in a safe place.",
+      "de": "Achtet an einem sicheren Ort fünf Minuten lang ohne Handy auf eure Umgebung."
+    },
+    {
+      "fa": "یک مسیر پیاده‌روی را با سه توقف برای مشاهده انتخاب کنید.",
+      "en": "Choose a walking route with three stops to observe things.",
+      "de": "Wählt einen Spazierweg mit drei Beobachtungspausen."
+    },
+    {
+      "fa": "با دستکش و همراهی بزرگ‌تر، زباله‌های قابل‌مشاهده در محدوده مجاز را جمع کنید.",
+      "en": "With gloves and adult supervision, collect visible litter in an approved area.",
+      "de": "Sammelt mit Handschuhen und unter Aufsicht eines Erwachsenen sichtbaren Müll in einem erlaubten Bereich."
+    },
+    {
+      "fa": "یک بازی آرام پیدا کردن برگ‌های متفاوت انجام دهید و به گیاهان آسیب نزنید.",
+      "en": "Find different kinds of leaves without damaging plants.",
+      "de": "Sucht verschiedene Blätter, ohne Pflanzen zu beschädigen."
+    },
+    {
+      "fa": "یک نقطه دنج و عمومی برای خواندن چند صفحه کتاب پیدا کنید.",
+      "en": "Find a cosy public spot to read a few pages together.",
+      "de": "Findet einen gemütlichen öffentlichen Platz und lest ein paar Seiten."
+    },
+    {
+      "fa": "در یک گردش خانوادگی، هر نفر یک چیز تازه در محیط پیدا کند.",
+      "en": "On a family outing, each person notice one new thing.",
+      "de": "Entdeckt bei einem Familienausflug jeweils etwas Neues in eurer Umgebung."
+    },
+    {
+      "fa": "یک نقشه ساده از مسیر پیاده‌روی موردعلاقه‌تان بکشید.",
+      "en": "Draw a simple map of your favourite walking route.",
+      "de": "Zeichnet eine einfache Karte eures Lieblingsspazierwegs."
+    },
+    {
+      "fa": "در فضای مناسب، یک بازی توپ سبک و بدون رقابت شدید انجام دهید.",
+      "en": "Play a gentle ball game in a suitable space without intense competition.",
+      "de": "Spielt an einem geeigneten Ort ein lockeres Ballspiel ohne starken Wettbewerb."
+    },
+    {
+      "fa": "یک عکس از سایه‌ها یا انعکاس‌های جالب بگیرید.",
+      "en": "Take a photo of interesting shadows or reflections.",
+      "de": "Fotografiert interessante Schatten oder Spiegelungen."
+    },
+    {
+      "fa": "به یک فضای سبز بروید و ده دقیقه درباره چیزهای جالب اطراف حرف بزنید.",
+      "en": "Visit a green space and talk about interesting things around you for ten minutes.",
+      "de": "Besucht eine Grünfläche und sprecht zehn Minuten über interessante Dinge in eurer Umgebung."
+    },
+    {
+      "fa": "یک روز را برای دیدن کتابخانه، موزه یا مکان عمومی فرهنگی برنامه‌ریزی کنید.",
+      "en": "Plan a visit to a library, museum or public cultural place.",
+      "de": "Plant einen Besuch in einer Bibliothek, einem Museum oder einem öffentlichen Kulturort."
+    },
+    {
+      "fa": "هر نفر پنج چیز کوچک را که دیگری ندیده در محیط پیدا کند.",
+      "en": "Each find five small things the other person missed.",
+      "de": "Findet jeweils fünf Kleinigkeiten, die der andere übersehen hat."
+    },
+    {
+      "fa": "در خانه یک گوشه کوچک را برای نگهداری گیاه یا سبزه مرتب کنید.",
+      "en": "Tidy a small corner at home for a plant or greenery.",
+      "de": "Richtet zu Hause eine kleine Ecke für eine Pflanze oder Grünzeug her."
+    },
+    {
+      "fa": "در یک روز آفتابی، چند دقیقه در سایه بنشینید و گفت‌وگو کنید.",
+      "en": "On a sunny day, sit in the shade and talk for a few minutes.",
+      "de": "Setzt euch an einem sonnigen Tag ein paar Minuten in den Schatten und unterhaltet euch."
+    },
+    {
+      "fa": "یک صدای آرام طبیعت را ضبط کنید، بدون ضبط گفت‌وگوی دیگران.",
+      "en": "Record a gentle nature sound without recording other people's conversations.",
+      "de": "Nehmt ein ruhiges Naturgeräusch auf, ohne Gespräche anderer aufzunehmen."
+    },
+    {
+      "fa": "در یک مسیر همیشگی، این بار به سه جزئیات تازه توجه کنید.",
+      "en": "Notice three new details on a familiar route.",
+      "de": "Achtet auf einem bekannten Weg diesmal auf drei neue Details."
+    },
+    {
+      "fa": "یک باغچه یا گلدان را برای فصل بعد آماده کنید.",
+      "en": "Prepare a garden bed or pot for the next season.",
+      "de": "Bereitet ein Beet oder einen Blumentopf für die nächste Jahreszeit vor."
+    },
+    {
+      "fa": "با هم یک آسمان شب صاف را تماشا کنید و صورت‌های فلکی را پیدا کنید.",
+      "en": "Look at a clear night sky together and find constellations.",
+      "de": "Betrachtet gemeinsam einen klaren Nachthimmel und sucht Sternbilder."
+    },
+    {
+      "fa": "در یک پیاده‌روی کوتاه، شکل برگ‌های چند درخت را با هم مقایسه کنید.",
+      "en": "Compare the shapes of leaves from different trees on a short walk.",
+      "de": "Vergleicht bei einem kurzen Spaziergang die Blattformen verschiedener Bäume."
+    },
+    {
+      "fa": "یک گوشه از اتاق را با الهام از طبیعت مرتب و آرام‌تر کنید.",
+      "en": "Refresh a corner of a room with a calm nature-inspired feel.",
+      "de": "Gestaltet eine Zimmerecke ruhig und naturinspiriert neu."
+    },
+    {
+      "fa": "برای یک گیاه خانگی نام انتخاب کنید و کارت کوچکی برایش بسازید.",
+      "en": "Give a houseplant a name and make a small label for it.",
+      "de": "Gebt einer Zimmerpflanze einen Namen und bastelt ein kleines Schild."
+    },
+    {
+      "fa": "یک فهرست از پنج مکان طبیعی نزدیک محل زندگی‌تان تهیه کنید.",
+      "en": "List five nature spots near where you live.",
+      "de": "Erstellt eine Liste mit fünf Naturorten in eurer Nähe."
+    },
+    {
+      "fa": "با هم درباره راه‌های مراقبت از پرندگان و حیوانات شهری مطالعه کنید.",
+      "en": "Read about ways to care for urban birds and animals.",
+      "de": "Lest gemeinsam, wie man Stadtvögel und Stadttiere schützen kann."
+    },
+    {
+      "fa": "یک عکس از جزئیات کوچک طبیعت مثل رگبرگ یا پوست درخت بگیرید.",
+      "en": "Photograph a small nature detail such as a leaf vein or tree bark.",
+      "de": "Fotografiert ein kleines Naturdetail wie Blattadern oder Baumrinde."
+    },
+    {
+      "fa": "در یک فضای عمومی مناسب، بازی پیدا کردن اشیای هم‌شکل انجام دهید.",
+      "en": "Play a matching-shapes spotting game in a suitable public place.",
+      "de": "Spielt an einem geeigneten öffentlichen Ort ein Spiel zum Finden gleicher Formen."
+    },
+    {
+      "fa": "یک مسیر کوتاه برای دیدن یک بنای فرهنگی یا تاریخی نزدیک برنامه‌ریزی کنید.",
+      "en": "Plan a short visit to a nearby cultural or historic landmark.",
+      "de": "Plant einen kurzen Besuch eines nahegelegenen Kultur- oder Geschichtsortes."
+    },
+    {
+      "fa": "در خانه یا بالکن، بذر یا گیاهی را با راهنمایی بزرگ‌تر بکارید.",
+      "en": "Plant a seed or small plant at home with an adult's guidance.",
+      "de": "Pflanzt zu Hause mit Anleitung eines Erwachsenen einen Samen oder eine kleine Pflanze."
+    },
+    {
+      "fa": "یک دفترچه کوچک برای ثبت مشاهده‌های طبیعت درست کنید.",
+      "en": "Make a small notebook for nature observations.",
+      "de": "Bastelt ein kleines Heft für Naturbeobachtungen."
+    },
+    {
+      "fa": "یک تصویر از یک منظره را با کلمات توصیف کنید؛ هر نفر یک جزئیات اضافه کند.",
+      "en": "Describe a landscape in words, each adding one detail.",
+      "de": "Beschreibt eine Landschaft mit Worten und ergänzt abwechselnd ein Detail."
+    },
+    {
+      "fa": "با همکاری هم یک کار کوچک خانه را انجام دهید که کار بقیه را آسان کند.",
+      "en": "Work together on one small household task that helps everyone.",
+      "de": "Erledigt gemeinsam eine kleine Haushaltsaufgabe, die allen hilft."
+    },
+    {
+      "fa": "برای یکی از اعضای خانواده یک پیام تشکر کوتاه بنویسید.",
+      "en": "Write a short thank-you note for a family member.",
+      "de": "Schreibt einem Familienmitglied eine kurze Dankesnachricht."
+    },
+    {
+      "fa": "یک وسیله مشترک را مرتب و در جای درستش قرار دهید.",
+      "en": "Tidy a shared item and put it back where it belongs.",
+      "de": "Räumt einen gemeinsam genutzten Gegenstand auf und legt ihn an seinen Platz."
+    },
+    {
+      "fa": "با توافق خانواده، یک میز یا فضای مشترک را برای همه مرتب کنید.",
+      "en": "With the family's agreement, tidy a shared table or space for everyone.",
+      "de": "Räumt mit Zustimmung der Familie einen gemeinsamen Tisch oder Bereich auf."
+    },
+    {
+      "fa": "یک کار کوچک را که مدت‌ها عقب افتاده، با هم تمام کنید.",
+      "en": "Finish one small task you have been putting off together.",
+      "de": "Erledigt gemeinsam eine kleine Aufgabe, die ihr aufgeschoben habt."
+    },
+    {
+      "fa": "برای کسی که روز شلوغی دارد یک یادداشت دلگرم‌کننده بگذارید.",
+      "en": "Leave an encouraging note for someone having a busy day.",
+      "de": "Hinterlasst einer Person mit einem vollen Tag eine aufmunternde Notiz."
+    },
+    {
+      "fa": "کتاب‌ها یا وسایل مشترک را مرتب کنید و چیزهای قابل‌استفاده را نگه دارید.",
+      "en": "Organise shared books or supplies and keep usable items.",
+      "de": "Sortiert gemeinsam Bücher oder Materialien und behaltet Brauchbares."
+    },
+    {
+      "fa": "برای یک همسایه یا آشنای مورداعتماد یک احوال‌پرسی دوستانه انجام دهید.",
+      "en": "Send a friendly greeting to a trusted neighbour or acquaintance.",
+      "de": "Grüßt eine vertraute Nachbarin, einen Nachbarn oder Bekannte freundlich."
+    },
+    {
+      "fa": "هر نفر یک کار کوچک را انتخاب کند تا بار کار دیگری کمتر شود.",
+      "en": "Each choose one small task to make someone else's day easier.",
+      "de": "Wählt jeweils eine kleine Aufgabe, um jemand anderem den Tag zu erleichtern."
+    },
+    {
+      "fa": "با هم یک جعبه وسایل قابل‌بازیافت و تمیز را مرتب کنید.",
+      "en": "Sort a box of clean recyclable materials together.",
+      "de": "Sortiert gemeinsam eine Kiste mit sauberen Recyclingmaterialien."
+    },
+    {
+      "fa": "یک کارت تبریک یا تشکر برای معلم، مربی یا فرد کمک‌کننده بسازید.",
+      "en": "Make a greeting or thank-you card for a teacher, coach or helper.",
+      "de": "Bastelt eine Gruß- oder Dankeskarte für eine Lehrkraft, einen Trainer oder eine helfende Person."
+    },
+    {
+      "fa": "یک فهرست کوتاه از کارهای خانه تهیه کنید و هر نفر یک مورد را انتخاب کند.",
+      "en": "Make a short household task list and let each choose one item.",
+      "de": "Erstellt eine kurze Haushaltsliste und wählt jeweils eine Aufgabe aus."
+    },
+    {
+      "fa": "برای یکی از اعضای خانواده یک لیوان آب یا میان‌وعده آماده کنید.",
+      "en": "Prepare a glass of water or a snack for a family member.",
+      "de": "Bereitet einem Familienmitglied ein Glas Wasser oder einen Snack zu."
+    },
+    {
+      "fa": "یک پیام مثبت برای گروه خانوادگی بنویسید، بدون انتشار اطلاعات خصوصی.",
+      "en": "Write a positive message for the family group without sharing private information.",
+      "de": "Schreibt eine positive Nachricht in die Familiengruppe, ohne private Informationen zu teilen."
+    },
+    {
+      "fa": "وسایل بازی یا سرگرمی مشترک را بعد از استفاده مرتب کنید.",
+      "en": "Put shared games or activity supplies away after using them.",
+      "de": "Räumt gemeinsam genutzte Spiele oder Bastelsachen nach dem Gebrauch auf."
+    },
+    {
+      "fa": "از یک عضو خانواده بپرسید امروز چه کمکی برایش مفید است.",
+      "en": "Ask a family member what help would be useful today.",
+      "de": "Fragt ein Familienmitglied, welche Hilfe heute nützlich wäre."
+    },
+    {
+      "fa": "یک غذای ساده یا میان‌وعده را برای تقسیم با دیگران آماده کنید.",
+      "en": "Prepare a simple meal or snack to share with others.",
+      "de": "Bereitet eine einfache Mahlzeit oder einen Snack zum Teilen vor."
+    },
+    {
+      "fa": "با هم برای یک کار داوطلبانه مناسب سن و امن در محله ایده‌پردازی کنید.",
+      "en": "Brainstorm a safe, age-appropriate way to help in your community.",
+      "de": "Überlegt gemeinsam, wie ihr euch sicher und altersgerecht in eurer Umgebung engagieren könnt."
+    },
+    {
+      "fa": "به یک نفر که از او چیزی یاد گرفته‌اید پیام تشکر بدهید.",
+      "en": "Thank someone who has taught you something.",
+      "de": "Bedankt euch bei jemandem, von dem ihr etwas gelernt habt."
+    },
+    {
+      "fa": "یک قفسه یا کشوی مشترک را فقط با اجازه صاحبش مرتب کنید.",
+      "en": "Organise a shared shelf or drawer only with its owner's permission.",
+      "de": "Sortiert ein gemeinsames Regal oder eine Schublade nur mit Zustimmung der Person."
+    },
+    {
+      "fa": "برای یکی از اعضای خانواده یک کار خوشایند و کوچک انتخاب کنید.",
+      "en": "Choose one small thoughtful thing to do for a family member.",
+      "de": "Überlegt euch eine kleine nette Geste für ein Familienmitglied."
+    },
+    {
+      "fa": "یک وسیله سالم و تمیز را که دیگر استفاده نمی‌کنید برای اهدا کنار بگذارید.",
+      "en": "Set aside a clean, usable item you no longer need to donate.",
+      "de": "Legt einen sauberen, brauchbaren Gegenstand, den ihr nicht mehr benötigt, zum Spenden beiseite."
+    },
+    {
+      "fa": "یک یادداشت راهنما برای استفاده بهتر از یک وسیله مشترک بنویسید.",
+      "en": "Write a helpful note explaining how to use a shared item.",
+      "de": "Schreibt eine hilfreiche Notiz zur Nutzung eines gemeinsam verwendeten Gegenstands."
+    },
+    {
+      "fa": "یک کار گروهی کوچک را با تقسیم منصفانه وظایف انجام دهید.",
+      "en": "Complete a small team task by sharing jobs fairly.",
+      "de": "Erledigt eine kleine Teamaufgabe mit fairer Aufgabenverteilung."
+    },
+    {
+      "fa": "از یک فرد باتجربه بخواهید یک مهارت ساده را به شما آموزش دهد.",
+      "en": "Ask an experienced person to teach you a simple skill.",
+      "de": "Bittet eine erfahrene Person, euch eine einfache Fähigkeit beizubringen."
+    },
+    {
+      "fa": "برای یک روز شلوغ، کارها را با هم اولویت‌بندی کنید.",
+      "en": "Prioritise tasks together for a busy day.",
+      "de": "Setzt gemeinsam Prioritäten für einen vollen Tag."
+    },
+    {
+      "fa": "یک پیام یا کارت دلگرم‌کننده برای دوستی که کمتر دیده‌اید آماده کنید.",
+      "en": "Prepare an encouraging note or card for a friend you have not seen recently.",
+      "de": "Bereitet eine aufmunternde Nachricht oder Karte für einen Freund vor, den ihr länger nicht gesehen habt."
+    },
+    {
+      "fa": "یک جعبه کوچک برای جمع‌آوری یادداشت‌های مهربانانه درست کنید.",
+      "en": "Make a small box for collecting kind notes.",
+      "de": "Bastelt eine kleine Box für freundliche Notizen."
+    },
+    {
+      "fa": "یک برنامه کوچک برای کمک به مرتب‌کردن فضای مشترک طراحی کنید.",
+      "en": "Plan a small activity to organise a shared space.",
+      "de": "Plant eine kleine Aktion, um einen gemeinsamen Bereich aufzuräumen."
+    },
+    {
+      "fa": "یک فهرست از وسایلی تهیه کنید که می‌توانند دوباره استفاده شوند.",
+      "en": "List items that could be reused instead of discarded.",
+      "de": "Listet Dinge auf, die wiederverwendet werden können."
+    },
+    {
+      "fa": "برای یک نفر از اعضای خانواده یک کار روزمره را داوطلبانه انجام دهید.",
+      "en": "Volunteer to do one everyday task for a family member.",
+      "de": "Übernehmt freiwillig eine alltägliche Aufgabe für ein Familienmitglied."
+    },
+    {
+      "fa": "با هم یک کتاب یا وسیله مشترک را تعمیر یا مرتب کنید، اگر امکانش هست.",
+      "en": "Repair or organise a shared book or item together, if possible.",
+      "de": "Repariert oder ordnet gemeinsam ein Buch oder einen Gegenstand, falls möglich."
+    },
+    {
+      "fa": "از یک دوست یا خویشاوند مورداعتماد درباره حالش احوال‌پرسی کنید.",
+      "en": "Check in on a trusted friend or relative and ask how they are.",
+      "de": "Fragt bei einem vertrauten Freund oder Verwandten nach, wie es ihm geht."
+    },
+    {
+      "fa": "یک فهرست از کارهای کوچکی بنویسید که جمع‌کردنشان خانه را دلپذیرتر می‌کند.",
+      "en": "List small tasks that make a home more pleasant when done together.",
+      "de": "Listet kleine Aufgaben auf, die das Zuhause schöner machen, wenn man sie gemeinsam erledigt."
+    },
+    {
+      "fa": "یک پیام تشویقی برای کسی که تلاش کرده بنویسید.",
+      "en": "Write an encouraging message for someone who has been trying hard.",
+      "de": "Schreibt eine ermutigende Nachricht an jemanden, der sich Mühe gegeben hat."
+    },
+    {
+      "fa": "یک کار گروهی ساده را با زمان‌بندی و تقسیم وظیفه انجام دهید.",
+      "en": "Complete a simple team task with a plan and shared roles.",
+      "de": "Erledigt eine einfache Teamaufgabe mit Plan und klar verteilten Rollen."
+    },
+    {
+      "fa": "چند وسیله تمیز و سالم را برای اهدای خانوادگی یا خیریه بررسی کنید.",
+      "en": "Review clean, usable items that could be donated as a family.",
+      "de": "Prüft gemeinsam saubere, brauchbare Dinge, die gespendet werden könnten."
     }
   ]
 }
