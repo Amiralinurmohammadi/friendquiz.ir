@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e85a8d">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://friendquiz.ir/account/">
+  <title>حساب کاربری | FriendQuiz</title>
+  <link rel="stylesheet" href="/assets/css/account.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FriendQuiz">
+        <span class="brand-mark" aria-hidden="true">FQ</span>
+        <span><strong>FriendQuiz</strong><small data-t="brandSubtitle">حساب کاربری</small></span>
+      </a>
+      <div class="top-actions">
+        <label class="sr-only" for="languagePicker" data-t="languageLabel">زبان</label>
+        <select id="languagePicker" class="select-control" aria-label="Language">
+          <option value="fa">فارسی</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+      </div>
+    </header>
+
+    <main class="account-main">
+      <section class="welcome">
+        <span class="eyebrow" data-t="eyebrow">حساب FriendQuiz</span>
+        <h1 data-t="pageHeading">به فضای کاربری FriendQuiz خوش آمدی</h1>
+        <p data-t="pageIntro">یک حساب بساز تا بتوانی پروفایل خودت را مدیریت کنی. برای شرکت در آزمون دوستی همچنان به حساب نیاز نداری.</p>
+      </section>
+
+      <div id="globalStatus" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <section id="setupNotice" class="setup-notice" hidden>
+        <div class="notice-icon" aria-hidden="true">⚙️</div>
+        <div>
+          <h2 data-t="setupTitle">اتصال حساب کاربری هنوز کامل نشده است</h2>
+          <p data-t="setupText">برای فعال‌شدن ثبت‌نام و ورود، مدیر سایت باید پروژه Supabase را در فایل تنظیمات عمومی و داشبورد آن پیکربندی کند. در این وضعیت هیچ حسابی ساخته نمی‌شود.</p>
+          <a href="/AUTH_SETUP.md" data-t="setupGuide">راهنمای راه‌اندازی برای مدیر سایت</a>
+        </div>
+      </section>
+
+      <section id="authWorkspace" class="panel auth-panel">
+        <div id="authTabs" class="tabs" role="tablist" aria-label="Authentication">
+          <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true" data-mode="login" data-t="loginTab">ورود</button>
+          <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false" data-mode="signup" data-t="signupTab">ثبت‌نام</button>
+        </div>
+
+        <form id="loginForm" class="form-view" novalidate>
+          <div class="form-heading">
+            <h2 data-t="loginHeading">ورود به حساب</h2>
+            <p data-t="loginIntro">با ایمیل و رمز عبورت وارد شو.</p>
+          </div>
+          <label for="loginEmail" data-t="emailLabel">ایمیل</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" required maxlength="254" data-ph="emailPlaceholder" placeholder="name@example.com">
+          <label for="loginPassword" data-t="passwordLabel">رمز عبور</label>
+          <div class="password-field">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-target="loginPassword" data-t="showPassword">نمایش</button>
+          </div>
+          <button class="text-button forgot-link" id="showForgot" type="button" data-t="forgotPassword">رمز عبور را فراموش کرده‌ام</button>
+          <button class="submit-button" type="submit" data-t="loginSubmit">ورود</button>
+        </form>
+
+        <form id="signupForm" class="form-view" hidden novalidate>
+          <div class="form-heading">
+            <h2 data-t="signupHeading">ساخت حساب جدید</h2>
+            <p data-t="signupIntro">فقط اطلاعات ضروری حساب را وارد کن.</p>
+          </div>
+          <label for="displayName" data-t="displayNameLabel">نام نمایشی</label>
+          <input id="displayName" name="displayName" type="text" autocomplete="nickname" minlength="2" maxlength="40" required data-ph="displayNamePlaceholder" placeholder="نامی که نمایش داده می‌شود">
+          <label for="username" data-t="usernameLabel">نام کاربری یکتا</label>
+          <input id="username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" autocapitalize="none" spellcheck="false" required aria-describedby="usernameHelp">
+          <small id="usernameHelp" class="field-help" data-t="usernameHelp">۳ تا ۲۴ نویسه؛ فقط حروف انگلیسی، عدد و زیرخط.</small>
+          <div id="usernameStatus" class="field-status" aria-live="polite"></div>
+          <label for="signupEmail" data-t="emailLabel">ایمیل</label>
+          <input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="254" required data-ph="emailPlaceholder" placeholder="name@example.com">
+          <label for="signupPassword" data-t="passwordLabel">رمز عبور</label>
+          <div class="password-field">
+            <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="10" required aria-describedby="passwordHelp">
+            <button type="button" class="password-toggle" data-target="signupPassword" data-t="showPassword">نمایش</button>
+          </div>
+          <div class="strength-track" aria-hidden="true"><span id="passwordStrengthBar"></span></div>
+          <small id="passwordHelp" class="field-help" data-t="passwordHelp">حداقل ۱۰ نویسه و ترکیبی از حروف و عدد انتخاب کن.</small>
+          <label for="confirmPassword" data-t="confirmPasswordLabel">تکرار رمز عبور</label>
+          <div class="password-field">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required>
+            <button type="button" class="password-toggle" data-target="confirmPassword" data-t="showPassword">نمایش</button>
+          </div>
+          <p class="privacy-note" data-t="privacyNote">ایمیل خصوصی می‌ماند. برای نام نمایشی بهتر است از نام مستعار استفاده کنی و اطلاعات شخصی اضافه وارد نکنی.</p>
+          <button class="submit-button" type="submit" data-t="signupSubmit">ساخت حساب</button>
+        </form>
+
+        <form id="forgotForm" class="form-view" hidden novalidate>
+          <div class="form-heading">
+            <h2 data-t="forgotHeading">بازیابی رمز عبور</h2>
+            <p data-t="forgotIntro">ایمیل حسابت را وارد کن تا در صورت وجود حساب، راهنمای بازیابی برایت ارسال شود.</p>
+          </div>
+          <label for="forgotEmail" data-t="emailLabel">ایمیل</label>
+          <input id="forgotEmail" name="email" type="email" autocomplete="email" maxlength="254" required data-ph="emailPlaceholder" placeholder="name@example.com">
+          <button class="submit-button" type="submit" data-t="sendResetLink">ارسال لینک بازیابی</button>
+          <button id="backToLoginFromForgot" class="text-button" type="button" data-t="backToLogin">بازگشت به ورود</button>
+        </form>
+
+        <form id="recoveryForm" class="form-view" hidden novalidate>
+          <div class="form-heading">
+            <h2 data-t="newPasswordHeading">انتخاب رمز عبور جدید</h2>
+            <p data-t="newPasswordIntro">رمز عبور تازه‌ای برای حسابت انتخاب کن.</p>
+          </div>
+          <label for="newPassword" data-t="passwordLabel">رمز عبور</label>
+          <div class="password-field">
+            <input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="10" required>
+            <button type="button" class="password-toggle" data-target="newPassword" data-t="showPassword">نمایش</button>
+          </div>
+          <label for="newPasswordConfirm" data-t="confirmPasswordLabel">تکرار رمز عبور</label>
+          <input id="newPasswordConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required>
+          <button class="submit-button" type="submit" data-t="saveNewPassword">ذخیره رمز جدید</button>
+        </form>
+
+        <section id="confirmationPanel" class="confirmation-panel" hidden>
+          <div class="confirmation-icon" aria-hidden="true">✉️</div>
+          <h2 data-t="confirmTitle">ایمیلت را تأیید کن</h2>
+          <p data-t="confirmText">برای فعال‌شدن حساب، پیوند تأیید ارسال‌شده به ایمیلت را باز کن.</p>
+          <p id="confirmationEmail" class="email-chip"></p>
+          <button id="resendConfirmation" class="submit-button" type="button" data-t="resendConfirmation">ارسال دوباره ایمیل تأیید</button>
+          <button id="backToLoginFromConfirm" class="text-button" type="button" data-t="backToLogin">بازگشت به ورود</button>
+        </section>
+
+        <p class="panel-footnote" data-t="authFootnote">با ورود، نشست حساب از طریق Supabase مدیریت می‌شود؛ رمز عبور در کد یا دیتابیس عمومی FriendQuiz ذخیره نمی‌شود.</p>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="panel profile-panel">
+          <div class="dashboard-heading">
+            <div>
+              <span class="eyebrow" data-t="dashboardEyebrow">فضای شخصی</span>
+              <h2 data-t="dashboardTitle">پروفایل من</h2>
+              <p data-t="dashboardIntro">اطلاعات قابل‌نمایش حساب خودت را مدیریت کن.</p>
+            </div>
+            <button id="signOutButton" class="outline-button" type="button" data-t="signOut">خروج از حساب</button>
+          </div>
+          <div class="account-summary">
+            <div class="avatar-wrap">
+              <img id="avatarImage" alt="" hidden>
+              <span id="avatarFallback" aria-hidden="true">FQ</span>
+            </div>
+            <div class="summary-copy">
+              <strong id="summaryName"></strong>
+              <span id="summaryUsername"></span>
+              <span id="verificationStatus" class="verification-badge"></span>
+            </div>
+          </div>
+          <form id="profileForm" class="profile-form" novalidate>
+            <label for="profileDisplayName" data-t="displayNameLabel">نام نمایشی</label>
+            <input id="profileDisplayName" type="text" maxlength="40" minlength="2" required>
+            <label for="profileUsername" data-t="usernameLabel">نام کاربری</label>
+            <input id="profileUsername" type="text" maxlength="24" minlength="3" autocapitalize="none" spellcheck="false" required>
+            <label for="profileEmail" data-t="emailLabel">ایمیل</label>
+            <input id="profileEmail" type="email" readonly aria-readonly="true">
+            <label for="avatarFile" data-t="avatarLabel">تصویر پروفایل (اختیاری)</label>
+            <input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp">
+            <small class="field-help" data-t="avatarHelp">PNG، JPG یا WebP؛ حداکثر ۲ مگابایت.</small>
+            <button class="submit-button" type="submit" data-t="saveProfile">ذخیره تغییرات</button>
+          </form>
+          <div class="member-since"><span data-t="memberSince">عضویت از:</span> <time id="memberSinceDate"></time></div>
+        </div>
+
+        <div class="panel settings-panel">
+          <h2 data-t="settingsTitle">تنظیمات حساب</h2>
+          <p data-t="settingsIntro">برای امنیت بیشتر، هر از گاهی رمز عبورت را به‌روزرسانی کن.</p>
+          <form id="changePasswordForm" novalidate>
+            <label for="changePassword" data-t="newPasswordLabel">رمز عبور جدید</label>
+            <div class="password-field">
+              <input id="changePassword" type="password" autocomplete="new-password" minlength="10" required>
+              <button type="button" class="password-toggle" data-target="changePassword" data-t="showPassword">نمایش</button>
+            </div>
+            <label for="changePasswordConfirm" data-t="confirmPasswordLabel">تکرار رمز عبور</label>
+            <input id="changePasswordConfirm" type="password" autocomplete="new-password" minlength="10" required>
+            <button class="outline-button" type="submit" data-t="changePassword">تغییر رمز عبور</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <a href="/" data-t="backHome">بازگشت به FriendQuiz</a>
+        <span data-t="footerNote">آزمون دوستی همچنان بدون ثبت‌نام قابل استفاده است.</span>
+      </footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/reviews-config.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>
