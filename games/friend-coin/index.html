@@ -22,18 +22,18 @@
   <title>کوین دوستی | FriendQuiz</title>
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"WebApplication",
-    "name":"Friend Coin | FriendQuiz",
-    "url":"https://friendquiz.ir/games/friend-coin/",
-    "description":"A free tap-to-earn mini-game. Each tap adds one virtual FQ Coin stored locally on the player's device. The points have no monetary or cash value.",
-    "applicationCategory":"GameApplication",
-    "operatingSystem":"Any",
-    "browserRequirements":"JavaScript enabled",
-    "isAccessibleForFree":true,
-    "inLanguage":["fa","en","de"]
-  }
-  </script>
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "کوین دوستی | FriendQuiz",
+  "url": "https://friendquiz.ir/games/friend-coin/",
+  "description": "بازی رایگان و سرگرم‌کننده کوین دوستی در FriendQuiz؛ با هر لمس یک FQ Coin مجازی اضافه می‌شود و موجودی فقط روی دستگاه کاربر ذخیره می‌شود. این امتیاز ارزش مالی یا نقدی ندارد.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript enabled",
+  "isAccessibleForFree": true,
+  "inLanguage": "fa"
+}
+</script>
   <style>
     :root{color-scheme:light;--bg:#f7f2f5;--surface:#fff;--surface-soft:#fbf6f8;--text:#31232c;--muted:#796875;--line:#eadde4;--pink:#e85a8d;--pink-dark:#bd356b;--pink-soft:#fae7ef;--gold:#dba33f;--gold-light:#f5d992;--green:#168451;--shadow:0 14px 36px rgba(61,30,47,.08)}
     :root[data-theme="dark"]{color-scheme:dark;--bg:#1d171e;--surface:#2a222b;--surface-soft:#332a34;--text:#f7edf2;--muted:#c0aeb9;--line:#4a3b49;--pink:#f078a5;--pink-dark:#f28ab0;--pink-soft:#432b39;--gold:#e4b75e;--gold-light:#f7dda0;--green:#62c38e;--shadow:0 14px 36px rgba(0,0,0,.24)}
@@ -271,6 +271,18 @@
       setMeta('meta[name="twitter:title"]', document.title);
       setMeta('meta[name="twitter:description"]', descriptions[language]);
       setMeta('meta[property="og:locale"]', language === "fa" ? "fa_IR" : language === "de" ? "de_DE" : "en_US");
+      const schemaNode = document.querySelector('script[type="application/ld+json"]');
+      if (schemaNode) {
+        try {
+          const schema = JSON.parse(schemaNode.textContent);
+          schema.name = document.title;
+          schema.description = descriptions[language];
+          schema.inLanguage = language;
+          schemaNode.textContent = JSON.stringify(schema);
+        } catch (error) {
+          console.warn("Friend Coin structured data could not be localised:", error);
+        }
+      }
       if (persist) safeSet(LANG_KEY, language);
       updateBalance();
     }
