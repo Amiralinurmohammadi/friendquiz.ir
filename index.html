@@ -667,7 +667,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 
 /* Main navigation and Friendship Awards */
 .primary-nav{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;
   margin:0 0 28px;padding:9px;border:1px solid var(--border);
   border-radius:17px;background:var(--card);box-shadow:0 8px 25px rgba(80,20,50,.055)
 }
@@ -678,6 +678,8 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   font-weight:900;text-decoration:none;transition:background .18s,border-color .18s,transform .18s
 }
 .primary-nav-link:hover{transform:translateY(-1px);border-color:var(--pink);background:var(--pink-soft)}
+.primary-nav.has-session{grid-template-columns:repeat(4,minmax(0,1fr))}
+.primary-nav-link[hidden]{display:none!important}
 .nav-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--card);font-size:15px}
 .nav-profile{cursor:not-allowed;opacity:.72;background:var(--card);border-color:var(--border)}
 .profile-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pink-soft);border:1px solid var(--border);font-size:17px}
@@ -808,10 +810,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
     <a class="primary-nav-link" href="/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">دانشگاه FriendQuiz</span></a>
     <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">مدارک دوستی</span></a>
-    <button class="nav-profile" type="button" disabled aria-disabled="true" title="به‌زودی" data-i18n-label="profileComingSoon">
-      <span class="profile-avatar" aria-hidden="true">👤</span>
-      <span class="nav-profile-copy"><span data-i18n="navProfile">پروفایل کاربری</span><small data-i18n="comingSoon">به‌زودی</small></span>
-    </button>
+    <a class="primary-nav-link auth-nav-link" id="navLoginLink" href="/account/?mode=login"><span class="nav-icon" aria-hidden="true">🔐</span><span data-i18n="navLogin">ورود</span></a>
+    <a class="primary-nav-link auth-nav-link" id="navSignupLink" href="/account/?mode=signup"><span class="nav-icon" aria-hidden="true">✨</span><span data-i18n="navSignup">ثبت‌نام</span></a>
+    <a class="primary-nav-link auth-nav-link" id="navProfileLink" href="/account/" hidden><span class="nav-icon" aria-hidden="true">👤</span><span data-i18n="navProfile">پروفایل من</span></a>
   </nav>
 
   <header class="brand">
@@ -1133,7 +1134,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       navGames: "بازی‌های مخصوص",
       navUniversity: "دانشگاه FriendQuiz",
       navCertificates: "مدارک دوستی",
-      navProfile: "پروفایل کاربری",
+      navProfile: "پروفایل من",
+      navLogin: "ورود",
+      navSignup: "ثبت‌نام",
       gamesSectionTitle: "بازی‌های مخصوص فرندکوییز",
       gamesSectionIntro: "بازی‌های کوچک و مستقل FriendQuiz را انتخاب کن و تجربه‌ای تازه داشته باش.",
       friendCoinTitle: "کوین دوستی",
@@ -1248,7 +1251,9 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       navGames: "Special games",
       navUniversity: "FriendQuiz Academy",
       navCertificates: "Friendship awards",
-      navProfile: "User profile",
+      navProfile: "My profile",
+      navLogin: "Sign in",
+      navSignup: "Sign up",
       gamesSectionTitle: "FriendQuiz special games",
       gamesSectionIntro: "Choose a small FriendQuiz game and try a different kind of challenge.",
       friendCoinTitle: "Friend Coin",
@@ -1363,7 +1368,9 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       navGames: "Spezielle Spiele",
       navUniversity: "FriendQuiz Akademie",
       navCertificates: "Freundschaftsurkunden",
-      navProfile: "Benutzerprofil",
+      navProfile: "Mein Profil",
+      navLogin: "Anmelden",
+      navSignup: "Registrieren",
       gamesSectionTitle: "FriendQuiz-Spezialspiele",
       gamesSectionIntro: "Wähle ein kleines FriendQuiz-Spiel und entdecke eine neue Herausforderung.",
       friendCoinTitle: "Freundschafts-Coin",
@@ -2599,6 +2606,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
 
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="/assets/js/auth-nav.js" defer></script>
 
 </body>
 </html>
