@@ -655,6 +655,68 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 .review-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:680px){.reviews-layout{grid-template-columns:1fr}.reviews-panel{padding:15px}}
 
+
+/* Main navigation and Friendship Awards */
+.primary-nav{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  margin:0 0 28px;padding:9px;border:1px solid var(--border);
+  border-radius:17px;background:var(--card);box-shadow:0 8px 25px rgba(80,20,50,.055)
+}
+.primary-nav-link,.nav-profile{
+  min-width:0;min-height:54px;padding:9px 13px;display:flex;align-items:center;
+  justify-content:center;gap:9px;border:1px solid transparent;border-radius:12px;
+  color:var(--text);background:var(--surface-2);font:inherit;font-size:13px;
+  font-weight:900;text-decoration:none;transition:background .18s,border-color .18s,transform .18s
+}
+.primary-nav-link:hover{transform:translateY(-1px);border-color:var(--pink);background:var(--pink-soft)}
+.nav-icon{width:29px;height:29px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--card);font-size:15px}
+.nav-profile{cursor:not-allowed;opacity:.72;background:var(--card);border-color:var(--border)}
+.profile-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pink-soft);border:1px solid var(--border);font-size:17px}
+.nav-profile-copy{display:grid;gap:2px;text-align:start}
+.nav-profile-copy small{color:var(--pink-dark);font-size:10px;font-weight:900}
+.credentials-section{scroll-margin-top:24px}
+.credentials-heading{text-align:center;margin:0 auto 22px;max-width:680px}
+.credentials-kicker{display:inline-block;margin-bottom:8px;color:var(--pink-dark);font:900 10px/1.5 Arial,sans-serif;letter-spacing:2px}
+.credentials-heading h3{margin:0 0 8px}
+.credentials-heading p{margin:0;color:var(--muted)}
+.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.credential-card{
+  position:relative;overflow:hidden;min-width:0;padding:19px 18px 17px;
+  border:1px solid color-mix(in srgb,var(--credential-accent) 42%,#fff);
+  border-radius:15px;background:linear-gradient(145deg,#fff 0%,var(--credential-tint) 100%);
+  color:#342634;text-align:center;box-shadow:0 8px 22px rgba(30,20,30,.055)
+}
+.credential-card:before,.credential-card:after{content:"";position:absolute;pointer-events:none;border:1px solid color-mix(in srgb,var(--credential-accent) 32%,transparent);border-radius:50%}
+.credential-card:before{width:180px;height:180px;top:-126px;inset-inline-end:-70px}
+.credential-card:after{width:140px;height:140px;bottom:-112px;inset-inline-start:-58px}
+.credential-diploma{--credential-accent:#a77a28;--credential-deep:#765014;--credential-tint:#fbf2d9}
+.credential-bachelor{--credential-accent:#4774a8;--credential-deep:#254c7c;--credential-tint:#eaf2fb}
+.credential-master{--credential-accent:#318475;--credential-deep:#1c6256;--credential-tint:#e4f4ef}
+.credential-phd{--credential-accent:#7953a0;--credential-deep:#543477;--credential-tint:#f0e9f8}
+.credential-card-top{position:relative;display:flex;justify-content:space-between;gap:8px;color:var(--credential-deep);font-size:9px;font-weight:900;letter-spacing:.5px}
+.credential-card-top span:first-child{font-family:Arial,sans-serif;letter-spacing:1.5px}
+.credential-seal{width:58px;height:58px;margin:18px auto 10px;display:grid;place-items:center;border:2px solid var(--credential-accent);border-radius:50%;outline:1px solid color-mix(in srgb,var(--credential-accent) 48%,transparent);outline-offset:4px;color:var(--credential-deep);font:900 17px/1 Arial,sans-serif;background:rgba(255,255,255,.55)}
+.credential-card h4{position:relative;margin:0 0 6px;color:var(--credential-deep);font-size:19px;font-weight:900}
+.credential-range{position:relative;display:inline-block;padding:5px 10px;border:1px solid color-mix(in srgb,var(--credential-accent) 30%,transparent);border-radius:7px;color:var(--credential-deep);background:rgba(255,255,255,.65);font-size:11px;font-weight:900}
+.credential-card p{position:relative;margin:11px 0 0;color:#665a67;font-size:12px;line-height:1.8}
+.credentials-note{padding:13px 15px;border-inline-start:3px solid var(--pink);border-radius:9px;background:var(--surface-2);font-size:12px!important;line-height:1.9}
+.credentials-cta{min-height:45px;padding:10px 17px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:var(--pink);color:#fff!important;font-size:13px;font-weight:900;text-decoration:none!important}
+.credentials-cta:hover{background:var(--pink-dark)}
+.certificate-recipient-field{max-width:440px;margin:0 auto 15px;text-align:start}
+.certificate-recipient-field label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px;font-weight:800}
+.certificate-recipient-field input{
+  width:100%;min-height:45px;padding:10px 12px;border:1px solid var(--border);
+  border-radius:10px;background:var(--card);color:var(--text);font:inherit;font-size:14px
+}
+.certificate-recipient-field input:focus{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:680px){
+  .primary-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:20px;padding:7px}
+  .primary-nav-link,.nav-profile{min-height:48px;padding:8px 9px;font-size:12px}
+  .nav-profile{grid-column:1/-1}
+  .credential-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .credential-card{padding:17px}
+}
+
 </style>
 </head>
 
@@ -670,6 +732,24 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     <button id="langBtn" class="tool" type="button" data-i18n-label="langLabel">🌐</button>
     <button id="themeBtn" class="tool" type="button" data-i18n-label="themeLabel">🌙</button>
   </div>
+
+  <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز">
+    <a class="primary-nav-link" href="#intro">
+      <span class="nav-icon" aria-hidden="true">🎮</span>
+      <span data-i18n="navGames">بازی‌های مخصوص</span>
+    </a>
+    <a class="primary-nav-link" href="#friendship-certificates">
+      <span class="nav-icon" aria-hidden="true">🏅</span>
+      <span data-i18n="navCertificates">مدارک دوستی</span>
+    </a>
+    <button class="nav-profile" type="button" disabled aria-disabled="true" title="به‌زودی">
+      <span class="profile-avatar" aria-hidden="true">👤</span>
+      <span class="nav-profile-copy">
+        <span data-i18n="navProfile">پروفایل کاربری</span>
+        <small data-i18n="comingSoon">به‌زودی</small>
+      </span>
+    </button>
+  </nav>
 
   <header class="brand">
     <div class="brand-heart" aria-hidden="true">FQ</div>
@@ -728,14 +808,18 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     <div id="answerList" class="interest-list" aria-label="خلاصه پاسخ‌های آزمون"></div>
 
     <div class="certificate-tools">
-      <h3 id="certificateHeading">🏅 گواهینامه رفاقت</h3>
-      <p id="certificateDescription">نتیجه‌ات را به یک کارت تصویری زیبا تبدیل کن و با دوستانت به اشتراک بگذار.</p>
-      <div class="certificate-actions">
-        <button id="makeCertificateBtn" class="btn primary" type="button">ساخت کارت رفاقت</button>
-        <button id="downloadCertificateBtn" class="btn secondary" type="button" hidden>دانلود تصویر</button>
-        <button id="shareCertificateBtn" class="btn secondary" type="button" hidden>اشتراک‌گذاری تصویر</button>
+      <h3 id="certificateHeading">مدرک افتخاری دوستی شما</h3>
+      <p id="certificateDescription">با توجه به نتیجه آزمون، مدرک افتخاری متناسب با امتیازت صادر می‌شود.</p>
+      <div class="certificate-recipient-field">
+        <label for="certificateRecipient" data-i18n="certificateRecipientLabel">نام دارنده مدرک (اختیاری)</label>
+        <input id="certificateRecipient" type="text" maxlength="40" autocomplete="off" data-i18n-placeholder="certificateRecipientPlaceholder" placeholder="نام دوستت را وارد کن">
       </div>
-      <canvas id="certificateCanvas" class="certificate-preview" width="1080" height="1350" role="img" aria-label="کارت تصویری نتیجه آزمون دوستی"></canvas>
+      <div class="certificate-actions">
+        <button id="makeCertificateBtn" class="btn primary" type="button" data-i18n="certificateCreate">ساخت مدرک دوستی</button>
+        <button id="downloadCertificateBtn" class="btn secondary" type="button" hidden data-i18n="certificateDownload">دانلود مدرک</button>
+        <button id="shareCertificateBtn" class="btn secondary" type="button" hidden data-i18n="certificateShare">اشتراک‌گذاری مدرک</button>
+      </div>
+      <canvas id="certificateCanvas" class="certificate-preview" width="1080" height="1350" role="img" aria-label="تصویر گواهی افتخاری دوستی FriendQuiz"></canvas>
     </div>
 
     <div class="actions">
@@ -752,6 +836,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   <nav class="seo-nav" aria-label="راهنمای بخش‌های فرند کوییز">
     <a href="#about-friendquiz">درباره فرند کوییز</a>
     <a href="#how-to-play">روش استفاده</a>
+    <a href="#friendship-certificates">مدارک دوستی</a>
     <a href="#friendquiz-faq">سؤالات متداول</a>
     <a href="#user-reviews">نظر کاربران</a>
   </nav>
@@ -771,6 +856,46 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       <li>در پایان، نتیجه و خلاصه پاسخ‌هایتان را ببینید و در صورت تمایل دوباره آزمون را انجام دهید.</li>
     </ol>
     <p>برای شروع، به <a href="#intro">بخش شروع آزمون</a> برگردید و زبان موردنظرتان را انتخاب کنید. پرسش‌ها را با توجه به شناخت خود از دوستتان پاسخ دهید. در پایان، امتیاز و پاسخ‌های ثبت‌شده را مرور کنید. اگر نتیجه برایتان جالب بود، آن را با دوستانتان به اشتراک بگذارید. برای آشنایی با امکانات صفحه، پاسخ پرسش‌های بخش بعدی را نیز بخوانید. همچنین می‌توانید با انتخاب گزینه شروع، آزمون تازه‌ای انجام دهید.</p>
+  </section>
+
+  <section id="friendship-certificates" class="seo-content credentials-section" aria-labelledby="credentials-title">
+    <div class="credentials-heading">
+      <span class="credentials-kicker">FRIENDQUIZ · FRIENDSHIP AWARDS</span>
+      <h3 id="credentials-title" data-i18n="credentialsTitle">مدارک افتخاری دوستی</h3>
+      <p data-i18n="credentialsIntro">با توجه به امتیاز آزمون، یکی از عنوان‌های افتخاری دوستی را دریافت کن.</p>
+    </div>
+    <div class="credential-grid">
+      <article class="credential-card credential-diploma">
+        <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
+        <div class="credential-seal" aria-hidden="true">I</div>
+        <h4 data-i18n="credentialDiploma">دیپلم دوستی</h4>
+        <span class="credential-range" data-i18n="credentialDiplomaBand">۱۰ تا ۲۰ از ۱۰۰</span>
+        <p data-i18n="credentialDiplomaDesc">شروع مسیر شناخت دقیق‌تر دوستت.</p>
+      </article>
+      <article class="credential-card credential-bachelor">
+        <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
+        <div class="credential-seal" aria-hidden="true">II</div>
+        <h4 data-i18n="credentialBachelor">لیسانس دوستی</h4>
+        <span class="credential-range" data-i18n="credentialBachelorBand">۳۰ تا ۴۰ از ۱۰۰</span>
+        <p data-i18n="credentialBachelorDesc">شناخت خوب و قابل‌توجه از سلیقه‌های دوستت.</p>
+      </article>
+      <article class="credential-card credential-master">
+        <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
+        <div class="credential-seal" aria-hidden="true">MSc</div>
+        <h4 data-i18n="credentialMaster">فوق‌لیسانس دوستی</h4>
+        <span class="credential-range" data-i18n="credentialMasterBand">۵۰ تا ۷۰ از ۱۰۰</span>
+        <p data-i18n="credentialMasterDesc">آشنایی قوی با علایق و انتخاب‌های دوستت.</p>
+      </article>
+      <article class="credential-card credential-phd">
+        <div class="credential-card-top"><span>FRIENDQUIZ</span><span data-i18n="credentialHonorary">گواهی افتخاری</span></div>
+        <div class="credential-seal" aria-hidden="true">PhD</div>
+        <h4 data-i18n="credentialPhd">PHD دوستی</h4>
+        <span class="credential-range" data-i18n="credentialPhdBand">۸۰ تا ۱۰۰ از ۱۰۰</span>
+        <p data-i18n="credentialPhdDesc">سطح عالی شناخت از دوستت؛ آفرین!</p>
+      </article>
+    </div>
+    <p class="credentials-note" data-i18n="credentialsDisclaimer">این عنوان‌ها جوایز افتخاری و سرگرمی FriendQuiz هستند و مدرک تحصیلی رسمی یا گواهی مورد تأیید نهاد آموزشی محسوب نمی‌شوند. با امتیاز صفر، مدرکی صادر نمی‌شود.</p>
+    <a class="credentials-cta" href="#intro" data-i18n="credentialsCta">شروع آزمون و دریافت مدرک</a>
   </section>
 
   <section id="friendquiz-faq" class="seo-content" aria-labelledby="faq-title">
@@ -921,6 +1046,44 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       feature3: "مناسب موبایل",
       feature3sub: "دکمه‌ها و کیبورد",
       start: "شروع کوییز",
+      navGames: "بازی‌های مخصوص",
+      navCertificates: "مدارک دوستی",
+      navProfile: "پروفایل کاربری",
+      comingSoon: "به‌زودی",
+      credentialsTitle: "مدارک افتخاری دوستی",
+      credentialsIntro: "با توجه به امتیاز آزمون، یکی از عنوان‌های افتخاری دوستی را دریافت کن.",
+      credentialHonorary: "گواهی افتخاری",
+      credentialDiploma: "دیپلم دوستی",
+      credentialDiplomaBand: "۱۰ تا ۲۰ از ۱۰۰",
+      credentialDiplomaDesc: "شروع مسیر شناخت دقیق‌تر دوستت.",
+      credentialBachelor: "لیسانس دوستی",
+      credentialBachelorBand: "۳۰ تا ۴۰ از ۱۰۰",
+      credentialBachelorDesc: "شناخت خوب و قابل‌توجه از سلیقه‌های دوستت.",
+      credentialMaster: "فوق‌لیسانس دوستی",
+      credentialMasterBand: "۵۰ تا ۷۰ از ۱۰۰",
+      credentialMasterDesc: "آشنایی قوی با علایق و انتخاب‌های دوستت.",
+      credentialPhd: "PHD دوستی",
+      credentialPhdBand: "۸۰ تا ۱۰۰ از ۱۰۰",
+      credentialPhdDesc: "سطح عالی شناخت از دوستت؛ آفرین!",
+      credentialsDisclaimer: "این عنوان‌ها جوایز افتخاری و سرگرمی FriendQuiz هستند و مدرک تحصیلی رسمی یا گواهی مورد تأیید نهاد آموزشی محسوب نمی‌شوند. با امتیاز صفر، مدرکی صادر نمی‌شود.",
+      credentialsCta: "شروع آزمون و دریافت مدرک",
+      certificateHeading: "مدرک افتخاری دوستی شما",
+      certificateReadyDesc: "امتیازت در بازه دریافت این عنوان قرار دارد. نام دارنده را وارد کن و تصویر مدرک را بساز.",
+      noCredentialTitle: "مدرک دوستی نداری",
+      noCredentialDesc: "با امتیاز صفر، مدرکی صادر نمی‌شود. می‌توانی دوباره آزمون را انجام بدهی و نتیجه بهتری بگیری.",
+      certificateNotEligible: "امتیاز فعلی در بازه صدور هیچ‌کدام از مدارک نیست.",
+      certificateCreate: "ساخت مدرک دوستی",
+      certificateDownload: "دانلود مدرک",
+      certificateShare: "اشتراک‌گذاری مدرک",
+      certificateRecipientLabel: "نام دارنده مدرک (اختیاری)",
+      certificateRecipientPlaceholder: "نام دوستت را وارد کن",
+      certificateRecipientDefault: "دوست فرندکوییز",
+      certificateDocumentTitle: "گواهی افتخاری دوستی",
+      certificateSubtitle: "بر پایه نتیجه آزمون شناخت دوستان",
+      certificateScoreLabel: "امتیاز آزمون",
+      certificateDate: "تاریخ صدور",
+      certificateSite: "FriendQuiz • گواهی افتخاری",
+      certificateDisclaimer: "این گواهی برای سرگرمی صادر شده و مدرک تحصیلی رسمی نیست.",
       dailyTitle: "چالش روزانه FriendQuiz", dailyDescription: "هر روز به ۵ سؤال منتخب پاسخ بده. سؤال‌های امروز برای همه یکسان هستند و فردا تغییر می‌کنند.", dailyCount: "۵ سؤال روزانه", dailyStart: "شروع چالش امروز", dailyDone: "چالش امروز را کامل کردی! فردا برای سؤال‌های تازه برگرد.", dailyLabel: "چالش روزانه فرند کوییز",
       langTitle: "زبانت را انتخاب کن",
       langText: "با انتخاب زبان، همه‌ی متن‌های سایت عوض می‌شود. هر وقت خواستی از دکمه‌ی 🌐 بالای صفحه هم می‌توانی عوضش کنی.",
@@ -991,6 +1154,44 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       feature3: "Mobile friendly",
       feature3sub: "Buttons & keyboard",
       start: "Start quiz",
+      navGames: "Special games",
+      navCertificates: "Friendship awards",
+      navProfile: "User profile",
+      comingSoon: "Coming soon",
+      credentialsTitle: "Honorary Friendship Awards",
+      credentialsIntro: "Your quiz score determines which honorary friendship title you can receive.",
+      credentialHonorary: "Honorary award",
+      credentialDiploma: "Friendship Diploma",
+      credentialDiplomaBand: "10–20 out of 100",
+      credentialDiplomaDesc: "The first step toward knowing your friend better.",
+      credentialBachelor: "Friendship Bachelor's",
+      credentialBachelorBand: "30–40 out of 100",
+      credentialBachelorDesc: "A good understanding of your friend's preferences.",
+      credentialMaster: "Friendship Master's",
+      credentialMasterBand: "50–70 out of 100",
+      credentialMasterDesc: "Strong knowledge of your friend's interests and choices.",
+      credentialPhd: "Friendship PhD",
+      credentialPhdBand: "80–100 out of 100",
+      credentialPhdDesc: "Excellent knowledge of your friend. Well done!",
+      credentialsDisclaimer: "These are honorary FriendQuiz entertainment awards, not academic qualifications or certificates endorsed by an educational institution. No award is issued for a score of zero.",
+      credentialsCta: "Take the quiz and earn an award",
+      certificateHeading: "Your honorary friendship award",
+      certificateReadyDesc: "Your score qualifies for this title. Enter the recipient's name and create the certificate image.",
+      noCredentialTitle: "No friendship award yet",
+      noCredentialDesc: "A score of zero does not earn an award. You can retake the quiz and try for a better result.",
+      certificateNotEligible: "This score does not fall within an award range.",
+      certificateCreate: "Create friendship award",
+      certificateDownload: "Download award",
+      certificateShare: "Share award",
+      certificateRecipientLabel: "Recipient name (optional)",
+      certificateRecipientPlaceholder: "Enter your friend's name",
+      certificateRecipientDefault: "FriendQuiz friend",
+      certificateDocumentTitle: "Honorary Friendship Certificate",
+      certificateSubtitle: "Based on the Friend Interest Quiz result",
+      certificateScoreLabel: "Quiz score",
+      certificateDate: "Date issued",
+      certificateSite: "FriendQuiz • Honorary award",
+      certificateDisclaimer: "This certificate is for entertainment only and is not an academic qualification.",
       dailyTitle: "FriendQuiz Daily Challenge", dailyDescription: "Answer 5 selected questions every day. Everyone gets the same questions today; they change tomorrow.", dailyCount: "5 daily questions", dailyStart: "Start today’s challenge", dailyDone: "You completed today’s challenge! Come back tomorrow for fresh questions.", dailyLabel: "FriendQuiz Daily Challenge",
       langTitle: "Choose your language",
       langText: "This changes every text on the site. You can switch any time with the 🌐 button at the top.",
@@ -1061,6 +1262,44 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       feature3: "Für Handys optimiert",
       feature3sub: "Buttons & Tastatur",
       start: "Quiz starten",
+      navGames: "Spezielle Spiele",
+      navCertificates: "Freundschaftsurkunden",
+      navProfile: "Benutzerprofil",
+      comingSoon: "Demnächst",
+      credentialsTitle: "Ehrenurkunden der Freundschaft",
+      credentialsIntro: "Dein Quiz-Ergebnis bestimmt, welchen ehrenvollen Freundschaftstitel du erhältst.",
+      credentialHonorary: "Ehrenurkunde",
+      credentialDiploma: "Freundschafts-Diplom",
+      credentialDiplomaBand: "10–20 von 100",
+      credentialDiplomaDesc: "Der erste Schritt, deinen Freund besser kennenzulernen.",
+      credentialBachelor: "Bachelor der Freundschaft",
+      credentialBachelorBand: "30–40 von 100",
+      credentialBachelorDesc: "Gute Kenntnis der Vorlieben deines Freundes.",
+      credentialMaster: "Master der Freundschaft",
+      credentialMasterBand: "50–70 von 100",
+      credentialMasterDesc: "Sehr gute Kenntnis der Interessen und Entscheidungen deines Freundes.",
+      credentialPhd: "PhD der Freundschaft",
+      credentialPhdBand: "80–100 von 100",
+      credentialPhdDesc: "Ausgezeichnete Kenntnis deines Freundes. Glückwunsch!",
+      credentialsDisclaimer: "Diese Titel sind ehrenvolle Unterhaltungsauszeichnungen von FriendQuiz, keine offiziellen akademischen Abschlüsse oder von Bildungseinrichtungen anerkannten Zertifikate. Bei null Punkten wird keine Urkunde ausgestellt.",
+      credentialsCta: "Quiz starten und Urkunde erhalten",
+      certificateHeading: "Deine ehrenvolle Freundschaftsurkunde",
+      certificateReadyDesc: "Dein Ergebnis liegt im Bereich dieses Titels. Gib den Namen der Person ein und erstelle die Urkunde.",
+      noCredentialTitle: "Noch keine Freundschaftsurkunde",
+      noCredentialDesc: "Bei null Punkten wird keine Urkunde ausgestellt. Du kannst das Quiz erneut versuchen.",
+      certificateNotEligible: "Dieses Ergebnis liegt außerhalb der Urkundenbereiche.",
+      certificateCreate: "Freundschaftsurkunde erstellen",
+      certificateDownload: "Urkunde herunterladen",
+      certificateShare: "Urkunde teilen",
+      certificateRecipientLabel: "Name der ausgezeichneten Person (optional)",
+      certificateRecipientPlaceholder: "Name deines Freundes eingeben",
+      certificateRecipientDefault: "FriendQuiz-Freund",
+      certificateDocumentTitle: "Ehrenurkunde der Freundschaft",
+      certificateSubtitle: "Basierend auf dem Ergebnis des Freundes-Quiz",
+      certificateScoreLabel: "Quiz-Ergebnis",
+      certificateDate: "Ausstellungsdatum",
+      certificateSite: "FriendQuiz • Ehrenurkunde",
+      certificateDisclaimer: "Diese Urkunde dient nur der Unterhaltung und ist kein akademischer Abschluss.",
       dailyTitle: "FriendQuiz Tages-Challenge", dailyDescription: "Beantworte jeden Tag 5 ausgewählte Fragen. Heute sind sie für alle gleich und morgen ändern sie sich.", dailyCount: "5 Tagesfragen", dailyStart: "Heutige Challenge starten", dailyDone: "Du hast die heutige Challenge abgeschlossen! Komm morgen für neue Fragen zurück.", dailyLabel: "FriendQuiz Tages-Challenge",
       langTitle: "Wähle deine Sprache",
       langText: "Das ändert alle Texte der Seite. Mit dem 🌐-Button oben kannst du jederzeit wechseln.",
@@ -1526,6 +1765,16 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       item.appendChild(body);
       list.appendChild(item);
     });
+
+    const credential = friendshipCredential(percentage);
+    $("certificateHeading").textContent = credential ? t("certificateHeading") : t("noCredentialTitle");
+    $("certificateDescription").textContent = credential
+      ? t("certificateReadyDesc") + " (" + credential.title + ")"
+      : (percentage === 0 ? t("noCredentialDesc") : t("certificateNotEligible"));
+    $("makeCertificateBtn").hidden = !credential;
+    $("downloadCertificateBtn").hidden = true;
+    $("shareCertificateBtn").hidden = true;
+    $("certificateCanvas").classList.remove("visible");
   }
 
   // ------------------------------------------------------------------
@@ -1563,50 +1812,148 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
 
-  // Draw a downloadable friendship certificate locally; no data is uploaded.
-  function certificateText() {
-    const labels = {
-      fa: {title:"گواهینامه رفاقت",subtitle:"نتیجه آزمون شناخت دوستان",score:"امتیاز شما",outOf:"از",message:"سطح شناخت شما",site:"ساخته‌شده در FriendQuiz",date:"تاریخ"},
-      en: {title:"FRIENDSHIP CERTIFICATE",subtitle:"FRIEND QUIZ RESULT",score:"YOUR SCORE",outOf:"OUT OF",message:"YOUR FRIENDSHIP LEVEL",site:"Made with FriendQuiz",date:"DATE"},
-      de: {title:"FREUNDSCHAFTS-URKUNDE",subtitle:"FREUNDE-QUIZ ERGEBNIS",score:"DEIN ERGEBNIS",outOf:"VON",message:"EURE FREUNDSCHAFT",site:"Erstellt mit FriendQuiz",date:"DATUM"}
+  // Friendship awards are generated locally from the quiz score.
+  // Scores that do not match a defined band receive no certificate.
+  function friendshipCredential(percentage) {
+    const bands = [
+      { min: 10, max: 20, key: "credentialDiploma", seal: "I", accent: "#a77a28", deep: "#765014", pale: "#fbf2d9", frame: "classic" },
+      { min: 30, max: 40, key: "credentialBachelor", seal: "II", accent: "#4774a8", deep: "#254c7c", pale: "#eaf2fb", frame: "double" },
+      { min: 50, max: 70, key: "credentialMaster", seal: "MSc", accent: "#318475", deep: "#1c6256", pale: "#e4f4ef", frame: "laurel" },
+      { min: 80, max: 100, key: "credentialPhd", seal: "PhD", accent: "#7953a0", deep: "#543477", pale: "#f0e9f8", frame: "royal" }
+    ];
+    const band = bands.find((item) => percentage >= item.min && percentage <= item.max);
+    return band ? Object.assign({}, band, { title: t(band.key) }) : null;
+  }
+
+  function certificateText(credential) {
+    return {
+      title: t("certificateDocumentTitle"),
+      subtitle: t("certificateSubtitle"),
+      level: credential.title,
+      score: t("certificateScoreLabel"),
+      date: t("certificateDate"),
+      site: t("certificateSite"),
+      disclaimer: t("certificateDisclaimer"),
+      recipient: t("certificateRecipientLabel")
     };
-    return labels[state.lang] || labels.fa;
   }
 
   function drawCertificate() {
     if (!state.active) return;
+    const percentage = Math.round((state.score / state.active.total) * 100);
+    const credential = friendshipCredential(percentage);
+    if (!credential) return;
+
     const canvas = $("certificateCanvas");
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
     const w = canvas.width, h = canvas.height;
-    const percentage = Math.round((state.score / state.active.total) * 100);
-    const tier = resultTier(percentage);
-    const copy = certificateText();
+    const copy = certificateText(credential);
+    const recipient = $("certificateRecipient").value.trim() || t("certificateRecipientDefault");
+    const accent = credential.accent, deep = credential.deep;
+
     ctx.clearRect(0, 0, w, h);
     const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, "#fff0f6"); bg.addColorStop(.55, "#ffffff"); bg.addColorStop(1, "#ffe0ec");
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#ff4f91"; ctx.lineWidth = 18; ctx.strokeRect(38, 38, w-76, h-76);
-    ctx.strokeStyle = "#f4a8c6"; ctx.lineWidth = 3; ctx.strokeRect(62, 62, w-124, h-124);
-    ctx.textAlign = "center"; ctx.direction = state.lang === "fa" ? "rtl" : "ltr";
-    ctx.fillStyle = "#d92f70"; ctx.font = "bold 100px Arial, sans-serif";
-    ctx.fillText("💗", w/2, 255);
-    ctx.fillStyle = "#321b28"; ctx.font = "bold 54px Arial, sans-serif";
-    ctx.fillText(copy.title, w/2, 390, 900);
-    ctx.fillStyle = "#755467"; ctx.font = "32px Arial, sans-serif";
-    ctx.fillText(copy.subtitle, w/2, 465, 900);
-    ctx.fillStyle = "#d92f70"; ctx.font = "bold 150px Arial, sans-serif";
-    ctx.fillText(percentage + "%", w/2, 735);
-    ctx.fillStyle = "#755467"; ctx.font = "bold 38px Arial, sans-serif";
-    ctx.fillText(copy.score + ": " + state.score + " " + copy.outOf + " " + state.active.total, w/2, 820, 900);
-    ctx.fillStyle = "#321b28"; ctx.font = "bold 42px Arial, sans-serif";
-    ctx.fillText(copy.message, w/2, 950, 900);
-    ctx.fillStyle = "#d92f70"; ctx.font = "bold 48px Arial, sans-serif";
-    ctx.fillText(t(tier.key), w/2, 1040, 900);
-    ctx.fillStyle = "#755467"; ctx.font = "28px Arial, sans-serif";
-    const date = new Intl.DateTimeFormat(state.lang === "fa" ? "fa-IR" : state.lang === "de" ? "de-DE" : "en-US", {dateStyle:"medium"}).format(new Date());
-    ctx.fillText(copy.date + ": " + date, w/2, 1155, 900);
-    ctx.fillStyle = "#d92f70"; ctx.font = "bold 34px Arial, sans-serif";
-    ctx.fillText(copy.site, w/2, 1240, 900);
+    bg.addColorStop(0, "#fffefa");
+    bg.addColorStop(.52, "#ffffff");
+    bg.addColorStop(1, credential.pale);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Multi-line frame, with a different signature pattern for each award.
+    ctx.save();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 9;
+    ctx.strokeRect(35, 35, w - 70, h - 70);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(57, 57, w - 114, h - 114);
+    if (credential.frame === "double") {
+      ctx.lineWidth = 5;
+      ctx.strokeRect(77, 77, w - 154, h - 154);
+    } else if (credential.frame === "laurel") {
+      ctx.setLineDash([12, 8]);
+      ctx.strokeRect(78, 78, w - 156, h - 156);
+      ctx.setLineDash([]);
+    } else if (credential.frame === "royal") {
+      ctx.lineWidth = 3;
+      ctx.strokeRect(73, 73, w - 146, h - 146);
+      ctx.beginPath();
+      ctx.moveTo(115, 115); ctx.lineTo(965, 115);
+      ctx.moveTo(115, 1235); ctx.lineTo(965, 1235);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Corner ornaments.
+    ctx.fillStyle = accent;
+    [[104,104],[w-104,104],[104,h-104],[w-104,h-104]].forEach(([x,y]) => {
+      ctx.beginPath(); ctx.arc(x,y,10,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.strokeStyle=accent; ctx.lineWidth=2; ctx.stroke();
+    });
+
+    ctx.textAlign = "center";
+    ctx.direction = state.lang === "fa" ? "rtl" : "ltr";
+    ctx.fillStyle = deep;
+    ctx.font = "900 34px Arial, Tahoma, sans-serif";
+    ctx.fillText("F R I E N D Q U I Z", w / 2, 175, 850);
+    ctx.fillStyle = "#766878";
+    ctx.font = "28px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.title, w / 2, 265, 900);
+
+    // Distinctive level seal.
+    ctx.beginPath();
+    ctx.arc(w / 2, 405, 86, 0, Math.PI * 2);
+    ctx.fillStyle = credential.pale;
+    ctx.fill();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = accent;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(w / 2, 405, 69, 0, Math.PI * 2);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = deep;
+    ctx.font = credential.seal.length > 2 ? "900 36px Arial, sans-serif" : "900 48px Arial, sans-serif";
+    ctx.fillText(credential.seal, w / 2, 422, 140);
+
+    ctx.fillStyle = "#5f5260";
+    ctx.font = "30px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.subtitle, w / 2, 555, 900);
+    ctx.fillStyle = deep;
+    ctx.font = "900 68px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.level, w / 2, 665, 900);
+
+    ctx.fillStyle = "#574958";
+    ctx.font = "28px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.recipient, w / 2, 755, 900);
+    ctx.fillStyle = "#241c25";
+    ctx.font = "900 48px Tahoma, Arial, sans-serif";
+    ctx.fillText(recipient, w / 2, 825, 880);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(230, 850); ctx.lineTo(850, 850); ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.font = "900 112px Arial, Tahoma, sans-serif";
+    ctx.fillText(percentage + "%", w / 2, 1010);
+    ctx.fillStyle = "#5f5260";
+    ctx.font = "bold 30px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.score + " · " + percentage + " / 100", w / 2, 1070);
+
+    const date = new Intl.DateTimeFormat(
+      state.lang === "fa" ? "fa-IR" : state.lang === "de" ? "de-DE" : "en-US",
+      { dateStyle: "long" }
+    ).format(new Date());
+    ctx.fillStyle = deep;
+    ctx.font = "bold 25px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.date + ": " + date, w / 2, 1150, 900);
+    ctx.fillStyle = "#685d68";
+    ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.site, w / 2, 1205, 900);
+    ctx.fillStyle = "#786d77";
+    ctx.font = "20px Tahoma, Arial, sans-serif";
+    ctx.fillText(copy.disclaimer, w / 2, 1285, 900);
+
     canvas.classList.add("visible");
     $("downloadCertificateBtn").hidden = false;
     $("shareCertificateBtn").hidden = false;
@@ -1629,7 +1976,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     const file = new File([blob], "friendquiz-certificate.png", {type:"image/png"});
     try {
       if (navigator.canShare && navigator.canShare({files:[file]}) && navigator.share) {
-        await navigator.share({files:[file], title:certificateText().title, text:"FriendQuiz"});
+        const percentage = Math.round((state.score / state.active.total) * 100);
+        const credential = friendshipCredential(percentage);
+        await navigator.share({files:[file], title:credential ? credential.title : "FriendQuiz", text:"FriendQuiz"});
       } else {
         downloadCertificate();
         toast(state.lang === "fa" ? "تصویر دانلود شد؛ حالا می‌توانی آن را ارسال کنی." : state.lang === "de" ? "Bild heruntergeladen. Du kannst es jetzt teilen." : "Image downloaded. You can now share it.");
