@@ -14,7 +14,7 @@
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
     try{
-      const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
+      const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
       const get=(type)=>Number(p.find(x=>x.type===type)?.value);
       const year=get("year"),month=get("month"),day=get("day");
       if(year&&month>=1&&month<=12&&day>=1&&day<=31)return {year,month,day,persian:true};
@@ -42,8 +42,8 @@
     $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
     $("dailyActivityText").textContent=item[l]||item.fa;
     const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
-    try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(now);}
-    catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{dateStyle:"full"}).format(now);}
+    try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
+    catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
     let done=false;try{done=localStorage.getItem(DONE_PREFIX+key(p))==="done";}catch(e){}
     $("activityDoneBtn").disabled=done;
     $("activityDoneBtn").textContent=t(done?"doneButton":"mark");
@@ -59,7 +59,7 @@
     if(!data)return;
     const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
-    const date=new Intl.DateTimeFormat(locale,{dateStyle:"full"}).format(now);
+    const date=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);
     const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\nhttps://friendquiz.ir/";
     try{
       if(navigator.share){await navigator.share({text:message});return;}
