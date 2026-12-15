@@ -264,12 +264,19 @@
     const password = $("loginPassword").value;
     if (!validEmail(email) || !password) { showStatus(t("loginFailed"), "error"); return; }
     setBusy(form, true);
+    $("loginResendConfirmation").hidden = true;
     try {
       const result = await state.client.auth.signInWithPassword({ email: email, password: password });
       if (result.error) throw result.error;
       showStatus("", "");
       await showDashboard(result.data.user);
     } catch (error) {
+      const code = String(error && error.code || "").toLowerCase();
+      const message = String(error && error.message || "").toLowerCase();
+      if (code === "email_not_confirmed" || message.includes("email not confirmed")) {
+        state.pendingEmail = email;
+        $("loginResendConfirmation").hidden = false;
+      }
       showStatus(mapAuthError(error, "login"), "error");
     } finally { setBusy(form, false); }
   }
@@ -310,9 +317,10 @@
       showStatus(t("genericError"), "error");
     } finally { setBusy(form, false); }
   }
-  async function handleResend() {
+  async function handleResend(buttonId) {
     if (!state.client || !state.pendingEmail) return;
-    const button = $("resendConfirmation");
+    const button = $(buttonId);
+    if (!button) return;
     button.disabled = true;
     try {
       const result = await state.client.auth.resend({
@@ -445,7 +453,9 @@
     $("showForgot").addEventListener("click", () => { showStatus("", ""); $("forgotEmail").value = $("loginEmail").value; setMode("forgot"); });
     $("backToLoginFromForgot").addEventListener("click", () => setMode("login"));
     $("backToLoginFromConfirm").addEventListener("click", () => setMode("login"));
-    $("resendConfirmation").addEventListener("click", handleResend);
+    $("resendConfirmation").addEventListener("click", () => handleResend("resendConfirmation"));
+    $("loginResendConfirmation").addEventListener("click", () => handleResend("loginResendConfirmation"));
+    $("loginEmail").addEventListener("input", () => { $("loginResendConfirmation").hidden = true; });
     $("signOutButton").addEventListener("click", signOut);
     $("avatarFile").addEventListener("change", handleAvatarUpload);
     $("username").addEventListener("blur", checkUsernameField);
