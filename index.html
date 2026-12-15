@@ -717,6 +717,39 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   .credential-card{padding:17px}
 }
 
+
+/* Special games — compact, accessible cards */
+.games-section{scroll-margin-top:22px;margin:20px 0;padding:clamp(18px,3vw,28px)}
+.games-heading{margin-bottom:18px}
+.games-heading h2{margin:5px 0 6px;font-size:clamp(21px,3vw,27px);line-height:1.55}
+.games-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.games-kicker{color:var(--pink-dark);font:800 10px/1.5 Arial,sans-serif;letter-spacing:1.5px}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game-card{min-width:0;min-height:164px;display:grid;grid-template-columns:62px minmax(0,1fr);align-content:start;gap:15px;padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--card);color:var(--text);text-align:start;text-decoration:none;transition:border-color .16s,background .16s,transform .16s}
+a.game-card:hover{border-color:var(--pink);background:var(--pink-soft);transform:translateY(-2px)}
+.game-card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.game-card-icon{width:62px;height:62px;display:grid;place-items:center;flex:none;border-radius:15px;background:var(--pink-soft)}
+.coin-emblem{border:1px solid #e6bb65;background:#fff3d4;color:#79531b}
+.coin-emblem>span{width:43px;height:43px;display:grid;place-items:center;border:3px double #b77c28;border-radius:50%;font:900 14px/1 Arial,sans-serif;letter-spacing:-.5px}
+.board-emblem{grid-template-columns:repeat(2,15px);grid-template-rows:repeat(2,15px);gap:4px;background:var(--surface-2)}
+.board-emblem span{width:15px;height:15px;border:1.5px solid var(--pink-dark);border-radius:4px;background:var(--pink-soft)}
+.board-emblem span:nth-child(2),.board-emblem span:nth-child(3){background:var(--card)}
+.game-card-copy{min-width:0;display:grid;justify-items:start;gap:7px}
+.game-card-status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:10px;font-weight:900}
+.game-card-status.available{background:var(--green-soft);color:var(--green)}
+.game-card-status.soon{background:var(--pink-soft);color:var(--pink-dark)}
+.game-card-title{font-size:17px;font-weight:900;line-height:1.5}
+.game-card-description{color:var(--muted);font-size:12px;line-height:1.8}
+.game-card-cta{margin-top:3px;color:var(--pink-dark);font-size:12px;font-weight:900}
+.game-card-cta span{display:inline-block;margin-inline-start:3px;transition:transform .16s}
+a.game-card:hover .game-card-cta span{transform:translateX(-3px)}
+.game-card-soon{opacity:.88}
+@media(max-width:600px){.games-section{padding:17px}.game-grid{grid-template-columns:1fr;gap:10px}.game-card{min-height:0;padding:15px}.game-card-icon{width:55px;height:55px}.game-card-title{font-size:16px}}
+/* Keep the existing FriendQuiz palette while reducing decorative motion and depth. */
+.brand-heart{animation:none;box-shadow:0 8px 22px rgba(130,30,75,.09)}
+.card,.reviews-panel{backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){.game-card,.game-card-cta span{transition:none!important}}
+
 </style>
 </head>
 
@@ -734,7 +767,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   </div>
 
   <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز" data-i18n-label="primaryNavLabel">
-    <a class="primary-nav-link" href="#intro">
+    <a class="primary-nav-link" href="#special-games">
       <span class="nav-icon" aria-hidden="true">🎮</span>
       <span data-i18n="navGames">بازی‌های مخصوص</span>
     </a>
@@ -828,6 +861,34 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
     </div>
   </section>
 
+
+  <section id="special-games" class="games-section seo-content" aria-labelledby="games-title">
+    <div class="games-heading">
+      <span class="games-kicker">FRIENDQUIZ ARCADE</span>
+      <h2 id="games-title" data-i18n="gamesSectionTitle">بازی‌های مخصوص فرندکوییز</h2>
+      <p data-i18n="gamesSectionIntro">بازی‌های کوچک و مستقل FriendQuiz را انتخاب کن و تجربه‌ای تازه داشته باش.</p>
+    </div>
+    <div class="game-grid">
+      <a class="game-card game-card-play" href="/games/friend-coin/">
+        <span class="game-card-icon coin-emblem" aria-hidden="true"><span>FQ</span></span>
+        <span class="game-card-copy">
+          <span class="game-card-status available" data-i18n="gameAvailable">قابل بازی</span>
+          <strong class="game-card-title" data-i18n="friendCoinTitle">کوین دوستی</strong>
+          <span class="game-card-description" data-i18n="friendCoinDescription">با هر لمس سکه، یک FQ Coin مجازی جمع کن.</span>
+          <span class="game-card-cta" data-i18n="gamePlayNow">ورود به بازی <span aria-hidden="true">←</span></span>
+        </span>
+      </a>
+      <article class="game-card game-card-soon" aria-disabled="true">
+        <span class="game-card-icon board-emblem" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="game-card-copy">
+          <span class="game-card-status soon" data-i18n="gameComingSoon">به‌زودی</span>
+          <strong class="game-card-title" data-i18n="snakesLaddersTitle">مار و پله</strong>
+          <span class="game-card-description" data-i18n="snakesLaddersDescription">یک بازی رومیزی کلاسیک برای رقابت دوستانه.</span>
+        </span>
+      </article>
+    </div>
+  </section>
+
   <div class="footer">
     <span data-i18n="footer"></span>
     <a href="https://t.me/Amirali_Nurmohammadi" target="_blank" rel="noopener noreferrer" dir="ltr">@Amirali_Nurmohammadi</a>
@@ -836,6 +897,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
   <nav class="seo-nav" aria-label="راهنمای بخش‌های فرند کوییز" data-i18n-label="sectionsNavLabel">
     <a href="#about-friendquiz" data-i18n="aboutNav">درباره فرند کوییز</a>
     <a href="#how-to-play" data-i18n="howNav">روش استفاده</a>
+    <a href="#special-games" data-i18n="navGames">بازی‌های مخصوص</a>
     <a href="#friendship-certificates" data-i18n="navCertificates">مدارک دوستی</a>
     <a href="#friendquiz-faq" data-i18n="faqNav">سؤالات متداول</a>
     <a href="#user-reviews" data-i18n="reviewsNav">نظر کاربران</a>
@@ -1041,6 +1103,15 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
       navGames: "بازی‌های مخصوص",
       navCertificates: "مدارک دوستی",
       navProfile: "پروفایل کاربری",
+      gamesSectionTitle: "بازی‌های مخصوص فرندکوییز",
+      gamesSectionIntro: "بازی‌های کوچک و مستقل FriendQuiz را انتخاب کن و تجربه‌ای تازه داشته باش.",
+      friendCoinTitle: "کوین دوستی",
+      friendCoinDescription: "با هر لمس سکه، یک FQ Coin مجازی جمع کن؛ موجودی روی همین دستگاه می‌ماند.",
+      gameAvailable: "قابل بازی",
+      gamePlayNow: "ورود به بازی",
+      snakesLaddersTitle: "مار و پله",
+      snakesLaddersDescription: "یک بازی رومیزی کلاسیک برای رقابت دوستانه.",
+      gameComingSoon: "به‌زودی",
       comingSoon: "به‌زودی",
       credentialsTitle: "مدارک افتخاری دوستی",
       credentialsIntro: "با توجه به امتیاز آزمون، یکی از عنوان‌های افتخاری دوستی را دریافت کن.",
@@ -1146,6 +1217,15 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       navGames: "Special games",
       navCertificates: "Friendship awards",
       navProfile: "User profile",
+      gamesSectionTitle: "FriendQuiz special games",
+      gamesSectionIntro: "Choose a small FriendQuiz game and try a different kind of challenge.",
+      friendCoinTitle: "Friend Coin",
+      friendCoinDescription: "Tap the coin once to collect one virtual FQ Coin. Your balance stays on this device.",
+      gameAvailable: "Available",
+      gamePlayNow: "Play now",
+      snakesLaddersTitle: "Snakes & Ladders",
+      snakesLaddersDescription: "A classic board game for friendly competition.",
+      gameComingSoon: "Coming soon",
       comingSoon: "Coming soon",
       credentialsTitle: "Honorary Friendship Awards",
       credentialsIntro: "Your quiz score determines which honorary friendship title you can receive.",
@@ -1251,6 +1331,15 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       navGames: "Spezielle Spiele",
       navCertificates: "Freundschaftsurkunden",
       navProfile: "Benutzerprofil",
+      gamesSectionTitle: "FriendQuiz-Spezialspiele",
+      gamesSectionIntro: "Wähle ein kleines FriendQuiz-Spiel und entdecke eine neue Herausforderung.",
+      friendCoinTitle: "Freundschafts-Coin",
+      friendCoinDescription: "Tippe einmal auf die Münze und erhalte einen virtuellen FQ Coin. Dein Guthaben bleibt auf diesem Gerät.",
+      gameAvailable: "Spielbar",
+      gamePlayNow: "Jetzt spielen",
+      snakesLaddersTitle: "Schlangen und Leitern",
+      snakesLaddersDescription: "Ein klassisches Brettspiel für einen freundschaftlichen Wettbewerb.",
+      gameComingSoon: "Demnächst",
       comingSoon: "Demnächst",
       credentialsTitle: "Ehrenurkunden der Freundschaft",
       credentialsIntro: "Dein Quiz-Ergebnis bestimmt, welchen ehrenvollen Freundschaftstitel du erhältst.",
