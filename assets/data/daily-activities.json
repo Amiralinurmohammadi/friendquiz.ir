@@ -374,6 +374,326 @@
       "fa": "یک داستان را جمله‌به‌جمله بسازید؛ هر نفر یک جمله اضافه کند.",
       "en": "Build a story one sentence at a time, taking turns.",
       "de": "Erfindet abwechselnd Satz für Satz eine Geschichte."
+    },
+    {
+      "fa": "یک دور بازی حافظه با کارت‌های کاغذی درست کنید و انجام دهید.",
+      "en": "Make a memory game with paper cards and play it.",
+      "de": "Bastelt ein Gedächtnisspiel mit Papierkarten und spielt es."
+    },
+    {
+      "fa": "با هم یک جدول سودوکو یا معمای منطقی ساده حل کنید.",
+      "en": "Solve a simple Sudoku or logic puzzle together.",
+      "de": "Löst gemeinsam ein einfaches Sudoku oder Logikrätsel."
+    },
+    {
+      "fa": "هر نفر یک شیء را در ۳۰ ثانیه توصیف کند تا دیگری حدس بزند.",
+      "en": "Describe an object in 30 seconds for the other to guess.",
+      "de": "Beschreibt einen Gegenstand in 30 Sekunden, damit der andere ihn errät."
+    },
+    {
+      "fa": "یک مسابقه ساخت داستان با پنج کلمه انتخابی برگزار کنید.",
+      "en": "Create a story using five chosen words.",
+      "de": "Erfindet eine Geschichte mit fünf vorgegebenen Wörtern."
+    },
+    {
+      "fa": "یک بازی پیدا کردن تفاوت بین دو نقاشی ساده بسازید.",
+      "en": "Create a spot-the-difference game with two simple drawings.",
+      "de": "Erstellt ein Suchbild mit zwei einfachen Zeichnungen."
+    },
+    {
+      "fa": "با هم یک مسیر مارپیچ روی کاغذ طراحی و حل کنید.",
+      "en": "Draw a maze on paper and solve it together.",
+      "de": "Zeichnet ein Labyrinth auf Papier und löst es gemeinsam."
+    },
+    {
+      "fa": "یک مسابقه حدس زدن عنوان کتاب از روی سه نشانه برگزار کنید.",
+      "en": "Guess a book title from three clues.",
+      "de": "Erratet einen Buchtitel anhand von drei Hinweisen."
+    },
+    {
+      "fa": "هر نفر یک کلمه بگوید و نفر بعد با آخرین حرف آن کلمه تازه‌ای بسازد.",
+      "en": "Play a word chain using the last letter of each word.",
+      "de": "Spielt eine Wortkette mit dem letzten Buchstaben jedes Wortes."
+    },
+    {
+      "fa": "یک بازی طراحی کنید که با سه وسیله ساده خانه قابل انجام باشد.",
+      "en": "Invent a game using three simple household objects.",
+      "de": "Erfindet ein Spiel mit drei einfachen Haushaltsgegenständen."
+    },
+    {
+      "fa": "یک مسابقه پیدا کردن شکل‌های هندسی در اتاق برگزار کنید.",
+      "en": "Find geometric shapes around the room in a mini-challenge.",
+      "de": "Sucht in einem kleinen Wettbewerb geometrische Formen im Raum."
+    },
+    {
+      "fa": "هر نفر یک صدای حیوان را تقلید کند تا دیگران حدس بزنند.",
+      "en": "Each imitate an animal sound for the others to guess.",
+      "de": "Ahmt jeweils ein Tiergeräusch nach, das die anderen erraten."
+    },
+    {
+      "fa": "با هم یک بازی سؤال و جواب سریع با موضوع طبیعت انجام دهید.",
+      "en": "Play a quick question game about nature.",
+      "de": "Spielt ein schnelles Frage-Antwort-Spiel über die Natur."
+    },
+    {
+      "fa": "یک مسابقه ساخت بلندترین زنجیره کاغذی با کاغذهای دورریختنی برگزار کنید.",
+      "en": "Make the longest paper chain from scrap paper.",
+      "de": "Bastelt aus Altpapier die längste Papierkette."
+    },
+    {
+      "fa": "یک بازی حدس واژه با تعریف بدون استفاده از خود کلمه انجام دهید.",
+      "en": "Play a word game by defining a word without saying it.",
+      "de": "Spielt ein Wortratespiel, bei dem ein Wort erklärt wird, ohne es zu nennen."
+    },
+    {
+      "fa": "هر نفر یک شکل ساده بکشد و دیگری از آن یک شخصیت بسازد.",
+      "en": "Each draw a simple shape for the other to turn into a character.",
+      "de": "Zeichnet jeweils eine einfache Form, aus der der andere eine Figur macht."
+    },
+    {
+      "fa": "یک مسابقه مرتب‌کردن حروف برای ساخت بیشترین کلمه انجام دهید.",
+      "en": "Rearrange a set of letters to make as many words as possible.",
+      "de": "Ordnet Buchstaben neu, um möglichst viele Wörter zu bilden."
+    },
+    {
+      "fa": "یک بازی حدس بزنید که چه چیزی تغییر کرده؛ یکی اتاق را کمی عوض کند.",
+      "en": "Play what changed: one person changes a small detail in the room.",
+      "de": "Spielt Was hat sich verändert: Eine Person ändert ein kleines Detail im Raum."
+    },
+    {
+      "fa": "با هم یک بازی تخته‌ای قدیمی را با قانون تازه‌ای امتحان کنید.",
+      "en": "Try a familiar board game with one new house rule.",
+      "de": "Probiert ein bekanntes Brettspiel mit einer neuen Hausregel."
+    },
+    {
+      "fa": "یک مسابقه ساخت آویز کاغذی یا تزئین ساده برگزار کنید.",
+      "en": "Make a paper hanging decoration or simple ornament.",
+      "de": "Bastelt einen Papieranhänger oder eine einfache Dekoration."
+    },
+    {
+      "fa": "با هم یک نشان کتاب با نام یا نماد دلخواه طراحی کنید.",
+      "en": "Design a bookmark with a name or symbol of your choice.",
+      "de": "Gestaltet ein Lesezeichen mit einem Namen oder Symbol eurer Wahl."
+    },
+    {
+      "fa": "یک کارت کوچک با پیام مثبت برای روز آینده بسازید.",
+      "en": "Make a small card with a positive note for tomorrow.",
+      "de": "Bastelt eine kleine Karte mit einer positiven Nachricht für morgen."
+    },
+    {
+      "fa": "با کاغذ و مداد یک کمیک چهارقابی طراحی کنید.",
+      "en": "Create a four-panel comic with paper and pencil.",
+      "de": "Gestaltet einen Comic mit vier Bildern auf Papier."
+    },
+    {
+      "fa": "یک نقشه خیالی از جزیره‌ای بسازید که هرکدام یک بخشش را طراحی کنید.",
+      "en": "Draw an imaginary island map, each designing one part.",
+      "de": "Zeichnet eine Fantasieinselkarte und gestaltet jeweils einen Teil."
+    },
+    {
+      "fa": "یک دفترچه کوچک برای ثبت ایده‌های جالب روزانه درست کنید.",
+      "en": "Make a small notebook for recording interesting daily ideas.",
+      "de": "Bastelt ein kleines Heft für interessante Tagesideen."
+    },
+    {
+      "fa": "هر نفر یک طرح ساده برای جلد یک کتاب خیالی بکشد.",
+      "en": "Each design a cover for an imaginary book.",
+      "de": "Entwerft jeweils ein Cover für ein erfundenes Buch."
+    },
+    {
+      "fa": "با هم از کاغذ رنگی یک گل یا شکل تزئینی بسازید.",
+      "en": "Make a paper flower or decorative shape together.",
+      "de": "Bastelt gemeinsam eine Papierblume oder eine Dekorationsform."
+    },
+    {
+      "fa": "یک پوستر کوچک درباره همکاری و کار گروهی طراحی کنید.",
+      "en": "Design a small poster about cooperation and teamwork.",
+      "de": "Gestaltet ein kleines Plakat über Zusammenarbeit und Teamarbeit."
+    },
+    {
+      "fa": "هر نفر یک شخصیت داستانی بکشد و سه ویژگی برایش بنویسد.",
+      "en": "Each draw a story character and write three traits for it.",
+      "de": "Zeichnet jeweils eine Figur und notiert drei Eigenschaften."
+    },
+    {
+      "fa": "یک قاب ساده برای نگهداری یادداشت یا عکس درست کنید.",
+      "en": "Make a simple frame for a note or photo.",
+      "de": "Bastelt einen einfachen Rahmen für eine Notiz oder ein Foto."
+    },
+    {
+      "fa": "یک کلاژ از رنگ‌ها و شکل‌های کاغذی بسازید.",
+      "en": "Create a collage from paper colours and shapes.",
+      "de": "Erstellt eine Collage aus Papierfarben und Formen."
+    },
+    {
+      "fa": "با هم یک پرچم خیالی برای یک شهر یا سیاره طراحی کنید.",
+      "en": "Design an imaginary flag for a city or planet.",
+      "de": "Entwerft eine Fantasieflagge für eine Stadt oder einen Planeten."
+    },
+    {
+      "fa": "یک طرح ساده از حیوان موردعلاقه‌تان بکشید و رنگ کنید.",
+      "en": "Draw and colour a simple picture of a favourite animal.",
+      "de": "Zeichnet und malt ein einfaches Bild eures Lieblingstiers."
+    },
+    {
+      "fa": "هر نفر یک کاردستی کاغذی بسازد و دیگری برایش نام انتخاب کند.",
+      "en": "Each make a paper craft and let the other name it.",
+      "de": "Bastelt jeweils etwas aus Papier und lasst den anderen einen Namen dafür finden."
+    },
+    {
+      "fa": "یک نقاشی مشترک بسازید که هر نفر فقط با یک رنگ در آن مشارکت کند.",
+      "en": "Create a shared drawing where each person uses only one colour.",
+      "de": "Malt gemeinsam ein Bild, zu dem jede Person nur eine Farbe beiträgt."
+    },
+    {
+      "fa": "با هم یک کارت تشکر برای فردی که به شما کمک کرده تهیه کنید.",
+      "en": "Make a thank-you card for someone who has helped you.",
+      "de": "Bastelt eine Dankeskarte für jemanden, der euch geholfen hat."
+    },
+    {
+      "fa": "یک طرح برای باغچه یا گلدان خیالی خود بکشید.",
+      "en": "Draw a design for an imaginary garden or flowerpot.",
+      "de": "Zeichnet einen Entwurf für einen Fantasiegarten oder Blumentopf."
+    },
+    {
+      "fa": "یک نقاشی را نوبتی کامل کنید؛ هر نفر فقط سه خط اضافه کند.",
+      "en": "Complete a drawing in turns, adding only three lines each.",
+      "de": "Ergänzt abwechselnd eine Zeichnung und fügt jeweils nur drei Linien hinzu."
+    },
+    {
+      "fa": "یک کارت پستال از شهری که دوست دارید ببینید طراحی کنید.",
+      "en": "Design a postcard from a city you would like to visit.",
+      "de": "Gestaltet eine Postkarte aus einer Stadt, die ihr besuchen möchtet."
+    },
+    {
+      "fa": "با وسایل بازیافتی تمیز یک وسیله تزئینی کوچک بسازید.",
+      "en": "Make a small decoration from clean recyclable materials.",
+      "de": "Bastelt eine kleine Dekoration aus sauberen Recyclingmaterialien."
+    },
+    {
+      "fa": "یک داستان تصویری با شروع، میانه و پایان در سه قاب بسازید.",
+      "en": "Create a three-panel picture story with a beginning, middle and end.",
+      "de": "Erstellt eine Bildergeschichte mit Anfang, Mitte und Ende in drei Bildern."
+    },
+    {
+      "fa": "با هم یک بشقاب میوه رنگارنگ از میوه‌های شسته‌شده بچینید.",
+      "en": "Arrange a colourful plate of washed fruit together.",
+      "de": "Richtet gemeinsam einen bunten Teller mit gewaschenem Obst an."
+    },
+    {
+      "fa": "یک میان‌وعده ساده را با مواد آماده و بدون نیاز به پخت درست کنید.",
+      "en": "Make a simple snack with ready-to-eat ingredients and no cooking.",
+      "de": "Bereitet einen einfachen Snack mit fertigen Zutaten ohne Kochen zu."
+    },
+    {
+      "fa": "با کمک بزرگ‌ترها یک نوشیدنی میوه‌ای بدون پخت آماده کنید.",
+      "en": "With an adult's help, make a fruit drink without cooking.",
+      "de": "Bereitet mit Hilfe eines Erwachsenen ein Fruchtgetränk ohne Kochen zu."
+    },
+    {
+      "fa": "هر نفر یک ترکیب تازه برای ساندویچ ساده پیشنهاد دهد.",
+      "en": "Each suggest a new combination for a simple sandwich.",
+      "de": "Schlagt jeweils eine neue Kombination für ein einfaches Sandwich vor."
+    },
+    {
+      "fa": "یک دستور خانوادگی را از کسی که آن را می‌شناسد یادداشت کنید.",
+      "en": "Write down a family recipe from someone who knows it.",
+      "de": "Schreibt ein Familienrezept von jemandem auf, der es kennt."
+    },
+    {
+      "fa": "یک سالاد میوه درست کنید و برای هر ماده نام بامزه انتخاب کنید.",
+      "en": "Make a fruit salad and give each ingredient a funny name.",
+      "de": "Bereitet einen Obstsalat zu und gebt jeder Zutat einen lustigen Namen."
+    },
+    {
+      "fa": "یک منوی خیالی برای کافه‌ای با نام انتخابی خودتان طراحی کنید.",
+      "en": "Design a menu for an imaginary café with a name of your choice.",
+      "de": "Entwerft eine Speisekarte für ein Fantasie-Café mit eigenem Namen."
+    },
+    {
+      "fa": "یک بشقاب سبزیجات شسته‌شده را به شکل یک صورت خندان بچینید.",
+      "en": "Arrange washed vegetables into a smiling face on a plate.",
+      "de": "Legt gewaschenes Gemüse auf einem Teller zu einem lächelnden Gesicht."
+    },
+    {
+      "fa": "هر نفر خوراکی ساده‌ای را معرفی کند که با یک خاطره همراه است.",
+      "en": "Each introduce a simple snack linked to a memory.",
+      "de": "Stellt jeweils einen einfachen Snack vor, der mit einer Erinnerung verbunden ist."
+    },
+    {
+      "fa": "با هم فهرست خرید کوتاهی برای یک عصرانه گروهی بنویسید.",
+      "en": "Write a short shopping list for a group afternoon snack.",
+      "de": "Schreibt eine kurze Einkaufsliste für einen gemeinsamen Nachmittagssnack."
+    },
+    {
+      "fa": "یک دسر ساده بدون پخت با ماست و میوه آماده کنید.",
+      "en": "Prepare a simple no-bake dessert with yoghurt and fruit.",
+      "de": "Bereitet ein einfaches Dessert ohne Backen mit Joghurt und Obst zu."
+    },
+    {
+      "fa": "یک خوراکی محلی از شهر یا منطقه خودتان معرفی کنید.",
+      "en": "Introduce a local food from your town or region.",
+      "de": "Stellt ein regionales Gericht aus eurem Ort oder eurer Gegend vor."
+    },
+    {
+      "fa": "میز را برای یک میان‌وعده کوچک به شکل دلخواه بچینید.",
+      "en": "Set the table for a small snack in your own style.",
+      "de": "Deckt den Tisch für einen kleinen Snack nach eurem Geschmack."
+    },
+    {
+      "fa": "هر نفر یک مزه تازه یا ترکیب طعم ساده را توصیف کند.",
+      "en": "Each describe a new taste or simple flavour combination.",
+      "de": "Beschreibt jeweils einen neuen Geschmack oder eine einfache Geschmackskombination."
+    },
+    {
+      "fa": "یک دستور ساده نوشیدنی گرم را بخوانید و با کمک بزرگ‌ترها آماده کنید.",
+      "en": "Read a simple warm-drink recipe and prepare it with adult help.",
+      "de": "Lest ein einfaches Rezept für ein warmes Getränk und bereitet es mit Hilfe eines Erwachsenen zu."
+    },
+    {
+      "fa": "برای یک مهمان خیالی یک بشقاب کوچک و خوش‌رنگ طراحی کنید.",
+      "en": "Design a colourful small plate for an imaginary guest.",
+      "de": "Gestaltet einen kleinen bunten Teller für einen Fantasiegast."
+    },
+    {
+      "fa": "هر نفر یک میان‌وعده مناسب روزهای شلوغ پیشنهاد کند.",
+      "en": "Each suggest a snack suitable for busy days.",
+      "de": "Schlagt jeweils einen Snack für volle Tage vor."
+    },
+    {
+      "fa": "یک دفترچه کوچک از پنج دستور میان‌وعده آسان شروع کنید.",
+      "en": "Start a small booklet with five easy snack ideas.",
+      "de": "Beginnt ein kleines Heft mit fünf einfachen Snackideen."
+    },
+    {
+      "fa": "یک نوشیدنی با آب، لیمو یا نعناع درست کنید و درباره طعمش حرف بزنید.",
+      "en": "Make a drink with water, lemon or mint and discuss its taste.",
+      "de": "Bereitet ein Getränk mit Wasser, Zitrone oder Minze zu und sprecht über den Geschmack."
+    },
+    {
+      "fa": "یک پیک‌نیک خانگی با خوراکی‌های ساده برگزار کنید.",
+      "en": "Have an indoor picnic with simple snacks.",
+      "de": "Macht ein Picknick zu Hause mit einfachen Snacks."
+    },
+    {
+      "fa": "با هم مواد اولیه یک خوراکی آماده را حدس بزنید.",
+      "en": "Guess the ingredients of a ready-made snack together.",
+      "de": "Erratet gemeinsam die Zutaten eines fertigen Snacks."
+    },
+    {
+      "fa": "پس از آماده‌کردن خوراکی، میز و وسایل را با هم مرتب کنید.",
+      "en": "After preparing food, tidy the table and supplies together.",
+      "de": "Räumt nach dem Zubereiten den Tisch und die Sachen gemeinsam auf."
+    },
+    {
+      "fa": "از میوه‌ها شکل‌های ساده مثل گل یا خورشید روی بشقاب بسازید.",
+      "en": "Arrange fruit into simple shapes such as a flower or sun.",
+      "de": "Legt Obst auf dem Teller zu einfachen Formen wie Blume oder Sonne."
+    },
+    {
+      "fa": "یک فهرست از خوراکی‌های موردعلاقه اعضای خانواده تهیه کنید.",
+      "en": "Make a list of the family's favourite snacks.",
+      "de": "Erstellt eine Liste der Lieblingssnacks eurer Familie."
     }
   ]
 }
