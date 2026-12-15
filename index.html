@@ -667,7 +667,7 @@ h1{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.4;lette
 
 /* Main navigation and Friendship Awards */
 .primary-nav{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
   margin:0 0 28px;padding:9px;border:1px solid var(--border);
   border-radius:17px;background:var(--card);box-shadow:0 8px 25px rgba(80,20,50,.055)
 }
@@ -805,20 +805,12 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   </div>
 
   <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز" data-i18n-label="primaryNavLabel">
-    <a class="primary-nav-link" href="#special-games">
-      <span class="nav-icon" aria-hidden="true">🎮</span>
-      <span data-i18n="navGames">بازی‌های مخصوص</span>
-    </a>
-    <a class="primary-nav-link" href="#friendship-certificates">
-      <span class="nav-icon" aria-hidden="true">🏅</span>
-      <span data-i18n="navCertificates">مدارک دوستی</span>
-    </a>
+    <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
+    <a class="primary-nav-link" href="/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">دانشگاه FriendQuiz</span></a>
+    <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">مدارک دوستی</span></a>
     <button class="nav-profile" type="button" disabled aria-disabled="true" title="به‌زودی" data-i18n-label="profileComingSoon">
       <span class="profile-avatar" aria-hidden="true">👤</span>
-      <span class="nav-profile-copy">
-        <span data-i18n="navProfile">پروفایل کاربری</span>
-        <small data-i18n="comingSoon">به‌زودی</small>
-      </span>
+      <span class="nav-profile-copy"><span data-i18n="navProfile">پروفایل کاربری</span><small data-i18n="comingSoon">به‌زودی</small></span>
     </button>
   </nav>
 
@@ -1139,6 +1131,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       feature3sub: "دکمه‌ها و کیبورد",
       start: "شروع کوییز",
       navGames: "بازی‌های مخصوص",
+      navUniversity: "دانشگاه FriendQuiz",
       navCertificates: "مدارک دوستی",
       navProfile: "پروفایل کاربری",
       gamesSectionTitle: "بازی‌های مخصوص فرندکوییز",
@@ -1253,6 +1246,7 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       feature3sub: "Buttons & keyboard",
       start: "Start quiz",
       navGames: "Special games",
+      navUniversity: "FriendQuiz Academy",
       navCertificates: "Friendship awards",
       navProfile: "User profile",
       gamesSectionTitle: "FriendQuiz special games",
@@ -1367,6 +1361,7 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       feature3sub: "Buttons & Tastatur",
       start: "Quiz starten",
       navGames: "Spezielle Spiele",
+      navUniversity: "FriendQuiz Akademie",
       navCertificates: "Freundschaftsurkunden",
       navProfile: "Benutzerprofil",
       gamesSectionTitle: "FriendQuiz-Spezialspiele",
