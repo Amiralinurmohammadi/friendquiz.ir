@@ -98,7 +98,7 @@
       <a class="back-link" href="/#special-games" data-i18n="back" data-i18n-aria="back">بازگشت به بازی‌های مخصوص</a>
       <div class="top-actions">
         <label class="sr-only" for="language" data-i18n="language">زبان</label>
-        <select id="language" class="language-select" aria-label="زبان">
+        <select id="language" class="language-select" aria-label="زبان" data-i18n-aria="language">
           <option value="fa">فارسی</option>
           <option value="en">English</option>
           <option value="de">Deutsch</option>
@@ -114,7 +114,7 @@
         <p data-i18n="intro">روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن.</p>
       </section>
 
-      <section class="game-panel" aria-label="بازی کوین دوستی">
+      <section class="game-panel" aria-label="بازی کوین دوستی" data-i18n-aria="gameLabel">
         <div class="balance-card">
           <span class="balance-label" data-i18n="balanceLabel">موجودی تو</span>
           <output id="balance" class="balance-value" aria-live="polite">0</output>
@@ -136,7 +136,7 @@
             <span data-i18n="nextMilestone">هدف بعدی</span>
             <strong id="nextTarget">100</strong>
           </div>
-          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا هدف بعدی" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا هدف بعدی" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="progressFill" class="progress-fill"></div>
           </div>
           <p id="milestoneNote" class="milestone-note">تا هدف بعدی ۱۰۰ کوین مانده است.</p>
@@ -168,7 +168,7 @@
     const $ = (id) => document.getElementById(id);
     const COPY = {
       fa: {
-        back:"بازگشت به بازی‌های مخصوص",language:"زبان",theme:"تغییر حالت روشن و تاریک",
+        back:"بازگشت به بازی‌های مخصوص",language:"زبان",theme:"تغییر حالت روشن و تاریک",gameLabel:"بازی کوین دوستی",progressLabel:"پیشرفت تا هدف بعدی",
         title:"کوین دوستی",intro:"روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن.",
         balanceLabel:"موجودی تو",tapHint:"برای دریافت کوین، سکه را لمس کن",tapLabel:"برای دریافت دقیقاً یک FQ Coin روی سکه بزن",
         nextMilestone:"هدف بعدی",milestoneNote:"تا هدف بعدی {remaining} کوین مانده است.",
@@ -178,7 +178,7 @@
         footerBack:"بازگشت به همه بازی‌های FriendQuiz",limitReached:"به سقف شمارش این نسخه رسیدی."
       },
       en: {
-        back:"Back to special games",language:"Language",theme:"Toggle light and dark mode",
+        back:"Back to special games",language:"Language",theme:"Toggle light and dark mode",gameLabel:"Friend Coin game",progressLabel:"Progress to next milestone",
         title:"Friend Coin",intro:"Tap the coin and collect exactly one virtual FQ Coin with each tap.",
         balanceLabel:"Your balance",tapHint:"Tap the coin to collect a coin",tapLabel:"Tap the coin to receive exactly one FQ Coin",
         nextMilestone:"Next milestone",milestoneNote:"{remaining} coins left to the next milestone.",
@@ -188,7 +188,7 @@
         footerBack:"Back to all FriendQuiz games",limitReached:"You have reached this version's counting limit."
       },
       de: {
-        back:"Zurück zu den Spezialspielen",language:"Sprache",theme:"Hell- und Dunkelmodus wechseln",
+        back:"Zurück zu den Spezialspielen",language:"Sprache",theme:"Hell- und Dunkelmodus wechseln",gameLabel:"Freundschafts-Coin-Spiel",progressLabel:"Fortschritt bis zum nächsten Ziel",
         title:"Freundschafts-Coin",intro:"Tippe auf die Münze und sammle mit jedem Tippen genau einen virtuellen FQ Coin.",
         balanceLabel:"Dein Guthaben",tapHint:"Tippe auf die Münze, um einen Coin zu erhalten",tapLabel:"Tippe auf die Münze, um genau einen FQ Coin zu erhalten",
         nextMilestone:"Nächstes Ziel",milestoneNote:"Noch {remaining} Coins bis zum nächsten Ziel.",
