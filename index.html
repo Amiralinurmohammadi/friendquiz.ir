@@ -1035,7 +1035,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   // ------------------------------------------------------------------
 
   // false => the language panel only appears on the first visit.
-  const ALWAYS_ASK_LANGUAGE = true;
+  const ALWAYS_ASK_LANGUAGE = false;
 
   // Seconds per question when the timer is on (the ⏱️ button turns it on/off).
   const QUESTION_SECONDS = 15;
@@ -1935,24 +1935,47 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   async function copyText(text, okMessage) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const area = document.createElement("textarea");
-        area.value = text;
+    let copied = false;
+
+    // Prefer the modern Clipboard API when the page is in a secure context.
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(String(text));
+        copied = true;
+      } catch (err) {
+        // Permission or browser errors fall through to the legacy fallback.
+      }
+    }
+
+    // Keep a fallback for browsers where Clipboard API is unavailable or denied.
+    if (!copied) {
+      let area = null;
+      try {
+        area = document.createElement("textarea");
+        area.value = String(text);
+        area.setAttribute("readonly", "");
+        area.setAttribute("aria-hidden", "true");
+        area.tabIndex = -1;
         area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "-10000px";
         area.style.opacity = "0";
         document.body.appendChild(area);
+        area.focus();
         area.select();
-        const ok = document.execCommand("copy");
-        area.remove();
-        if (!ok) throw new Error("copy failed");
+        area.setSelectionRange(0, area.value.length);
+        copied = document.execCommand("copy") === true;
+      } catch (err) {
+        copied = false;
+      } finally {
+        if (area && area.parentNode) {
+          area.parentNode.removeChild(area);
+        }
       }
-      toast(okMessage);
-    } catch (err) {
-      toast(t("copyFail"));
     }
+
+    toast(copied ? okMessage : t("copyFail"));
+    return copied;
   }
 
   async function shareText(text) {
