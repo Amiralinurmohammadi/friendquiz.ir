@@ -15,15 +15,15 @@
 <meta property="og:site_name" content="FriendQuiz" />
 <meta property="og:title" content="FriendQuiz | Test de amistad y diplomas" />
 <meta property="og:description" content="Un test de amistad en línea, diplomas para compartir y el minijuego Friend Coin en FriendQuiz." />
-<meta property="og:url" content="https://friendquiz.ir/es/" />
+<meta property="og:url" content="https://friendquiz.ir/" />
 <meta property="og:image" content="https://friendquiz.ir/assets/friendquiz-og-es.svg" />
-<meta property="og:image:secure_url" content="https://friendquiz.ir/assets/friendquiz-og-es.svg" />
+<meta property="og:image:secure_url" content="https://friendquiz.ir/assets/friendquiz-og.svg" />
 <meta property="og:image:type" content="image/svg+xml" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="FriendQuiz — Test de amistad" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://friendquiz.ir/assets/friendquiz-og-es.svg" />
+<meta name="twitter:image" content="https://friendquiz.ir/assets/friendquiz-og.svg" />
 <meta name="twitter:title" content="FriendQuiz | Test de amistad y diplomas" />
 <meta name="twitter:description" content="Un test de amistad en línea, diplomas para compartir y el minijuego Friend Coin en FriendQuiz." />
 <title>FriendQuiz | Test de amistad y diplomas</title>
@@ -32,14 +32,14 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "FriendQuiz",
-  "alternateName": "فرند کوییز",
+  "alternateName": "FriendQuiz",
   "url": "https://friendquiz.ir/es/",
   "inLanguage": "es",
-  "description": "Test gratuito para descubrir cuánto conoces a tus amigos y conseguir un diploma de amistad para compartir. Disponible en varios idiomas.",
+  "description": "Test gratuito para descubrir cuánto conoces a tus amigos y conseguir un diploma de amistad para compartir.",
   "hasPart": {
     "@type": "WebPage",
-    "name": "Moneda de la amistad | FriendQuiz",
-    "url": "https://friendquiz.ir/es/games/friend-coin/"
+    "name": "Friend Coin | FriendQuiz",
+    "url": "https://friendquiz.ir/games/friend-coin/"
   }
 }
 </script>
@@ -1042,7 +1042,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   const QUESTION_SECONDS = 15;
 
   const OPTION_COUNT = 4;
-  const LANGS = ["fa", "en", "de"];
+  const LANGS = ["fa", "en", "de", "es"];
   const LANG_KEY = "friendQuizLang";
   const THEME_KEY = "friendQuizTheme";
   const SOUND_KEY = "friendQuizSound";   // "off" = muted
@@ -1086,6 +1086,12 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 
 
   // The "correct" answer of the built-in demo quiz: A, B, C, D, A, B ...
+  BUILTIN.forEach((question, index) => {
+    const spanish = [["¿Qué prefiere hacer tu amistad durante el fin de semana?",["🎮 Videojuegos y diversión","🎬 Películas y series","✈️ Viajes y aventuras","🎨 Arte y creatividad"]],["¿Cuál es su comida favorita?",["🍕 Pizza","🍔 Hamburguesas","🍣 Sushi","🍝 Pasta"]],["¿Qué plan elegiría para un día libre?",["🌳 Naturaleza y paseos","🛍️ Compras y recorrer la ciudad","🏠 Quedarse en casa y descansar","🎉 Fiesta y amigos"]],["¿Qué es lo que más le hace feliz?",["💬 Una buena conversación","🎁 Una sorpresa","🏆 Ganar y alcanzar metas","💖 Pasar tiempo con sus seres queridos"]],["Si aprendiera una habilidad nueva, ¿cuál elegiría?",["💻 Programación","📸 Fotografía","🎸 Música","🍳 Cocina"]],["¿Qué estilo de música prefiere?",["🎧 Pop","🎤 Hip-hop","🎸 Rock","🎹 Música tranquila / lo-fi"]],["¿Qué regalo le gustaría más?",["⌚ Un reloj o accesorio","🎧 Auriculares","📚 Un libro","🌸 Flores o un recuerdo"]],["¿Qué animal le gusta más?",["🐶 Perro","🐱 Gato","🐼 Panda","🐰 Conejo"]],["¿Qué género de películas prefiere?",["😂 Comedia","❤️ Romance","⚔️ Acción","👻 Terror"]],["Si pudiera vivir en cualquier lugar, ¿cuál elegiría?",["🏙️ Una gran ciudad","🏖️ Cerca del mar","🏔️ Cerca de las montañas","🌿 Un lugar tranquilo y verde"]]];
+    question.es = spanish[index][0];
+    question.options.forEach((option, optionIndex) => option[3] = spanish[index][1][optionIndex]);
+  });
+
   const builtinCorrect = (index) => index % OPTION_COUNT;
 
   // ------------------------------------------------------------------
@@ -1487,7 +1493,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       howNav:"How to play",faqNav:"Frequently asked questions",reviewsNav:"User reviews",
       aboutTitle:"What is FriendQuiz?",
       aboutText1:"FriendQuiz is a free, entertaining online quiz that explores how well you know your friends' interests. Questions cover favourite food, music, hobbies, travel and everyday choices. Choose the answers you think best match your friend, then view your result and talk about your choices together. The experience is designed for fun and friendly conversations.",
-      aboutText2:"You do not need an account or an app to take the friendship quiz. Open the page, choose your language and start playing. FriendQuiz works in mobile, tablet and desktop browsers and supports Persian, English and German. At the end, you will see your score and an answer summary that you can share with your friends.",
+      aboutText2:"You do not need an account or an app to take the friendship quiz. Open the page, choose your language and start playing. FriendQuiz works in mobile, tablet and desktop browsers and supports Persian, English, German and Spanish. At the end, you will see your score and an answer summary that you can share with your friends.",
       howTitle:"How to take the friendship quiz",
       howStep1:"Choose your preferred language from the language selector.",
       howStep2:"Select Start Quiz to display the questions.",
@@ -1545,8 +1551,167 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     }
   };
 
-  const LANG_NAMES = { fa: "فارسی", en: "English", de: "Deutsch" };
-  const LANG_FLAGS = { fa: "🇮🇷", en: "🇬🇧", de: "🇩🇪" };
+  COPY.es = {
+  "title": "Test de amistad",
+  "subtitle": "Un test rápido para descubrir cuánto conoces los gustos de tu amistad.",
+  "badge": "TEST • 10 PREGUNTAS",
+  "ready": "¿Cuánto conoces a tu amistad?",
+  "intro": "Responde 10 preguntas sobre sus gustos. Al final verás tu puntuación y un resumen.",
+  "feature1": "10 preguntas rápidas",
+  "feature1sub": "Rápido y divertido",
+  "feature2": "Resultado inmediato",
+  "feature2sub": "Puntuación y resumen al final",
+  "feature3": "Adaptado al móvil",
+  "feature3sub": "Botones y teclado",
+  "start": "Empezar el test",
+  "customQuizCta": "Crear un test personalizado",
+  "navGames": "Juegos",
+  "navUniversity": "Academia FriendQuiz",
+  "navCertificates": "Diplomas de amistad",
+  "navProfile": "Perfil de usuario",
+  "gamesSectionTitle": "Juegos de FriendQuiz",
+  "gamesSectionIntro": "Elige un pequeño juego de FriendQuiz y disfruta de un reto diferente.",
+  "friendCoinTitle": "Moneda de la amistad",
+  "friendCoinDescription": "Toca la moneda para conseguir una FQ Coin virtual. Tu saldo se guarda en este dispositivo.",
+  "gameAvailable": "Disponible",
+  "gamePlayNow": "Jugar ahora",
+  "snakesLaddersTitle": "Serpientes y escaleras",
+  "snakesLaddersDescription": "Un juego de mesa clásico para competir entre amigos.",
+  "gameComingSoon": "Próximamente",
+  "comingSoon": "Próximamente",
+  "credentialsTitle": "Diplomas honoríficos de amistad",
+  "credentialsIntro": "Tu puntuación determina qué título honorífico de amistad puedes conseguir.",
+  "credentialHonorary": "Diploma honorífico",
+  "credentialDiploma": "Diploma de amistad",
+  "credentialDiplomaBand": "10–20 de 100",
+  "credentialDiplomaDesc": "El primer paso para conocer mejor a tu amistad.",
+  "credentialBachelor": "Grado en amistad",
+  "credentialBachelorBand": "30–40 de 100",
+  "credentialBachelorDesc": "Conoces bastante bien sus gustos y preferencias.",
+  "credentialMaster": "Máster en amistad",
+  "credentialMasterBand": "50–70 de 100",
+  "credentialMasterDesc": "Conoces muy bien sus intereses y elecciones.",
+  "credentialPhd": "Doctorado en amistad",
+  "credentialPhdBand": "80–100 de 100",
+  "credentialPhdDesc": "¡Conoces a tu amistad de maravilla!",
+  "credentialsCta": "Haz el test y consigue tu diploma",
+  "certificateHeading": "Tu diploma honorífico de amistad",
+  "certificateReadyDesc": "Tu puntuación te permite obtener este título. Escribe el nombre de la persona y crea el diploma.",
+  "noCredentialTitle": "Todavía no tienes un diploma",
+  "noCredentialDesc": "Con cero puntos no se obtiene ningún diploma. Puedes repetir el test e intentar mejorar.",
+  "certificateNotEligible": "Tu puntuación no está dentro de ningún rango de diplomas.",
+  "certificateCreate": "Crear diploma de amistad",
+  "certificateDownload": "Descargar diploma",
+  "certificateShare": "Compartir diploma",
+  "certificateRecipientLabel": "Nombre de la persona",
+  "certificateRecipientPlaceholder": "Escribe el nombre que aparecerá en el diploma",
+  "certificateDocumentTitle": "Certificado honorífico de amistad",
+  "certificateSubtitle": "Basado en el resultado del test de amistad de FriendQuiz",
+  "certificateScoreLabel": "Puntuación",
+  "certificateDate": "Fecha de emisión",
+  "certificateSite": "FriendQuiz • Diploma honorífico",
+  "langTitle": "Elige tu idioma",
+  "langText": "Esto cambia los textos del sitio. Puedes cambiar de idioma cuando quieras con el botón 🌐 de la parte superior.",
+  "soundLabel": "Activar o desactivar sonido",
+  "langLabel": "Cambiar idioma",
+  "themeLabel": "Cambiar tema claro u oscuro",
+  "counter": "Pregunta",
+  "score": "Puntuación",
+  "answered": "respondida",
+  "choose": "Elige una opción.",
+  "correct": "✅ ¡Correcto!",
+  "wrong": "❌ No es correcto.",
+  "correctAnswer": "Respuesta correcta",
+  "next": "Siguiente pregunta →",
+  "finish": "Ver resultado →",
+  "resultTitle": "Resultado del test 💖",
+  "resultText": "Estas son tus respuestas.",
+  "correctCount": "Respuestas correctas",
+  "share": "Compartir resultado 📤",
+  "restart": "Volver a empezar 🔄",
+  "shareDone": "Resultado copiado. Ya puedes enviarlo.",
+  "copyFail": "No se pudo copiar automáticamente. Cópialo manualmente.",
+  "timerLabel": "Activar o desactivar temporizador",
+  "timeout": "⏰ Se acabó el tiempo.",
+  "m100": "🏆 ¡Perfecto! ¡Eres una amistad increíble!",
+  "m80": "🎉 ¡Genial! Conoces muy bien a tu amistad.",
+  "m60": "😊 ¡Bien! Con un poco más de atención serás experto.",
+  "m40": "🙂 No está mal, pero aún puedes descubrir más.",
+  "m20": "😅 ¡Vaya! Te toca pasar más tiempo con tu amistad.",
+  "m0": "🥲 ¡Aún os queda mucho por descubrir! ¿Un café juntos? ☕",
+  "reviewsTitle": "Opiniones de la comunidad",
+  "reviewsSubtitle": "Comparte tu experiencia con FriendQuiz.",
+  "reviewFormTitle": "Deja tu opinión",
+  "reviewNameLabel": "Nombre visible",
+  "reviewNamePlaceholder": "Por ejemplo: usuario de FriendQuiz",
+  "reviewRatingLabel": "Tu valoración",
+  "reviewStar1": "1 estrella",
+  "reviewStar2": "2 estrellas",
+  "reviewStar3": "3 estrellas",
+  "reviewStar4": "4 estrellas",
+  "reviewStar5": "5 estrellas",
+  "reviewCommentLabel": "Tu opinión",
+  "reviewCommentPlaceholder": "Cuéntanos tu experiencia...",
+  "reviewModerationHint": "Las opiniones se publican después de ser revisadas.",
+  "reviewSubmit": "Enviar opinión",
+  "reviewsListTitle": "Lo que dicen los usuarios",
+  "reviewsUnavailable": "Las opiniones públicas todavía no están conectadas a una base de datos.",
+  "reviewsLoading": "Cargando opiniones...",
+  "reviewsEmpty": "Todavía no hay opiniones publicadas. ¡Sé la primera persona!",
+  "reviewsLoadError": "No se pudieron cargar las opiniones. Inténtalo más tarde.",
+  "reviewInvalid": "Tu nombre debe tener al menos 2 caracteres y tu opinión, al menos 10.",
+  "reviewSending": "Enviando tu opinión...",
+  "reviewSubmitted": "Hemos recibido tu opinión. Se publicará después de revisarla.",
+  "reviewSendError": "No se pudo enviar tu opinión. Inténtalo de nuevo en unos minutos.",
+  "reviewCountLabel": "opiniones publicadas",
+  "footer": "¿Quieres tu propio test personalizado? Escríbeme por Telegram:"
+};
+  PAGE_COPY.es = {
+  "credentialKicker": "FRIENDQUIZ · DIPLOMAS DE AMISTAD",
+  "pageTitle": "FriendQuiz | Test para conocer mejor a tus amigos",
+  "pageDescription": "Haz gratis el test de amistad de FriendQuiz, descubre cuánto conoces a tus amigos y consigue un diploma para compartir.",
+  "socialDescription": "Un test de amistad en línea, diplomas para compartir y el minijuego Friend Coin en FriendQuiz.",
+  "skipContent": "Saltar al contenido principal",
+  "primaryNavLabel": "Navegación principal de FriendQuiz",
+  "profileComingSoon": "Perfil de usuario; próximamente",
+  "questionPlaceholder": "Pregunta del test de amistad",
+  "answerSummaryLabel": "Resumen de respuestas del test",
+  "certificateCanvasLabel": "Imagen del diploma de amistad de FriendQuiz",
+  "sectionsNavLabel": "Secciones de FriendQuiz",
+  "aboutNav": "Acerca de FriendQuiz",
+  "howNav": "Cómo jugar",
+  "faqNav": "Preguntas frecuentes",
+  "reviewsNav": "Opiniones de usuarios",
+  "aboutTitle": "¿Qué es FriendQuiz?",
+  "aboutText1": "FriendQuiz es un test en línea gratuito y entretenido para descubrir cuánto conoces los gustos de tus amigos. Las preguntas tratan sobre comida favorita, música, aficiones, viajes y decisiones cotidianas. Elige las respuestas que creas que mejor representan a tu amistad, consulta el resultado y conversa sobre vuestras elecciones. La experiencia está pensada para divertirse y compartir buenos momentos.",
+  "aboutText2": "No necesitas crear una cuenta ni instalar una aplicación para hacer el test de amistad. Abre la página, elige tu idioma y empieza a jugar. FriendQuiz funciona en navegadores de móviles, tabletas y ordenadores. Al terminar, verás tu puntuación y un resumen de tus respuestas que podrás compartir con tus amigos.",
+  "howTitle": "Cómo hacer el test de amistad",
+  "howStep1": "Elige tu idioma en el selector de idiomas.",
+  "howStep2": "Pulsa «Empezar el test» para ver las preguntas.",
+  "howStep3": "En cada pregunta, elige la opción que mejor encaje con los gustos de tu amistad.",
+  "howStep4": "Al terminar, revisa tu puntuación y tus respuestas. Puedes repetir el test cuando quieras.",
+  "howText": "Para empezar, vuelve a la sección del test y selecciona el idioma que prefieras. Responde según lo que sabes de tu amistad. Al terminar, revisa tu puntuación y tus respuestas. Comparte un resultado divertido o empieza una nueva ronda.",
+  "faqTitle": "Preguntas frecuentes sobre FriendQuiz",
+  "faq1Question": "¿FriendQuiz es gratis?",
+  "faq1Answer": "Sí. FriendQuiz es gratis y no necesitas pagar para empezar. Abre la página en tu navegador, elige tu idioma y responde las preguntas. El resultado aparece en la misma página. No hace falta crear una cuenta ni instalar una aplicación.",
+  "faq2Question": "¿El test funciona en teléfonos móviles?",
+  "faq2Answer": "Sí. El diseño adaptable se ajusta a diferentes tamaños de pantalla. Puedes jugar desde un móvil, una tableta o un ordenador. Los botones funcionan tanto con la pantalla táctil como con el ratón. Para disfrutar de la mejor experiencia, utiliza un navegador actualizado.",
+  "faq3Question": "¿Puedo cambiar el idioma del test?",
+  "faq3Answer": "Sí. FriendQuiz está disponible en persa, inglés, alemán y español. Pulsa el botón de idioma en la parte superior y elige el que prefieras. Los textos del sitio y del test cambiarán sin necesidad de recargar la página.",
+  "faq4Question": "¿Qué significa el resultado del test?",
+  "faq4Answer": "Al terminar verás cuántas respuestas has acertado y tu puntuación final. El resumen te permite comparar tus elecciones con las respuestas correctas. El resultado es una actividad de entretenimiento y conversación; no es una evaluación científica ni psicológica.",
+  "reviewsSectionLabel": "Opiniones y experiencias de la comunidad",
+  "reviewFormLabel": "Formulario de opinión",
+  "reviewWebsiteLabel": "Sitio web",
+  "reviewAuthorFallback": "Usuario de FriendQuiz",
+  "reviewOfFive": "de 5 estrellas",
+  "certificateNameRequired": "Escribe el nombre de la persona para crear el diploma.",
+  "certificateNameTooShort": "El nombre debe contener al menos 2 caracteres.",
+  "certificateDownloadedShare": "La imagen del diploma se ha descargado. Ya puedes compartirla."
+};
+
+  const LANG_NAMES = { fa: "فارسی", en: "English", de: "Deutsch", es: "Español" };
+  const LANG_FLAGS = { fa: "🇮🇷", en: "🇬🇧", de: "🇩🇪", es: "🇪🇸" };
 
   // Persian keyboards type ۱ ۲ ۳ ۴ instead of 1 2 3 4
   const KEY_TO_OPTION = { "1": 0, "2": 1, "3": 2, "4": 3, "۱": 0, "۲": 1, "۳": 2, "۴": 3 };
@@ -1560,7 +1725,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   const savedLang = store.get(LANG_KEY);
   const state = {
-    lang: LANGS.includes(savedLang) ? savedLang : "fa",
+    lang: window.location.pathname.startsWith("/es/") ? "es" : (LANGS.includes(savedLang) ? savedLang : "fa"),
     theme: store.get(THEME_KEY) === "dark" ? "dark" : "light",
     screen: "intro",
     active: null,
@@ -1568,6 +1733,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     timerOn: store.get(TIMER_KEY) !== "off",
     remaining: QUESTION_SECONDS * 1000, deadline: 0, timerId: null
   };
+  if (window.location.pathname.startsWith("/es/")) store.set(LANG_KEY, "es");
 
   function t(key) {
     return (COPY[state.lang] && COPY[state.lang][key]) ||
@@ -2463,7 +2629,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
   function setLang(code, alsoClose) {
-    state.lang = LANGS.includes(code) ? code : "fa";
+    code = LANGS.includes(code) ? code : "fa";
+    if (code === "es" && !window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, "es"); window.location.href = "/es/"; return; }
+    if (code !== "es" && window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, code); window.location.href = "/"; return; }
+    state.lang = code;
     store.set(LANG_KEY, state.lang);
     renderTexts();
     updateSoundBtn();
