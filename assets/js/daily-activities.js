@@ -10,7 +10,7 @@
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
-  function lang(){try{const v=localStorage.getItem(LANG_KEY);return ["fa","en","de","es"].includes(v)?v:"fa";}catch(e){return "fa";}}
+  function lang(){try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return window.location.pathname.startsWith("/es/")?"es":"fa";}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
@@ -119,7 +119,7 @@
       const response=await fetch("/assets/data/daily-activities.json",{cache:"no-cache"});
       if(!response.ok)throw new Error("Request failed");
       const loaded=await response.json();
-      if(!loaded||!Array.isArray(loaded.items)||loaded.items.length!==365||!loaded.items.every(x=>x&&x.fa&&x.en&&x.de)||new Set(loaded.items.map(x=>x.fa)).size!==365)throw new Error("Invalid 365-day activity list");
+      if(!loaded||!Array.isArray(loaded.items)||loaded.items.length!==365||!loaded.items.every(x=>x&&x.fa&&x.en&&x.de&&x.es)||new Set(loaded.items.map(x=>x.fa)).size!==365)throw new Error("Invalid 365-day activity list");
       data=loaded;render();
     }catch(e){
       $("dailyActivityText").textContent=t("loadError");
