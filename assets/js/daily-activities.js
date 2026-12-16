@@ -89,7 +89,7 @@
     const button=$("activityShareBtn");
     const status=$("dailyActivityStatus");
     const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
-    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
+    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":l==="es"?"es-ES-u-ca-persian":"en-US-u-ca-persian";
     const date=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);
     const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\n"+(l==="es"?"https://friendquiz.ir/es/":"https://friendquiz.ir/");
     button.disabled=true;
