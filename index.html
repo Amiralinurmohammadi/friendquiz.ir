@@ -1733,6 +1733,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     timerOn: store.get(TIMER_KEY) !== "off",
     remaining: QUESTION_SECONDS * 1000, deadline: 0, timerId: null
   };
+  if (window.location.pathname.startsWith("/es/")) store.set(LANG_KEY, "es");
 
   function t(key) {
     return (COPY[state.lang] && COPY[state.lang][key]) ||
