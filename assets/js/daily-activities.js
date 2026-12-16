@@ -9,7 +9,7 @@
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
-  function lang(){try{const v=localStorage.getItem(LANG_KEY);return ["fa","en","de"].includes(v)?v:"fa";}catch(e){return "fa";}}
+  function lang(){try{const v=localStorage.getItem(LANG_KEY);return /^\/es(?:\/|$)/.test(window.location.pathname) ? "es" : (["fa","en","de","es"].includes(v) ? v : "fa");}catch(e){return /^\/es(?:\/|$)/.test(window.location.pathname) ? "es" : "fa";}}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
@@ -41,7 +41,7 @@
     const now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
     $("dailyActivityText").textContent=item[l]||item.fa;
-    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
+    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":l==="es"?"es-ES-u-ca-persian":"en-US-u-ca-persian";
     try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
     catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
     let done=false;try{done=localStorage.getItem(DONE_PREFIX+key(p))==="done";}catch(e){}
@@ -90,7 +90,7 @@
     const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
     const date=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);
-    const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\nhttps://friendquiz.ir/";
+    const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\n"+(l==="es"?"https://friendquiz.ir/es/":"https://friendquiz.ir/");
     button.disabled=true;
     try{
       if(typeof navigator.share==="function"){
@@ -117,7 +117,7 @@
       const response=await fetch("/assets/data/daily-activities.json",{cache:"no-cache"});
       if(!response.ok)throw new Error("Request failed");
       const loaded=await response.json();
-      if(!loaded||!Array.isArray(loaded.items)||loaded.items.length!==365||!loaded.items.every(x=>x&&x.fa&&x.en&&x.de)||new Set(loaded.items.map(x=>x.fa)).size!==365)throw new Error("Invalid 365-day activity list");
+      if(!loaded||!Array.isArray(loaded.items)||loaded.items.length!==365||!loaded.items.every(x=>x&&x.fa&&x.en&&x.de&&x.es)||new Set(loaded.items.map(x=>x.fa)).size!==365||new Set(loaded.items.map(x=>x.es)).size!==365)throw new Error("Invalid 365-day activity list");
       data=loaded;render();
     }catch(e){
       $("dailyActivityText").textContent=t("loadError");
