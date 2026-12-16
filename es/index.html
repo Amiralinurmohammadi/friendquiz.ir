@@ -761,7 +761,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 </head>
 
 <body>
-<noscript><p style="text-align:center;padding:24px;font-family:sans-serif">Please enable JavaScript · لطفاً جاوااسکریپت را فعال کنید · Bitte JavaScript aktivieren</p></noscript>
+<noscript><p style="text-align:center;padding:24px;font-family:sans-serif">Please enable JavaScript to use FriendQuiz.</p></noscript>
 <a class="skip-link" href="#main-content" data-i18n="skipContent">Saltar al contenido principal</a>
 
 
@@ -773,11 +773,11 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <button id="themeBtn" class="tool" type="button" data-i18n-label="themeLabel">🌙</button>
   </div>
 
-  <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز" data-i18n-label="primaryNavLabel">
+  <nav class="primary-nav" aria-label="Navegación principal de FriendQuiz" data-i18n-label="primaryNavLabel">
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">Juegos</span></a>
     <a class="primary-nav-link" href="/es/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">Academia FriendQuiz</span></a>
     <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">Diplomas de amistad</span></a>
-    <button class="nav-profile" type="button" disabled aria-disabled="true" title="به‌زودی" data-i18n-label="profileComingSoon">
+    <button class="nav-profile" type="button" disabled aria-disabled="true" title="Perfil de usuario; próximamente" data-i18n-label="profileComingSoon">
       <span class="profile-avatar" aria-hidden="true">👤</span>
       <span class="nav-profile-copy"><span data-i18n="navProfile">Perfil de usuario</span><small data-i18n="comingSoon">Próximamente</small></span>
     </button>
@@ -806,20 +806,20 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <aside class="daily-activity" aria-labelledby="activityHeading">
       <div class="activity-header">
         <div>
-          <span class="activity-overline" id="activityEyebrow">پیشنهاد روزانه فرندکوییز</span>
-          <h3 id="activityHeading">هر روز یک کار تازه با دوست یا خانواده</h3>
+          <span class="activity-overline" id="activityEyebrow">Idea diaria de FriendQuiz</span>
+          <h3 id="activityHeading">Una actividad para compartir cada día</h3>
         </div>
-        <span class="activity-count" id="activityDayNumber">روز ۱ از ۳۶۵</span>
+        <span class="activity-count" id="activityDayNumber">Día 1 de 365</span>
       </div>
-      <p class="activity-intro" id="activityIntro">در هر روز سال یک کار کوچک و متفاوت با دوست یا خانواده انجام دهید. این ۳۶۵ پیشنهاد هر سال با همان ترتیب تکرار می‌شوند.</p>
+      <p class="activity-intro" id="activityIntro">Prueba una actividad diferente cada día con tus amigos o familiares. La lista contiene 365 ideas y se repite cada año.</p>
       <div class="activity-suggestion">
-        <span class="activity-label" id="activityTodayLabel">کار امروز</span>
-        <p id="dailyActivityText" aria-live="polite">در حال بارگذاری پیشنهاد امروز...</p>
+        <span class="activity-label" id="activityTodayLabel">Idea de hoy (en inglés por ahora)</span>
+        <p id="dailyActivityText" aria-live="polite">Cargando la idea de hoy...</p>
       </div>
       <div class="activity-date" id="dailyActivityDate"></div>
       <div class="activity-actions">
-        <button id="activityDoneBtn" class="activity-done" type="button">انجامش دادم ✓</button>
-        <button id="activityShareBtn" class="activity-share" type="button">اشتراک‌گذاری</button>
+        <button id="activityDoneBtn" class="activity-done" type="button">Marcar como realizada ✓</button>
+        <button id="activityShareBtn" class="activity-share" type="button">Compartir</button>
       </div>
       <div class="activity-status" id="dailyActivityStatus" aria-live="polite"></div>
     </aside>
@@ -846,7 +846,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <h2 data-i18n="resultTitle">Resultado del test 💖</h2>
     <p data-i18n="resultText">Estas son tus respuestas.</p>
     <div class="score-box"><div id="correctCount"></div><div id="finalScore" class="score-number"></div><div id="resultMessage" class="result-message"></div></div>
-    <div id="answerList" class="interest-list" aria-label="خلاصه پاسخ‌های آزمون" data-i18n-label="answerSummaryLabel"></div>
+    <div id="answerList" class="interest-list" aria-label="Resumen de respuestas del test" data-i18n-label="answerSummaryLabel"></div>
 
     <div class="certificate-tools">
       <h3 id="certificateHeading" data-i18n="certificateHeading">Tu diploma honorífico de amistad</h3>
@@ -860,7 +860,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
         <button id="downloadCertificateBtn" class="btn secondary" type="button" hidden data-i18n="certificateDownload">Descargar diploma</button>
         <button id="shareCertificateBtn" class="btn secondary" type="button" hidden data-i18n="certificateShare">Compartir diploma</button>
       </div>
-      <canvas id="certificateCanvas" class="certificate-preview" width="1080" height="1350" role="img" aria-label="تصویر گواهی افتخاری دوستی FriendQuiz" data-i18n-label="certificateCanvasLabel"></canvas>
+      <canvas id="certificateCanvas" class="certificate-preview" width="1080" height="1350" role="img" aria-label="Imagen del diploma de amistad de FriendQuiz" data-i18n-label="certificateCanvasLabel"></canvas>
     </div>
 
     <div class="actions">
@@ -902,7 +902,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <a href="https://t.me/Amirali_Nurmohammadi" target="_blank" rel="noopener noreferrer" dir="ltr">@Amirali_Nurmohammadi</a>
   </div>
 
-  <nav class="seo-nav" aria-label="راهنمای بخش‌های فرند کوییز" data-i18n-label="sectionsNavLabel">
+  <nav class="seo-nav" aria-label="Secciones de FriendQuiz" data-i18n-label="sectionsNavLabel">
     <a href="#about-friendquiz" data-i18n="aboutNav">Acerca de FriendQuiz</a>
     <a href="#how-to-play" data-i18n="howNav">Cómo jugar</a>
     <a href="#special-games" data-i18n="navGames">Juegos</a>
@@ -976,14 +976,14 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <div class="reviews-layout">
       <div class="reviews-panel">
         <h3 data-i18n="reviewFormTitle">Deja tu opinión</h3>
-        <form id="reviewForm" novalidate aria-label="فرم ثبت نظر" data-i18n-label="reviewFormLabel">
+        <form id="reviewForm" novalidate aria-label="Formulario de opinión" data-i18n-label="reviewFormLabel">
           <div class="review-field">
             <label for="reviewName" data-i18n="reviewNameLabel">Nombre visible</label>
             <input id="reviewName" name="name" type="text" minlength="2" maxlength="40" autocomplete="nickname" required data-i18n-placeholder="reviewNamePlaceholder" placeholder="Por ejemplo: usuario de FriendQuiz">
           </div>
           <div class="review-field">
             <span class="review-field-label" data-i18n="reviewRatingLabel">Tu valoración</span>
-            <div id="reviewRating" class="review-rating" role="group" aria-label="امتیاز شما" data-i18n-label="reviewRatingLabel">
+            <div id="reviewRating" class="review-rating" role="group" aria-label="Tu valoración" data-i18n-label="reviewRatingLabel">
               <button class="review-star active" type="button" data-rating="1" data-i18n-label="reviewStar1" aria-pressed="false">★</button>
               <button class="review-star active" type="button" data-rating="2" data-i18n-label="reviewStar2" aria-pressed="false">★</button>
               <button class="review-star active" type="button" data-rating="3" data-i18n-label="reviewStar3" aria-pressed="false">★</button>
