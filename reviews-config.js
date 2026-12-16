@@ -10,6 +10,6 @@
  * - Row Level Security in supabase/reviews.sql protects pending reviews.
  */
 window.FRIENDQUIZ_REVIEW_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://klmbahwnrrnraxftfkhk.supabase.co",
+  supabaseAnonKey: "sb_publishable_JwrJ1RbRRXQWXof_bfEimA_QTGcR_HJ"
 };
