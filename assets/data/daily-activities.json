@@ -1503,577 +1503,692 @@
     {
       "fa": "یک موضوع درباره فضا انتخاب کنید و یک تصویر یا نمودار از آن بکشید.",
       "en": "Choose a space topic and draw a picture or diagram about it.",
-      "de": "Wählt ein Thema aus dem Weltraum und zeichnet ein Bild oder Diagramm dazu."
+      "de": "Wählt ein Thema aus dem Weltraum und zeichnet ein Bild oder Diagramm dazu.",
+      "es": "Elijan un tema sobre el espacio y dibujen una imagen o un esquema."
     },
     {
       "fa": "با هم یک جدول مقایسه‌ای از دو حیوان یا دو سیاره درست کنید.",
       "en": "Make a comparison chart for two animals or two planets.",
-      "de": "Erstellt eine Vergleichstabelle für zwei Tiere oder zwei Planeten."
+      "de": "Erstellt eine Vergleichstabelle für zwei Tiere oder zwei Planeten.",
+      "es": "Preparen una tabla comparativa de dos animales o dos planetas."
     },
     {
       "fa": "یک معمای عددی طراحی کنید و برای نفر بعدی بنویسید.",
       "en": "Create a number puzzle for the next person to solve.",
-      "de": "Erfindet ein Zahlenrätsel für die nächste Person."
+      "de": "Erfindet ein Zahlenrätsel für die nächste Person.",
+      "es": "Inventen un acertijo numérico para que lo resuelva la siguiente persona."
     },
     {
       "fa": "درباره یک اختراع روزمره تحقیق کنید و بگویید زندگی را چطور تغییر داده است.",
       "en": "Research an everyday invention and discuss how it changed life.",
-      "de": "Recherchiert eine Alltags-Erfindung und besprecht, wie sie das Leben verändert hat."
+      "de": "Recherchiert eine Alltags-Erfindung und besprecht, wie sie das Leben verändert hat.",
+      "es": "Investiguen un invento cotidiano y hablen de cómo cambió la vida."
     },
     {
       "fa": "هر نفر یک نکته درباره آداب و فرهنگ یک کشور تازه پیدا کند.",
       "en": "Each find one fact about the customs and culture of a new country.",
-      "de": "Findet jeweils eine Information über die Bräuche und Kultur eines neuen Landes."
+      "de": "Findet jeweils eine Information über die Bräuche und Kultur eines neuen Landes.",
+      "es": "Cada persona encuentre un dato sobre las costumbres y la cultura de un país nuevo."
     },
     {
       "fa": "یک فهرست از سه کتاب، مقاله یا موضوع برای مطالعه مشترک آینده بسازید.",
       "en": "List three books, articles or topics to explore together later.",
-      "de": "Listet drei Bücher, Artikel oder Themen auf, die ihr später gemeinsam lesen möchtet."
+      "de": "Listet drei Bücher, Artikel oder Themen auf, die ihr später gemeinsam lesen möchtet.",
+      "es": "Anoten tres libros, artículos o temas que les gustaría explorar juntos más adelante."
     },
     {
       "fa": "یک آهنگ بی‌کلام یا آرام انتخاب کنید و چند دقیقه به آن گوش دهید.",
       "en": "Choose an instrumental or calm song and listen for a few minutes.",
-      "de": "Wählt ein Instrumentalstück oder ruhiges Lied und hört einige Minuten zu."
+      "de": "Wählt ein Instrumentalstück oder ruhiges Lied und hört einige Minuten zu.",
+      "es": "Elijan una canción instrumental o tranquila y escúchenla durante unos minutos."
     },
     {
       "fa": "یک فهرست پخش مشترک با آهنگ‌های موردعلاقه بسازید.",
       "en": "Create a shared playlist of songs you enjoy.",
-      "de": "Erstellt eine gemeinsame Playlist mit Liedern, die ihr mögt."
+      "de": "Erstellt eine gemeinsame Playlist mit Liedern, die ihr mögt.",
+      "es": "Creen una lista de reproducción compartida con canciones que les gusten."
     },
     {
       "fa": "یک آهنگ آشنا را بدون پخش موسیقی زمزمه کنید تا دیگری حدس بزند.",
       "en": "Hum a familiar song for the other person to guess.",
-      "de": "Summt ein bekanntes Lied, das der andere erraten soll."
+      "de": "Summt ein bekanntes Lied, das der andere erraten soll.",
+      "es": "Tarareen una canción conocida para que la otra persona la adivine."
     },
     {
       "fa": "هر نفر موسیقی مناسب یک صحنه خیالی فیلم را انتخاب کند.",
       "en": "Each choose music for an imaginary film scene.",
-      "de": "Wählt jeweils Musik für eine erfundene Filmszene."
+      "de": "Wählt jeweils Musik für eine erfundene Filmszene.",
+      "es": "Elijan por turnos música para una escena de una película imaginaria."
     },
     {
       "fa": "یک داستان کوتاه را با صدای بلند و نوبتی بخوانید.",
       "en": "Read a short story aloud, taking turns.",
-      "de": "Lest abwechselnd eine kurze Geschichte laut vor."
+      "de": "Lest abwechselnd eine kurze Geschichte laut vor.",
+      "es": "Lean un relato breve en voz alta, alternando los turnos."
     },
     {
       "fa": "یک پایان تازه و متفاوت برای یک داستان آشنا بسازید.",
       "en": "Invent a new and different ending for a familiar story.",
-      "de": "Erfindet ein neues, anderes Ende für eine bekannte Geschichte."
+      "de": "Erfindet ein neues, anderes Ende für eine bekannte Geschichte.",
+      "es": "Inventen un final nuevo y diferente para una historia conocida."
     },
     {
       "fa": "یک فیلم کوتاه یا مستند مناسب سن را با هم ببینید و درباره‌اش گفت‌وگو کنید.",
       "en": "Watch an age-appropriate short film or documentary and discuss it.",
-      "de": "Schaut gemeinsam einen altersgerechten Kurzfilm oder eine Dokumentation und sprecht darüber."
+      "de": "Schaut gemeinsam einen altersgerechten Kurzfilm oder eine Dokumentation und sprecht darüber.",
+      "es": "Vean un cortometraje o documental adecuado para su edad y comentenlo."
     },
     {
       "fa": "هر نفر یک شخصیت داستانی را انتخاب کند و دلیل علاقه‌اش را بگوید.",
       "en": "Each choose a story character and explain why you like them.",
-      "de": "Wählt jeweils eine Buch- oder Filmfigur und erklärt, warum ihr sie mögt."
+      "de": "Wählt jeweils eine Buch- oder Filmfigur und erklärt, warum ihr sie mögt.",
+      "es": "Elijan un personaje de una historia y expliquen por qué les gusta."
     },
     {
       "fa": "یک قصه سه‌دقیقه‌ای با موضوع دوستی تعریف کنید.",
       "en": "Tell a three-minute story about friendship.",
-      "de": "Erzählt eine dreiminütige Geschichte über Freundschaft."
+      "de": "Erzählt eine dreiminütige Geschichte über Freundschaft.",
+      "es": "Cuenten una historia de tres minutos sobre la amistad."
     },
     {
       "fa": "از یک کتاب یا فیلم، یک جمله الهام‌بخش انتخاب کنید و درباره‌اش صحبت کنید.",
       "en": "Choose an inspiring line from a book or film and discuss its meaning.",
-      "de": "Wählt einen inspirierenden Satz aus einem Buch oder Film und sprecht darüber."
+      "de": "Wählt einen inspirierenden Satz aus einem Buch oder Film und sprecht darüber.",
+      "es": "Elijan una frase inspiradora de un libro o una película y hablen de su significado."
     },
     {
       "fa": "یک نمایش کوتاه بی‌کلام اجرا کنید.",
       "en": "Perform a short silent skit.",
-      "de": "Spielt eine kurze Szene ohne Worte."
+      "de": "Spielt eine kurze Szene ohne Worte.",
+      "es": "Representen una escena breve sin hablar."
     },
     {
       "fa": "هر نفر یک صدای محیطی برای داستان خیالی انتخاب کند.",
       "en": "Each choose an ambient sound for an imaginary story.",
-      "de": "Wählt jeweils ein Umgebungsgeräusch für eine erfundene Geschichte."
+      "de": "Wählt jeweils ein Umgebungsgeräusch für eine erfundene Geschichte.",
+      "es": "Elijan un sonido ambiental para una historia imaginaria."
     },
     {
       "fa": "یک برنامه رادیویی خیالی با دو مجری اجرا کنید.",
       "en": "Create an imaginary radio show with two hosts.",
-      "de": "Gestaltet eine erfundene Radiosendung mit zwei Moderatoren."
+      "de": "Gestaltet eine erfundene Radiosendung mit zwei Moderatoren.",
+      "es": "Inventen un programa de radio imaginario con dos presentadores."
     },
     {
       "fa": "یک کتاب یا کمیک کوتاه را با هم ورق بزنید و شخصیت‌ها را بررسی کنید.",
       "en": "Browse a short book or comic together and discuss its characters.",
-      "de": "Blättert gemeinsam durch ein kurzes Buch oder Comic und besprecht die Figuren."
+      "de": "Blättert gemeinsam durch ein kurzes Buch oder Comic und besprecht die Figuren.",
+      "es": "Hojeen juntos un libro breve o un cómic y hablen de sus personajes."
     },
     {
       "fa": "هر نفر یک عنوان برای یک آهنگ خیالی انتخاب کند و موضوعش را توضیح دهد.",
       "en": "Each invent a title for an imaginary song and describe its theme.",
-      "de": "Erfindet jeweils einen Titel für ein Fantasielied und beschreibt sein Thema."
+      "de": "Erfindet jeweils einen Titel für ein Fantasielied und beschreibt sein Thema.",
+      "es": "Inventen un título para una canción imaginaria y describan su tema."
     },
     {
       "fa": "با دست زدن یک ریتم ساده بسازید و با هم تکرارش کنید.",
       "en": "Create a simple rhythm by clapping and repeat it together.",
-      "de": "Erzeugt durch Klatschen einen einfachen Rhythmus und wiederholt ihn gemeinsam."
+      "de": "Erzeugt durch Klatschen einen einfachen Rhythmus und wiederholt ihn gemeinsam.",
+      "es": "Creen un ritmo sencillo dando palmadas y repítanlo juntos."
     },
     {
       "fa": "یک قصه قدیمی را در زمان امروز بازنویسی کنید.",
       "en": "Retell an old story as if it happened today.",
-      "de": "Erzählt eine alte Geschichte so, als würde sie heute spielen."
+      "de": "Erzählt eine alte Geschichte so, als würde sie heute spielen.",
+      "es": "Vuelvan a contar una historia antigua como si ocurriera hoy."
     },
     {
       "fa": "درباره موسیقی یک منطقه یا کشور تازه جست‌وجو کنید.",
       "en": "Explore music from a new region or country.",
-      "de": "Entdeckt Musik aus einer neuen Region oder einem anderen Land."
+      "de": "Entdeckt Musik aus einer neuen Region oder einem anderen Land.",
+      "es": "Descubran música de una región o un país nuevo."
     },
     {
       "fa": "یک مسابقه انتخاب بهترین عنوان برای یک عکس برگزار کنید.",
       "en": "Compete to choose the best title for a photo.",
-      "de": "Wetteifert um den besten Titel für ein Foto."
+      "de": "Wetteifert um den besten Titel für ein Foto.",
+      "es": "Compitan por elegir el mejor título para una fotografía."
     },
     {
       "fa": "یک شعر کوتاه یا متن آزاد از مالکیت عمومی را با لحن‌های متفاوت بخوانید.",
       "en": "Read a short poem or public-domain text in different voices.",
-      "de": "Lest ein kurzes Gedicht oder einen gemeinfreien Text mit verschiedenen Stimmen."
+      "de": "Lest ein kurzes Gedicht oder einen gemeinfreien Text mit verschiedenen Stimmen.",
+      "es": "Lean un poema breve o un texto de dominio público con voces diferentes."
     },
     {
       "fa": "یک بازی حدس فیلم یا کتاب از روی سه نشانه انجام دهید.",
       "en": "Guess a film or book from three clues.",
-      "de": "Erratet einen Film oder ein Buch anhand von drei Hinweisen."
+      "de": "Erratet einen Film oder ein Buch anhand von drei Hinweisen.",
+      "es": "Adivinen una película o un libro a partir de tres pistas."
     },
     {
       "fa": "یک خاطره را به شکل خبر کوتاه و بامزه تعریف کنید.",
       "en": "Retell a memory as a short, funny news report.",
-      "de": "Erzählt eine Erinnerung als kurze, lustige Nachricht."
+      "de": "Erzählt eine Erinnerung als kurze, lustige Nachricht.",
+      "es": "Relaten un recuerdo como si fuera una noticia breve y divertida."
     },
     {
       "fa": "یک برنامه فرهنگی رایگان و مناسب سن پیدا کنید و برای تماشایش وقت بگذارید.",
       "en": "Find a free age-appropriate cultural programme to enjoy.",
-      "de": "Findet ein kostenloses, altersgerechtes Kulturangebot."
+      "de": "Findet ein kostenloses, altersgerechtes Kulturangebot.",
+      "es": "Busquen una actividad cultural gratuita y adecuada para su edad."
     },
     {
       "fa": "هر نفر یک اثر هنری یا عکس را انتخاب کند و برداشتش را توضیح دهد.",
       "en": "Each choose an artwork or photo and explain your interpretation.",
-      "de": "Wählt jeweils ein Kunstwerk oder Foto und erklärt eure Sicht darauf."
+      "de": "Wählt jeweils ein Kunstwerk oder Foto und erklärt eure Sicht darauf.",
+      "es": "Cada persona elija una obra de arte o fotografía y explique su interpretación."
     },
     {
       "fa": "یک مسابقه حدس‌زدن فیلم از روی موسیقی متن آن برگزار کنید.",
       "en": "Guess a film from a short part of its soundtrack.",
-      "de": "Erratet einen Film anhand eines kurzen Ausschnitts seiner Filmmusik."
+      "de": "Erratet einen Film anhand eines kurzen Ausschnitts seiner Filmmusik.",
+      "es": "Adivinen una película escuchando un fragmento breve de su banda sonora."
     },
     {
       "fa": "یک قصه را با صدای آرام، هیجان‌زده و رسمی بخوانید و تفاوتش را بشنوید.",
       "en": "Read a story calmly, excitedly and formally, and compare the effect.",
-      "de": "Lest eine Geschichte ruhig, begeistert und sachlich vor und vergleicht die Wirkung."
+      "de": "Lest eine Geschichte ruhig, begeistert und sachlich vor und vergleicht die Wirkung.",
+      "es": "Lean una historia con tono tranquilo, emocionado y formal, y comparen el efecto."
     },
     {
       "fa": "هر نفر یک قطعه موسیقی بی‌کلام برای مطالعه یا استراحت پیشنهاد دهد.",
       "en": "Each recommend an instrumental track for studying or relaxing.",
-      "de": "Empfehlt euch jeweils ein Instrumentalstück zum Lernen oder Entspannen."
+      "de": "Empfehlt euch jeweils ein Instrumentalstück zum Lernen oder Entspannen.",
+      "es": "Recomienden una pieza instrumental para estudiar o relajarse."
     },
     {
       "fa": "یک برنامه گفت‌وگوی خیالی درباره موضوع موردعلاقه‌تان اجرا کنید.",
       "en": "Create an imaginary talk show about a topic you enjoy.",
-      "de": "Gestaltet eine erfundene Talkshow über ein Thema, das euch interessiert."
+      "de": "Gestaltet eine erfundene Talkshow über ein Thema, das euch interessiert.",
+      "es": "Inventen un programa de entrevistas sobre un tema que les guste."
     },
     {
       "fa": "یک داستان را از دید شخصیت فرعی آن بازگو کنید.",
       "en": "Retell a story from the perspective of a side character.",
-      "de": "Erzählt eine Geschichte aus der Sicht einer Nebenfigur."
+      "de": "Erzählt eine Geschichte aus der Sicht einer Nebenfigur.",
+      "es": "Vuelvan a contar una historia desde la perspectiva de un personaje secundario."
     },
     {
       "fa": "یک فهرست از آهنگ‌هایی بسازید که یادآور فصل‌های مختلف سال هستند.",
       "en": "Make a playlist of songs that remind you of different seasons.",
-      "de": "Erstellt eine Playlist mit Liedern, die euch an verschiedene Jahreszeiten erinnern."
+      "de": "Erstellt eine Playlist mit Liedern, die euch an verschiedene Jahreszeiten erinnern.",
+      "es": "Preparen una lista de reproducción con canciones que les recuerden a distintas estaciones del año."
     },
     {
       "fa": "یک پادکست کوتاه خیالی با موضوع دوستی ضبط کنید؛ فقط برای خودتان.",
       "en": "Record an imaginary short podcast about friendship for yourselves only.",
-      "de": "Nehmt für euch selbst einen kurzen Fantasie-Podcast über Freundschaft auf."
+      "de": "Nehmt für euch selbst einen kurzen Fantasie-Podcast über Freundschaft auf.",
+      "es": "Graben para ustedes mismos un pódcast imaginario y breve sobre la amistad."
     },
     {
       "fa": "یک داستان آشنا را به شکل نمایش رادیویی با صداهای مختلف اجرا کنید.",
       "en": "Turn a familiar story into a radio play with different voices.",
-      "de": "Macht aus einer bekannten Geschichte ein Hörspiel mit verschiedenen Stimmen."
+      "de": "Macht aus einer bekannten Geschichte ein Hörspiel mit verschiedenen Stimmen.",
+      "es": "Conviertan una historia conocida en una obra de radioteatro con distintas voces."
     },
     {
       "fa": "یک فهرست از سه مستند یا برنامه آموزشی برای تماشای آینده تهیه کنید.",
       "en": "List three documentaries or educational programmes to watch later.",
-      "de": "Listet drei Dokumentationen oder Lernsendungen für später auf."
+      "de": "Listet drei Dokumentationen oder Lernsendungen für später auf.",
+      "es": "Anoten tres documentales o programas educativos para ver más adelante."
     },
     {
       "fa": "یک داستان کوتاه را بدون استفاده از واژه‌های مشخص‌شده تعریف کنید.",
       "en": "Tell a short story without using a few chosen words.",
-      "de": "Erzählt eine kurze Geschichte, ohne einige vorgegebene Wörter zu verwenden."
+      "de": "Erzählt eine kurze Geschichte, ohne einige vorgegebene Wörter zu verwenden.",
+      "es": "Cuenten una historia breve sin utilizar algunas palabras elegidas."
     },
     {
       "fa": "یک آلبوم کوچک از طرح‌ها یا نقاشی‌های مشترک امروز درست کنید.",
       "en": "Make a small collection of today's shared sketches or drawings.",
-      "de": "Stellt eine kleine Sammlung eurer heutigen gemeinsamen Skizzen zusammen."
+      "de": "Stellt eine kleine Sammlung eurer heutigen gemeinsamen Skizzen zusammen.",
+      "es": "Reúnan en una pequeña colección los bocetos y dibujos que hayan hecho hoy."
     },
     {
       "fa": "هر نفر یک موضوع تازه برای گفت‌وگوی هفته آینده پیشنهاد کند.",
       "en": "Each suggest a new topic for next week's conversation.",
-      "de": "Schlagt jeweils ein neues Gesprächsthema für nächste Woche vor."
+      "de": "Schlagt jeweils ein neues Gesprächsthema für nächste Woche vor.",
+      "es": "Propongan un tema nuevo para conversar la próxima semana."
     },
     {
       "fa": "یک داستان را در قالب نامه‌ای از آینده بازنویسی کنید.",
       "en": "Retell a story as a letter from the future.",
-      "de": "Erzählt eine Geschichte als Brief aus der Zukunft."
+      "de": "Erzählt eine Geschichte als Brief aus der Zukunft.",
+      "es": "Vuelvan a contar una historia en forma de carta enviada desde el futuro."
     },
     {
       "fa": "یک تقویم مشترک از مناسبت‌های موردعلاقه‌تان بسازید.",
       "en": "Make a shared calendar of occasions you enjoy.",
-      "de": "Erstellt einen gemeinsamen Kalender mit Anlässen, die ihr mögt."
+      "de": "Erstellt einen gemeinsamen Kalender mit Anlässen, die ihr mögt.",
+      "es": "Creen un calendario compartido con las fechas y ocasiones que disfrutan."
     },
     {
       "fa": "برای یک جشن خانوادگی یا دوستانه یک ایده کم‌هزینه پیشنهاد دهید.",
       "en": "Suggest a low-cost idea for a family or friendship celebration.",
-      "de": "Schlagt eine günstige Idee für ein Familien- oder Freundschaftsfest vor."
+      "de": "Schlagt eine günstige Idee für ein Familien- oder Freundschaftsfest vor.",
+      "es": "Propongan una idea económica para celebrar en familia o con amigos."
     },
     {
       "fa": "فهرستی از مکان‌های عمومی و امنی که دوست دارید ببینید تهیه کنید.",
       "en": "List safe public places you would like to visit.",
-      "de": "Erstellt eine Liste sicherer öffentlicher Orte, die ihr besuchen möchtet."
+      "de": "Erstellt eine Liste sicherer öffentlicher Orte, die ihr besuchen möchtet.",
+      "es": "Anoten lugares públicos y seguros que les gustaría visitar."
     },
     {
       "fa": "برای هفته آینده زمان کوتاهی برای دیدار یا تماس هماهنگ کنید.",
       "en": "Arrange a short time to meet or call next week.",
-      "de": "Vereinbart für nächste Woche eine kurze gemeinsame Zeit oder einen Anruf."
+      "de": "Vereinbart für nächste Woche eine kurze gemeinsame Zeit oder einen Anruf.",
+      "es": "Acuerden un momento breve para reunirse o llamarse la próxima semana."
     },
     {
       "fa": "یک ایده برای جشن تولد ساده و صمیمی طراحی کنید.",
       "en": "Design an idea for a simple, friendly birthday celebration.",
-      "de": "Plant eine Idee für eine einfache, herzliche Geburtstagsfeier."
+      "de": "Plant eine Idee für eine einfache, herzliche Geburtstagsfeier.",
+      "es": "Diseñen una idea sencilla y agradable para celebrar un cumpleaños."
     },
     {
       "fa": "برای شروع فصل تازه، سه هدف مشترک و واقع‌بینانه بنویسید.",
       "en": "Write three realistic shared goals for the new season.",
-      "de": "Schreibt drei realistische gemeinsame Ziele für die neue Jahreszeit auf."
+      "de": "Schreibt drei realistische gemeinsame Ziele für die neue Jahreszeit auf.",
+      "es": "Escriban tres objetivos compartidos y realistas para la nueva estación."
     },
     {
       "fa": "یک روز مناسب برای دورهمی خانوادگی را با نظر همه انتخاب کنید.",
       "en": "Choose a suitable day for a family gathering with everyone's input.",
-      "de": "Wählt gemeinsam mit allen einen passenden Tag für ein Familientreffen."
+      "de": "Wählt gemeinsam mit allen einen passenden Tag für ein Familientreffen.",
+      "es": "Elijan, con la opinión de todos, un día adecuado para una reunión familiar."
     },
     {
       "fa": "فهرستی از کارهای کوچک مخصوص روزهای بارانی تهیه کنید.",
       "en": "Make a list of small activities for rainy days.",
-      "de": "Erstellt eine Liste kleiner Aktivitäten für Regentage."
+      "de": "Erstellt eine Liste kleiner Aktivitäten für Regentage.",
+      "es": "Hagan una lista de pequeñas actividades para los días de lluvia."
     },
     {
       "fa": "برای یک تعطیلات رسمی یا فرهنگی، درباره معنای آن از یک بزرگ‌تر بپرسید.",
       "en": "Ask an older person about the meaning of a cultural or public holiday.",
-      "de": "Fragt eine ältere Person nach der Bedeutung eines kulturellen oder öffentlichen Feiertags."
+      "de": "Fragt eine ältere Person nach der Bedeutung eines kulturellen oder öffentlichen Feiertags.",
+      "es": "Pregunten a una persona mayor qué significa una festividad cultural o pública."
     },
     {
       "fa": "یک کارت یا پیام برای آغاز سال نو یا فصل تازه آماده کنید.",
       "en": "Prepare a card or message for the new year or a new season.",
-      "de": "Bereitet eine Karte oder Nachricht zum neuen Jahr oder zur neuen Jahreszeit vor."
+      "de": "Bereitet eine Karte oder Nachricht zum neuen Jahr oder zur neuen Jahreszeit vor.",
+      "es": "Preparen una tarjeta o un mensaje para el año nuevo o el comienzo de una estación."
     },
     {
       "fa": "یک برنامه ساده برای گذراندن روزی بدون خرید طراحی کنید.",
       "en": "Plan a day together that does not involve shopping.",
-      "de": "Plant einen gemeinsamen Tag ohne Einkaufen."
+      "de": "Plant einen gemeinsamen Tag ohne Einkaufen.",
+      "es": "Planeen un día juntos que no incluya ir de compras."
     },
     {
       "fa": "برای یک آخر هفته سه انتخاب داشته باشید: خانه، طبیعت و فعالیت فرهنگی.",
       "en": "Plan three weekend options: home, nature and a cultural activity.",
-      "de": "Plant drei Wochenendideen: zu Hause, in der Natur und eine kulturelle Aktivität."
+      "de": "Plant drei Wochenendideen: zu Hause, in der Natur und eine kulturelle Aktivität.",
+      "es": "Preparen tres opciones para el fin de semana: en casa, en la naturaleza y una actividad cultural."
     },
     {
       "fa": "یک دفتر یا فایل مشترک برای ایده‌های دورهمی‌های آینده ایجاد کنید.",
       "en": "Start a shared notebook or file for future get-together ideas.",
-      "de": "Beginnt ein gemeinsames Heft oder eine Datei mit Ideen für künftige Treffen."
+      "de": "Beginnt ein gemeinsames Heft oder eine Datei mit Ideen für künftige Treffen.",
+      "es": "Empiecen un cuaderno o archivo compartido con ideas para futuros encuentros."
     },
     {
       "fa": "فهرستی از سنت‌های خوب خانواده یا دوستان تهیه کنید که دوست دارید حفظ شوند.",
       "en": "List good family or friendship traditions you want to keep.",
-      "de": "Listet schöne Familien- oder Freundschaftstraditionen auf, die ihr bewahren möchtet."
+      "de": "Listet schöne Familien- oder Freundschaftstraditionen auf, die ihr bewahren möchtet.",
+      "es": "Anoten las buenas tradiciones familiares o de amistad que quieran conservar."
     },
     {
       "fa": "برای یک روز خاص، صبحانه یا عصرانه ساده‌ای را با هم برنامه‌ریزی کنید.",
       "en": "Plan a simple breakfast or afternoon snack together for a special day.",
-      "de": "Plant gemeinsam ein einfaches Frühstück oder einen Nachmittagssnack für einen besonderen Tag."
+      "de": "Plant gemeinsam ein einfaches Frühstück oder einen Nachmittagssnack für einen besonderen Tag.",
+      "es": "Planeen juntos un desayuno sencillo o una merienda para un día especial."
     },
     {
       "fa": "هر نفر یک آرزو یا امید کوچک برای ماه آینده بنویسد.",
       "en": "Each write one small hope for the coming month.",
-      "de": "Schreibt jeweils eine kleine Hoffnung für den kommenden Monat auf."
+      "de": "Schreibt jeweils eine kleine Hoffnung für den kommenden Monat auf.",
+      "es": "Cada persona escriba un pequeño deseo para el próximo mes."
     },
     {
       "fa": "برنامه‌ای برای دیدار با یکی از بستگان یا دوستان مورداعتماد تنظیم کنید.",
       "en": "Arrange a visit with a trusted relative or friend.",
-      "de": "Plant einen Besuch bei Verwandten oder vertrauten Freunden."
+      "de": "Plant einen Besuch bei Verwandten oder vertrauten Freunden.",
+      "es": "OrganicEN una visita para ver a un familiar o amigo de confianza."
     },
     {
       "fa": "از هر نفر بخواهید یک رسم یا رسم غذایی منطقه‌ای را معرفی کند.",
       "en": "Ask each person to share a regional tradition or food custom.",
-      "de": "Bittet jede Person, eine regionale Tradition oder Essensgewohnheit vorzustellen."
+      "de": "Bittet jede Person, eine regionale Tradition oder Essensgewohnheit vorzustellen.",
+      "es": "Cada persona comparta una tradición regional o una costumbre gastronómica."
     },
     {
       "fa": "یک فعالیت کم‌هزینه برای روزهای تعطیل فهرست کنید.",
       "en": "List a low-cost activity for a day off.",
-      "de": "Erstellt eine Liste günstiger Aktivitäten für einen freien Tag."
+      "de": "Erstellt eine Liste günstiger Aktivitäten für einen freien Tag.",
+      "es": "Anoten una actividad económica para un día libre."
     },
     {
       "fa": "یک دورهمی کوچک برای مرور عکس‌ها و خاطره‌ها برنامه‌ریزی کنید.",
       "en": "Plan a small get-together to look at photos and memories.",
-      "de": "Plant ein kleines Treffen, um Fotos und Erinnerungen anzusehen."
+      "de": "Plant ein kleines Treffen, um Fotos und Erinnerungen anzusehen.",
+      "es": "Planeen una pequeña reunión para mirar fotos y recordar buenos momentos."
     },
     {
       "fa": "با هم درباره یک هدف مشترک برای کمک به خانه یا گروه تصمیم بگیرید.",
       "en": "Choose one shared goal to help your home or group.",
-      "de": "Entscheidet euch für ein gemeinsames Ziel, um eurem Zuhause oder eurer Gruppe zu helfen."
+      "de": "Entscheidet euch für ein gemeinsames Ziel, um eurem Zuhause oder eurer Gruppe zu helfen.",
+      "es": "Elijan un objetivo compartido que ayude a su casa o a su grupo."
     },
     {
       "fa": "هر نفر سه چیزی را که بابت آن قدردان است بنویسد.",
       "en": "Each write down three things they feel grateful for.",
-      "de": "Schreibt jeweils drei Dinge auf, für die ihr dankbar seid."
+      "de": "Schreibt jeweils drei Dinge auf, für die ihr dankbar seid.",
+      "es": "Cada persona escriba tres cosas por las que se siente agradecida."
     },
     {
       "fa": "یک پیام قدردانی برای کسی که همیشه همراهتان است آماده کنید.",
       "en": "Prepare a thank-you message for someone who is often there for you.",
-      "de": "Bereitet eine Dankesnachricht für jemanden vor, der oft für euch da ist."
+      "de": "Bereitet eine Dankesnachricht für jemanden vor, der oft für euch da ist.",
+      "es": "Preparen un mensaje de agradecimiento para alguien que siempre está ahí para ustedes."
     },
     {
       "fa": "یک لحظه آرام داشته باشید و هر نفر از چیزی که امروز خوب پیش رفت بگوید.",
       "en": "Take a quiet moment and each share something that went well today.",
-      "de": "Nehmt euch einen ruhigen Moment und erzählt, was heute gut gelaufen ist."
+      "de": "Nehmt euch einen ruhigen Moment und erzählt, was heute gut gelaufen ist.",
+      "es": "Tómense un momento de tranquilidad y compartan algo que haya salido bien hoy."
     },
     {
       "fa": "با هم فهرستی از ۲۰ چیز کوچک که حالتان را بهتر می‌کند بسازید.",
       "en": "Make a list of 20 small things that improve your mood.",
-      "de": "Erstellt gemeinsam eine Liste mit 20 Kleinigkeiten, die eure Stimmung heben."
+      "de": "Erstellt gemeinsam eine Liste mit 20 Kleinigkeiten, die eure Stimmung heben.",
+      "es": "Hagan una lista de veinte pequeñas cosas que mejoran su estado de ánimo."
     },
     {
       "fa": "هر نفر یک جمله مهربانانه برای دیگری بنویسد و به او بدهد.",
       "en": "Each write a kind sentence for the other and share it.",
-      "de": "Schreibt einander jeweils einen freundlichen Satz und gebt ihn weiter."
+      "de": "Schreibt einander jeweils einen freundlichen Satz und gebt ihn weiter.",
+      "es": "Cada persona escriba una frase amable para la otra y compártanla."
     },
     {
       "fa": "درباره راهی صحبت کنید که می‌توانید در اختلاف‌نظر محترمانه بمانید.",
       "en": "Talk about how to stay respectful when you disagree.",
-      "de": "Sprecht darüber, wie ihr bei Meinungsverschiedenheiten respektvoll bleiben könnt."
+      "de": "Sprecht darüber, wie ihr bei Meinungsverschiedenheiten respektvoll bleiben könnt.",
+      "es": "Hablen de cómo mantener el respeto cuando no están de acuerdo."
     },
     {
       "fa": "هر نفر یک ویژگی خوب در خانواده یا گروهتان را نام ببرد.",
       "en": "Each name one good quality in your family or group.",
-      "de": "Nennt jeweils eine gute Eigenschaft eurer Familie oder Gruppe."
+      "de": "Nennt jeweils eine gute Eigenschaft eurer Familie oder Gruppe.",
+      "es": "Mencionen una cualidad positiva de su familia o grupo."
     },
     {
       "fa": "یک برنامه کوتاه برای استراحت جمعی بدون تلفن اجرا کنید.",
       "en": "Take a short group break without phones.",
-      "de": "Macht gemeinsam eine kurze Pause ohne Handys."
+      "de": "Macht gemeinsam eine kurze Pause ohne Handys.",
+      "es": "Tómense un breve descanso en grupo sin teléfonos."
     },
     {
       "fa": "یک خاطره خوب را در یادداشتی نگه دارید تا سال بعد بخوانید.",
       "en": "Save a happy memory in a note to read next year.",
-      "de": "Haltet eine schöne Erinnerung in einer Notiz fest, die ihr nächstes Jahr lesen könnt."
+      "de": "Haltet eine schöne Erinnerung in einer Notiz fest, die ihr nächstes Jahr lesen könnt.",
+      "es": "Guarden un recuerdo feliz en una nota para leerla el próximo año."
     },
     {
       "fa": "از هم بپرسید چه کاری باعث می‌شود احساس قدردانی کنید.",
       "en": "Ask what makes each of you feel appreciated.",
-      "de": "Fragt euch, wodurch ihr euch wertgeschätzt fühlt."
+      "de": "Fragt euch, wodurch ihr euch wertgeschätzt fühlt.",
+      "es": "Pregúntense qué les hace sentir valorados y apreciados."
     },
     {
       "fa": "یک دورهمی کوچک برای مرور بهترین لحظه‌های ۳۶۵ روز گذشته برنامه‌ریزی کنید.",
       "en": "Plan a small gathering to revisit the best moments of the past 365 days.",
-      "de": "Plant ein kleines Treffen, um die schönsten Momente der vergangenen 365 Tage zu erinnern."
+      "de": "Plant ein kleines Treffen, um die schönsten Momente der vergangenen 365 Tage zu erinnern.",
+      "es": "Planeen una pequeña reunión para recordar los mejores momentos de los últimos 365 días."
     },
     {
       "fa": "یک شیشه یا جعبه خاطرات بسازید و هر نفر یک یادداشت خوب داخل آن بگذارد.",
       "en": "Make a memory jar or box and let each person add a happy note.",
-      "de": "Bastelt ein Erinnerungsglas oder eine Box und legt jeweils eine schöne Notiz hinein."
+      "de": "Bastelt ein Erinnerungsglas oder eine Box und legt jeweils eine schöne Notiz hinein.",
+      "es": "Hagan un frasco o una caja de recuerdos y añadan una nota feliz cada uno."
     },
     {
       "fa": "یک درخت خانوادگی ساده با نام‌هایی که اعضای خانواده مایل‌اند به اشتراک بگذارند رسم کنید.",
       "en": "Draw a simple family tree using names relatives are comfortable sharing.",
-      "de": "Zeichnet einen einfachen Stammbaum mit Namen, die Familienmitglieder teilen möchten."
+      "de": "Zeichnet einen einfachen Stammbaum mit Namen, die Familienmitglieder teilen möchten.",
+      "es": "Dibujen un árbol genealógico sencillo usando nombres que sus familiares acepten compartir."
     },
     {
       "fa": "هر نفر یک سنت خانوادگی یا دوستانه را که می‌خواهد به نسل بعد منتقل شود توضیح دهد.",
       "en": "Each explain a family or friendship tradition they would like to pass on.",
-      "de": "Erklärt jeweils eine Familien- oder Freundschaftstradition, die ihr weitergeben möchtet."
+      "de": "Erklärt jeweils eine Familien- oder Freundschaftstradition, die ihr weitergeben möchtet.",
+      "es": "Expliquen una tradición familiar o de amistad que les gustaría transmitir a otras generaciones."
     },
     {
       "fa": "یک فهرست از پنج کار کوچک که با هم دوست دارید در ماه آینده انجام دهید بسازید.",
       "en": "List five small things you would like to do together next month.",
-      "de": "Listet fünf kleine Dinge auf, die ihr nächsten Monat gemeinsam machen möchtet."
+      "de": "Listet fünf kleine Dinge auf, die ihr nächsten Monat gemeinsam machen möchtet.",
+      "es": "Anoten cinco pequeñas cosas que les gustaría hacer juntos el próximo mes."
     },
     {
       "fa": "برای یک دورهمی آینده، هر نفر یک مسئولیت ساده انتخاب کند.",
       "en": "For a future gathering, let each person choose one simple task.",
-      "de": "Wählt für ein zukünftiges Treffen jeweils eine einfache Aufgabe."
+      "de": "Wählt für ein zukünftiges Treffen jeweils eine einfache Aufgabe.",
+      "es": "Para una futura reunión, dejen que cada persona elija una tarea sencilla."
     },
     {
       "fa": "یک کارت دعوت ساده برای یک عصر بازی خانوادگی یا دوستانه طراحی کنید.",
       "en": "Design a simple invitation for a family or friends' game evening.",
-      "de": "Gestaltet eine einfache Einladung zu einem Spieleabend mit Familie oder Freunden."
+      "de": "Gestaltet eine einfache Einladung zu einem Spieleabend mit Familie oder Freunden.",
+      "es": "Diseñen una invitación sencilla para una tarde de juegos con familiares o amigos."
     },
     {
       "fa": "هر نفر یک راه برای بهتر شنیدن حرف دیگران پیشنهاد دهد.",
       "en": "Each suggest one way to listen more attentively to others.",
-      "de": "Nennt jeweils eine Möglichkeit, anderen aufmerksamer zuzuhören."
+      "de": "Nennt jeweils eine Möglichkeit, anderen aufmerksamer zuzuhören.",
+      "es": "Propongan una forma de escuchar a los demás con más atención."
     },
     {
       "fa": "برای یک نفر از اعضای خانواده کاری انجام دهید که معمولاً خودش انجام می‌دهد.",
       "en": "Do one small task for a family member that they usually handle.",
-      "de": "Übernehmt eine kleine Aufgabe für ein Familienmitglied, die es sonst selbst erledigt."
+      "de": "Übernehmt eine kleine Aufgabe für ein Familienmitglied, die es sonst selbst erledigt.",
+      "es": "Hagan una pequeña tarea por un familiar que normalmente suele encargarse de ella."
     },
     {
       "fa": "یک پیام تشکر برای کسی بفرستید که چیزی به شما یاد داده است.",
       "en": "Send a thank-you message to someone who taught you something.",
-      "de": "Schickt jemandem eine Dankesnachricht, der euch etwas beigebracht hat."
+      "de": "Schickt jemandem eine Dankesnachricht, der euch etwas beigebracht hat.",
+      "es": "Envíen un mensaje de agradecimiento a alguien que les haya enseñado algo."
     },
     {
       "fa": "هر نفر یک خاطره خوب از فردی که برایش مهم است تعریف کند.",
       "en": "Each share a happy memory about someone important to them.",
-      "de": "Erzählt jeweils eine schöne Erinnerung an einen wichtigen Menschen."
+      "de": "Erzählt jeweils eine schöne Erinnerung an einen wichtigen Menschen.",
+      "es": "Cada persona comparta un recuerdo feliz relacionado con alguien importante para ella."
     },
     {
       "fa": "با هم یک بازی یا سرگرمی برای جمع خانوادگی بعدی انتخاب کنید.",
       "en": "Choose a game or activity for your next family gathering.",
-      "de": "Wählt ein Spiel oder eine Aktivität für das nächste Familientreffen."
+      "de": "Wählt ein Spiel oder eine Aktivität für das nächste Familientreffen.",
+      "es": "Elijan un juego o una actividad para su próxima reunión familiar."
     },
     {
       "fa": "یک عکس گروهی ساده بگیرید، فقط با رضایت همه افراد حاضر.",
       "en": "Take a simple group photo, only with everyone's consent.",
-      "de": "Macht ein einfaches Gruppenfoto, aber nur mit Zustimmung aller Anwesenden."
+      "de": "Macht ein einfaches Gruppenfoto, aber nur mit Zustimmung aller Anwesenden.",
+      "es": "Hagan una foto sencilla de grupo, solo si todos están de acuerdo."
     },
     {
       "fa": "برای یک روز سخت، یک فهرست از راه‌های حمایت از یکدیگر تهیه کنید.",
       "en": "Make a list of ways to support one another on a difficult day.",
-      "de": "Erstellt eine Liste mit Möglichkeiten, euch an schwierigen Tagen zu unterstützen."
+      "de": "Erstellt eine Liste mit Möglichkeiten, euch an schwierigen Tagen zu unterstützen.",
+      "es": "Anoten maneras de apoyarse mutuamente durante un día difícil."
     },
     {
       "fa": "هر نفر یک سؤال محترمانه درباره علایق دیگری بپرسد.",
       "en": "Each ask a respectful question about the other's interests.",
-      "de": "Stellt jeweils eine respektvolle Frage zu den Interessen des anderen."
+      "de": "Stellt jeweils eine respektvolle Frage zu den Interessen des anderen.",
+      "es": "Cada persona haga una pregunta respetuosa sobre los intereses de la otra."
     },
     {
       "fa": "یک عصر را برای انجام یک سرگرمی مشترک که مدت‌ها کنار گذاشته‌اید انتخاب کنید.",
       "en": "Choose an evening to revisit a shared hobby you have not done in a while.",
-      "de": "Wählt einen Abend, um ein gemeinsames Hobby wieder aufzunehmen."
+      "de": "Wählt einen Abend, um ein gemeinsames Hobby wieder aufzunehmen.",
+      "es": "Elijan una tarde para retomar una afición compartida que hace tiempo que no practican."
     },
     {
       "fa": "با هم یک فهرست از چیزهایی که دوست دارید به دیگران آموزش دهید تهیه کنید.",
       "en": "List things you would enjoy teaching to other people.",
-      "de": "Listet Dinge auf, die ihr anderen gern beibringen würdet."
+      "de": "Listet Dinge auf, die ihr anderen gern beibringen würdet.",
+      "es": "Anoten cosas que les gustaría enseñar a otras personas."
     },
     {
       "fa": "هر نفر یک خاطره کوتاه از مهربانی فرد دیگری تعریف کند.",
       "en": "Each share a short memory of someone else's kindness.",
-      "de": "Erzählt jeweils eine kurze Erinnerung an die Freundlichkeit eines anderen Menschen."
+      "de": "Erzählt jeweils eine kurze Erinnerung an die Freundlichkeit eines anderen Menschen.",
+      "es": "Cada persona comparta un recuerdo breve de la amabilidad de otra persona."
     },
     {
       "fa": "یک فعالیت گروهی انتخاب کنید که همه بتوانند با توانایی خود در آن مشارکت کنند.",
       "en": "Choose a group activity where everyone can participate in their own way.",
-      "de": "Wählt eine Gruppenaktivität, bei der alle auf ihre Weise mitmachen können."
+      "de": "Wählt eine Gruppenaktivität, bei der alle auf ihre Weise mitmachen können.",
+      "es": "Elijan una actividad grupal en la que todos puedan participar a su manera."
     },
     {
       "fa": "با هم یک برنامه ساده برای روز بعد بنویسید و زمان استراحت را هم در نظر بگیرید.",
       "en": "Make a simple plan for tomorrow together and include rest time.",
-      "de": "Schreibt gemeinsam einen einfachen Plan für morgen und plant auch Pausen ein."
+      "de": "Schreibt gemeinsam einen einfachen Plan für morgen und plant auch Pausen ein.",
+      "es": "Preparen juntos un plan sencillo para mañana e incluyan tiempo para descansar."
     },
     {
       "fa": "هر نفر یک چیز را که دوست دارد در خانه یا گروه بهتر شود پیشنهاد دهد.",
       "en": "Each suggest one thing they would like to improve at home or in the group.",
-      "de": "Nennt jeweils eine Sache, die ihr zu Hause oder in der Gruppe verbessern möchtet."
+      "de": "Nennt jeweils eine Sache, die ihr zu Hause oder in der Gruppe verbessern möchtet.",
+      "es": "Propongan algo que les gustaría mejorar en casa o en el grupo."
     },
     {
       "fa": "یک فهرست از کارهای رایگان و لذت‌بخش برای روزهای تعطیل بسازید.",
       "en": "Make a list of free and enjoyable activities for days off.",
-      "de": "Erstellt eine Liste kostenloser und schöner Aktivitäten für freie Tage."
+      "de": "Erstellt eine Liste kostenloser und schöner Aktivitäten für freie Tage.",
+      "es": "Hagan una lista de actividades gratuitas y agradables para los días libres."
     },
     {
       "fa": "یک موضوع برای گفت‌وگوی خانوادگی انتخاب کنید که همه بتوانند در آن شرکت کنند.",
       "en": "Choose a family discussion topic that everyone can join.",
-      "de": "Wählt ein Gesprächsthema für die Familie, an dem alle teilnehmen können."
+      "de": "Wählt ein Gesprächsthema für die Familie, an dem alle teilnehmen können.",
+      "es": "Elijan un tema de conversación familiar en el que todos puedan participar."
     },
     {
       "fa": "هر نفر یک جمله مثبت درباره تلاش جمعی امروز بنویسد.",
       "en": "Each write one positive sentence about today's teamwork.",
-      "de": "Schreibt jeweils einen positiven Satz über eure heutige Zusammenarbeit."
+      "de": "Schreibt jeweils einen positiven Satz über eure heutige Zusammenarbeit.",
+      "es": "Escriban una frase positiva sobre el trabajo en equipo de hoy."
     },
     {
       "fa": "یک برنامه کوچک برای جشن گرفتن یک پیشرفت یا موفقیت جمعی طراحی کنید.",
       "en": "Plan a small way to celebrate a shared improvement or success.",
-      "de": "Plant eine kleine Feier für einen gemeinsamen Fortschritt oder Erfolg."
+      "de": "Plant eine kleine Feier für einen gemeinsamen Fortschritt oder Erfolg.",
+      "es": "Planeen una pequeña celebración por una mejora o un logro compartido."
     },
     {
       "fa": "یک فهرست از پنج موضوعی بسازید که دوست دارید با اعضای خانواده درباره آن‌ها حرف بزنید.",
       "en": "List five topics you would like to discuss with family members.",
-      "de": "Listet fünf Themen auf, über die ihr mit Familienmitgliedern sprechen möchtet."
+      "de": "Listet fünf Themen auf, über die ihr mit Familienmitgliedern sprechen möchtet.",
+      "es": "Anoten cinco temas que les gustaría conversar con sus familiares."
     },
     {
       "fa": "هر نفر یک کار کوچک را انتخاب کند که می‌تواند امروز برای خوشحال‌کردن دیگری انجام دهد.",
       "en": "Each choose one small thing they can do today to brighten someone else's day.",
-      "de": "Wählt jeweils eine kleine Sache, mit der ihr heute jemand anderem eine Freude machen könnt."
+      "de": "Wählt jeweils eine kleine Sache, mit der ihr heute jemand anderem eine Freude machen könnt.",
+      "es": "Cada persona elija algo pequeño que pueda hacer hoy para alegrarle el día a alguien."
     },
     {
       "fa": "یک یادداشت برای خودتان در پایان سال بنویسید و در جای امن نگه دارید.",
       "en": "Write a note to yourselves for the end of the year and keep it somewhere safe.",
-      "de": "Schreibt euch eine Nachricht für das Jahresende und bewahrt sie sicher auf."
+      "de": "Schreibt euch eine Nachricht für das Jahresende und bewahrt sie sicher auf.",
+      "es": "Escriban una nota para ustedes mismos que puedan leer al final del año y guárdenla en un lugar seguro."
     },
     {
       "fa": "برای یک روز بدون عجله، یک برنامه آرام شامل گفت‌وگو، خوراکی و بازی بچینید.",
       "en": "Plan a relaxed no-rush day with conversation, snacks and a game.",
-      "de": "Plant einen entspannten Tag ohne Eile mit Gesprächen, Snacks und einem Spiel."
+      "de": "Plant einen entspannten Tag ohne Eile mit Gesprächen, Snacks und einem Spiel.",
+      "es": "Planeen un día relajado y sin prisas, con conversación, tentempiés y un juego."
     },
     {
       "fa": "هر نفر یک چیزی را که از دیگری یاد گرفته با یک مثال توضیح دهد.",
       "en": "Each explain one thing they learned from the other with an example.",
-      "de": "Erklärt jeweils mit einem Beispiel, was ihr voneinander gelernt habt."
+      "de": "Erklärt jeweils mit einem Beispiel, was ihr voneinander gelernt habt.",
+      "es": "Cada persona explique con un ejemplo algo que haya aprendido de la otra."
     },
     {
       "fa": "یک فهرست از لحظه‌هایی که امسال باعث خنده‌تان شده تهیه کنید.",
       "en": "List moments from this year that made you laugh.",
-      "de": "Listet Momente aus diesem Jahr auf, die euch zum Lachen gebracht haben."
+      "de": "Listet Momente aus diesem Jahr auf, die euch zum Lachen gebracht haben.",
+      "es": "Anoten los momentos de este año que les hicieron reír."
     },
     {
       "fa": "از یک فرد مورداعتماد بخواهید درباره یکی از رسم‌های قدیمی خانواده توضیح دهد.",
       "en": "Ask a trusted person to explain an old family tradition.",
-      "de": "Bittet eine vertraute Person, eine alte Familientradition zu erklären."
+      "de": "Bittet eine vertraute Person, eine alte Familientradition zu erklären.",
+      "es": "Pidan a una persona de confianza que explique una antigua tradición familiar."
     },
     {
       "fa": "هر نفر یک امید کوچک برای دوستی یا خانواده در سال آینده بیان کند.",
       "en": "Each share one small hope for your friendship or family next year.",
-      "de": "Nennt jeweils eine kleine Hoffnung für eure Freundschaft oder Familie im nächsten Jahr."
+      "de": "Nennt jeweils eine kleine Hoffnung für eure Freundschaft oder Familie im nächsten Jahr.",
+      "es": "Cada persona comparta un pequeño deseo para su amistad o su familia el próximo año."
     },
     {
       "fa": "با هم یک فهرست از ۱۲ فعالیتی که می‌خواهید در هر ماه انجام دهید درست کنید.",
       "en": "Make a list of 12 activities you would like to do, one in each month.",
-      "de": "Erstellt eine Liste mit 12 Aktivitäten, die ihr in jedem Monat einmal machen möchtet."
+      "de": "Erstellt eine Liste mit 12 Aktivitäten, die ihr in jedem Monat einmal machen möchtet.",
+      "es": "Hagan una lista de doce actividades que les gustaría realizar, una por cada mes."
     },
     {
       "fa": "یک قرار کوتاه برای مرور فهرست فعالیت‌های سال آینده تعیین کنید.",
       "en": "Set a short date to review your activity list for the coming year.",
-      "de": "Vereinbart einen kurzen Termin, um eure Aktivitätenliste fürs nächste Jahr anzusehen."
+      "de": "Vereinbart einen kurzen Termin, um eure Aktivitätenliste fürs nächste Jahr anzusehen.",
+      "es": "Fijen una fecha breve para revisar la lista de actividades del próximo año."
     },
     {
       "fa": "در پایان امروز هر نفر یک جمله درباره ارزش همراهی و دوستی بنویسد.",
       "en": "At the end of today, each write one sentence about the value of friendship and being there for one another.",
-      "de": "Schreibt am Ende des Tages jeweils einen Satz über den Wert von Freundschaft und gegenseitiger Unterstützung."
+      "de": "Schreibt am Ende des Tages jeweils einen Satz über den Wert von Freundschaft und gegenseitiger Unterstützung.",
+      "es": "Al final del día, cada persona escriba una frase sobre el valor de la amistad y de estar presente para los demás."
     },
     {
       "fa": "هر نفر یک موضوع بامزه برای نام‌گذاری یک روز خیالی پیشنهاد دهد و دلیلش را بگوید.",
       "en": "Each suggest a funny name for an imaginary day and explain the choice.",
-      "de": "Schlagt jeweils einen lustigen Namen für einen erfundenen Feiertag vor und erklärt eure Wahl."
+      "de": "Schlagt jeweils einen lustigen Namen für einen erfundenen Feiertag vor und erklärt eure Wahl.",
+      "es": "Inventen un nombre divertido para un día imaginario y expliquen por qué lo eligieron."
     },
     {
       "fa": "یک نامه یا یادداشت قدیمی را با اجازه صاحبش بخوانید و درباره خاطره‌اش گفت‌وگو کنید.",
       "en": "With the owner's permission, read an old letter or note and talk about its memory.",
-      "de": "Lest mit Erlaubnis der Person einen alten Brief oder Zettel und sprecht über die Erinnerung."
+      "de": "Lest mit Erlaubnis der Person einen alten Brief oder Zettel und sprecht über die Erinnerung.",
+      "es": "Con permiso de su dueño, lean una carta o nota antigua y hablen del recuerdo que conserva."
     },
     {
       "fa": "هر نفر یک وسیله روزمره انتخاب کند و داستانی خیالی درباره سفر آن تعریف کند.",
       "en": "Each choose an everyday object and invent a story about its journey.",
-      "de": "Wählt jeweils einen Alltagsgegenstand und erfindet eine Geschichte über seine Reise."
+      "de": "Wählt jeweils einen Alltagsgegenstand und erfindet eine Geschichte über seine Reise.",
+      "es": "Elijan un objeto cotidiano e inventen una historia sobre su recorrido."
     },
     {
       "fa": "برای یک عصر بدون صفحه‌نمایش، سه سرگرمی رومیزی یا کاغذی انتخاب کنید.",
       "en": "Choose three board or paper activities for an evening without screens.",
-      "de": "Wählt drei Brett- oder Papierspiele für einen Abend ohne Bildschirme."
+      "de": "Wählt drei Brett- oder Papierspiele für einen Abend ohne Bildschirme.",
+      "es": "Elijan tres juegos de mesa o actividades de papel para una tarde sin pantallas."
     },
     {
       "fa": "هر نفر یک سؤال محترمانه برای دورهمی بعدی آماده کند تا همه فرصت پاسخ‌دادن داشته باشند.",
       "en": "Each prepare a respectful question for the next gathering so everyone can answer.",
-      "de": "Bereitet jeweils eine respektvolle Frage für das nächste Treffen vor, die alle beantworten können."
+      "de": "Bereitet jeweils eine respektvolle Frage für das nächste Treffen vor, die alle beantworten können.",
+      "es": "Preparen una pregunta respetuosa para la próxima reunión que todos puedan responder."
     }
   ]
 }
