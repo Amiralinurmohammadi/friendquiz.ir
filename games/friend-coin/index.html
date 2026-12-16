@@ -365,7 +365,7 @@
 
     storageAvailable = canUseStorage();
     balance = readBalance();
-    applyLanguage(safeGet(LANG_KEY) || (window.location.pathname.startsWith("/es/") ? "es" : "fa"), false);
+    applyLanguage(window.location.pathname.startsWith("/es/") ? "es" : (safeGet(LANG_KEY) || "fa"), false);
     applyTheme(safeGet(THEME_KEY) || "light", false);
   })();
   </script>
