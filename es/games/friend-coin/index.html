@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3f6">
-  <meta name="description" content="در بازی کوین دوستی FriendQuiz با هر لمس سکه یک FQ Coin مجازی جمع کن. موجودی روی همین دستگاه ذخیره می‌شود.">
+  <meta name="description" content="Juega a la Moneda de la amistad en FriendQuiz. Cada toque añade una FQ Coin virtual que se guarda en este dispositivo.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://friendquiz.ir/es/games/friend-coin/">
+  <link rel="alternate" hreflang="es" href="https://friendquiz.ir/es/games/friend-coin/">
   <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/games/friend-coin/">
   <link rel="alternate" hreflang="x-default" href="https://friendquiz.ir/games/friend-coin/">
   <meta property="og:type" content="website">
@@ -17,9 +18,9 @@
   <meta property="og:url" content="https://friendquiz.ir/es/games/friend-coin/">
   <meta property="og:image" content="https://friendquiz.ir/assets/friendquiz-og.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="کوین دوستی | FriendQuiz">
-  <meta name="twitter:description" content="با هر لمس سکه یک FQ Coin مجازی جمع کن.">
-  <title>کوین دوستی | FriendQuiz</title>
+  <meta name="twitter:title" content="Moneda de la amistad | FriendQuiz">
+  <meta name="twitter:description" content="Toca la moneda para conseguir FQ Coins virtuales en este minijuego gratuito de FriendQuiz.">
+  <title>Moneda de la amistad | FriendQuiz</title>
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -98,68 +99,68 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="back-link" href="/#special-games" data-i18n="back" data-i18n-aria="back">بازگشت به بازی‌های مخصوص</a>
+      <a class="back-link" href="/#special-games" data-i18n="back" data-i18n-aria="back">Volver a los juegos</a>
       <div class="top-actions">
-        <label class="sr-only" for="language" data-i18n="language">زبان</label>
-        <select id="language" class="language-select" aria-label="زبان" data-i18n-aria="language">
+        <label class="sr-only" for="language" data-i18n="language">Idioma</label>
+        <select id="language" class="language-select" aria-label="Idioma" data-i18n-aria="language">
           <option value="fa">فارسی</option>
           <option value="en">English</option>
           <option value="de">Deutsch</option>
           <option value="es">Español</option>
         </select>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="تغییر پوسته" data-i18n-aria="theme">☾</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" data-i18n-aria="theme">☾</button>
       </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="coinTitle">
         <span class="eyebrow">FRIENDQUIZ ARCADE</span>
-        <h1 id="coinTitle" data-i18n="title">کوین دوستی</h1>
-        <p data-i18n="intro">روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن.</p>
+        <h1 id="coinTitle" data-i18n="title">Moneda de la amistad</h1>
+        <p data-i18n="intro">Toca la moneda y consigue exactamente una FQ Coin virtual con cada toque.</p>
       </section>
 
-      <section class="game-panel" aria-label="بازی کوین دوستی" data-i18n-aria="gameLabel">
+      <section class="game-panel" aria-label="Juego Friend Coin" data-i18n-aria="gameLabel">
         <div class="balance-card">
-          <span class="balance-label" data-i18n="balanceLabel">موجودی تو</span>
+          <span class="balance-label" data-i18n="balanceLabel">Tu saldo</span>
           <output id="balance" class="balance-value" aria-live="polite">0</output>
           <span class="balance-unit">FQ COIN</span>
         </div>
 
         <div id="coinStage" class="coin-stage">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="coinButton" class="coin-button" type="button" aria-label="برای دریافت یک کوین لمس کن" data-i18n-aria="tapLabel">
+          <button id="coinButton" class="coin-button" type="button" aria-label="Toca la moneda para recibir exactamente una FQ Coin" data-i18n-aria="tapLabel">
             <span class="coin-shell" aria-hidden="true">
               <span class="coin-face"><span class="coin-monogram">FQ</span><span class="coin-caption">FRIEND COIN</span></span>
             </span>
           </button>
-          <span class="tap-hint" data-i18n="tapHint">برای دریافت کوین، سکه را لمس کن</span>
+          <span class="tap-hint" data-i18n="tapHint">Toca la moneda para conseguir una moneda</span>
         </div>
 
         <div class="milestone-card">
           <div class="milestone-top">
-            <span data-i18n="nextMilestone">هدف بعدی</span>
+            <span data-i18n="nextMilestone">Siguiente objetivo</span>
             <strong id="nextTarget">100</strong>
           </div>
-          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا هدف بعدی" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Progreso hacia el siguiente objetivo" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="progressFill" class="progress-fill"></div>
           </div>
-          <p id="milestoneNote" class="milestone-note">تا هدف بعدی ۱۰۰ کوین مانده است.</p>
+          <p id="milestoneNote" class="milestone-note">Te faltan 100 monedas para el siguiente objetivo.</p>
         </div>
-        <p id="storageNote" class="storage-note" role="status">موجودی روی همین دستگاه ذخیره می‌شود.</p>
+        <p id="storageNote" class="storage-note" role="status">Tu saldo se guarda en este dispositivo.</p>
 
         <aside class="virtual-note">
-          <strong data-i18n="virtualHeading">امتیاز مجازی داخل بازی</strong>
-          <span data-i18n="virtualDescription">FQ Coin فقط امتیاز سرگرمی در FriendQuiz است؛ ارز دیجیتال، پول قابل برداشت یا دارایی مالی نیست و ارزش نقدی ندارد.</span>
+          <strong data-i18n="virtualHeading">Puntos virtuales del juego</strong>
+          <span data-i18n="virtualDescription">FQ Coin es solo una puntuación divertida dentro de FriendQuiz. No es una criptomoneda, dinero en efectivo, un saldo retirable ni un activo financiero; no tiene valor monetario.</span>
         </aside>
       </section>
 
       <section class="how-card" aria-labelledby="howTitle">
-        <h2 id="howTitle" data-i18n="howTitle">چطور بازی کنیم؟</h2>
-        <p data-i18n="howDescription">هر بار که روی سکه کلیک یا لمس کنی، دقیقاً یک کوین به موجودی اضافه می‌شود. برای جمع‌آوری بیشتر، دوباره سکه را بزن.</p>
+        <h2 id="howTitle" data-i18n="howTitle">¿Cómo se juega?</h2>
+        <p data-i18n="howDescription">Cada vez que hagas clic o toques la moneda, se añadirá exactamente una moneda a tu saldo. Vuelve a tocarla para seguir acumulando.</p>
       </section>
     </main>
 
-    <footer class="page-footer"><a href="/#special-games" data-i18n="footerBack">بازگشت به همه بازی‌های FriendQuiz</a></footer>
+    <footer class="page-footer"><a href="/#special-games" data-i18n="footerBack">Volver a todos los juegos de FriendQuiz</a></footer>
   </div>
 
   <script>
@@ -368,7 +369,7 @@
 
     storageAvailable = canUseStorage();
     balance = readBalance();
-    applyLanguage(safeGet(LANG_KEY) || (window.location.pathname.startsWith("/es/") ? "es" : "fa"), false);
+    applyLanguage(window.location.pathname.startsWith("/es/") ? "es" : (safeGet(LANG_KEY) || "fa"), false);
     applyTheme(safeGet(THEME_KEY) || "light", false);
   })();
   </script>
