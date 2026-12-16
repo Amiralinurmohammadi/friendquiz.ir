@@ -9,7 +9,7 @@
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
-  function lang(){try{const v=localStorage.getItem(LANG_KEY);return ["fa","en","de"].includes(v)?v:"fa";}catch(e){return "fa";}}
+  function lang(){try{const v=localStorage.getItem(LANG_KEY);return ["fa","en","de","es"].includes(v)?v:"fa";}catch(e){return "fa";}}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
@@ -32,6 +32,7 @@
   function render(){
     const l=lang();
     document.documentElement.lang=l;
+    document.documentElement.dir=l==="fa"?"rtl":"ltr";
     $("activityEyebrow").textContent=t("eyebrow");
     $("activityHeading").textContent=t("heading");
     $("activityIntro").textContent=t("intro");
@@ -40,7 +41,7 @@
     if(!data||data.items.length!==365)return;
     const now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
-    $("dailyActivityText").textContent=item[l]||item.fa;
+    $("dailyActivityText").textContent=item[l]||item.en||item.fa;
     const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
     try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
     catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
