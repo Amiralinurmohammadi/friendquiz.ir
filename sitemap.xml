@@ -2,19 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://friendquiz.ir/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://friendquiz.ir/university/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://friendquiz.ir/university/articles/questions-to-know-friend/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://friendquiz.ir/university/articles/friendship-games/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://friendquiz.ir/university/articles/active-listening-friendship/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://friendquiz.ir/games/friend-coin/</loc>
     <lastmod>2026-12-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://friendquiz.ir/university/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>
