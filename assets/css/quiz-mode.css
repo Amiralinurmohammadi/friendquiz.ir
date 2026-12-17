@@ -1,0 +1,121 @@
+/* Dedicated full-screen quiz route */
+html.fq-quiz-mode,
+html.fq-quiz-mode body {
+  min-height: 100%;
+}
+
+html.fq-quiz-mode body {
+  overflow-x: hidden;
+}
+
+html.fq-quiz-mode .skip-link,
+html.fq-quiz-mode .telegram-float,
+html.fq-quiz-mode .hearts,
+html.fq-quiz-mode .primary-nav,
+html.fq-quiz-mode #intro,
+html.fq-quiz-mode .seo-content,
+html.fq-quiz-mode .seo-nav,
+html.fq-quiz-mode .footer {
+  display: none !important;
+}
+
+html.fq-quiz-mode .app {
+  min-height: 100vh;
+  align-items: flex-start;
+  padding: 18px 14px 42px;
+}
+
+html.fq-quiz-mode .container {
+  width: min(760px, 100%);
+}
+
+html.fq-quiz-mode .toolbar {
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+html.fq-quiz-mode .quiz-mode-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0 0 14px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 850;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(80, 20, 50, .06);
+}
+
+html.fq-quiz-mode .quiz-mode-back:hover {
+  border-color: var(--pink);
+  color: var(--pink-dark);
+}
+
+html.fq-quiz-mode .quiz-mode-back:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+html.fq-quiz-mode .brand {
+  margin: 2px 0 18px;
+}
+
+html.fq-quiz-mode .brand-heart {
+  width: 56px;
+  height: 56px;
+  font-size: 27px;
+  animation: none;
+}
+
+html.fq-quiz-mode .brand h1 {
+  margin-top: 7px;
+  font-size: clamp(23px, 4vw, 32px);
+}
+
+html.fq-quiz-mode .brand .subtitle {
+  display: none;
+}
+
+html.fq-quiz-mode #quiz,
+html.fq-quiz-mode #result {
+  width: 100%;
+  margin-inline: auto;
+}
+
+html.fq-quiz-mode #quiz.active,
+html.fq-quiz-mode #result.active {
+  display: block;
+}
+
+html.fq-quiz-mode .card {
+  padding: clamp(18px, 4vw, 32px);
+}
+
+html.fq-quiz-mode .question-title {
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  html.fq-quiz-mode .app {
+    padding: 12px 10px 28px;
+  }
+
+  html.fq-quiz-mode .brand {
+    margin-bottom: 14px;
+  }
+
+  html.fq-quiz-mode .brand-heart {
+    width: 50px;
+    height: 50px;
+  }
+
+  html.fq-quiz-mode .card {
+    padding: 17px;
+  }
+}
