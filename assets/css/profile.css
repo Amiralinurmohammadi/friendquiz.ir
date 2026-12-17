@@ -1,0 +1,42 @@
+/* FriendQuiz private account profile */
+.nav-profile { cursor:pointer !important; opacity:1 !important; background:var(--card); border-color:var(--border); }
+.nav-profile:hover { border-color:var(--pink); background:var(--pink-soft); transform:translateY(-1px); }
+.nav-profile:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+.nav-profile-copy small { color:var(--pink-dark); font-size:10px; font-weight:900; }
+.fq-profile-open { overflow:hidden; }
+.fq-profile-modal { position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:18px; }
+.fq-profile-modal[hidden], .fq-profile-dialog [hidden] { display:none !important; }
+.fq-profile-backdrop { position:absolute; inset:0; background:rgba(15,10,15,.66); backdrop-filter:blur(5px); }
+.fq-profile-dialog { position:relative; z-index:1; width:min(440px,100%); max-height:min(88vh,760px); overflow:auto; padding:25px; border:1px solid var(--border); border-radius:22px; background:var(--card); color:var(--text); box-shadow:0 24px 80px rgba(0,0,0,.28); }
+.fq-profile-close { position:absolute; top:12px; inset-inline-end:12px; width:36px; height:36px; border:1px solid var(--border); border-radius:50%; background:var(--bg); color:var(--text); font:700 23px/1 sans-serif; cursor:pointer; }
+.fq-profile-heading { display:flex; align-items:center; gap:13px; margin:3px 35px 22px 0; }
+[dir="rtl"] .fq-profile-heading { margin:3px 0 22px 35px; }
+.fq-profile-mark { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border-radius:15px; background:var(--pink); color:#fff; font:900 17px/1 Arial,sans-serif; }
+.fq-profile-heading h2 { margin:0 0 3px; color:var(--text); font-size:19px; line-height:1.5; }
+.fq-profile-heading p, .fq-profile-user-copy p { margin:0; color:var(--muted); font-size:12px; line-height:1.7; }
+.fq-profile-tabs { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:17px; padding:5px; border:1px solid var(--border); border-radius:12px; background:var(--bg); }
+.fq-profile-tabs button { min-height:40px; border:0; border-radius:9px; background:transparent; color:var(--muted); font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+.fq-profile-tabs button.is-active { background:var(--card); color:var(--pink-dark); box-shadow:0 2px 8px rgba(0,0,0,.07); }
+.fq-profile-form { display:grid; gap:13px; }
+.fq-profile-field { display:grid; gap:6px; color:var(--text); font-size:12px; font-weight:800; }
+.fq-profile-field input { width:100%; min-height:45px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font:inherit; font-size:14px; direction:ltr; text-align:start; }
+.fq-profile-field input:focus { outline:2px solid var(--pink); outline-offset:2px; }
+.fq-profile-field small { color:var(--muted); font-size:10px; font-weight:500; }
+.fq-profile-primary, .fq-profile-logout { min-height:45px; padding:10px 15px; border:0; border-radius:11px; font:inherit; font-size:13px; font-weight:900; cursor:pointer; }
+.fq-profile-primary { background:var(--pink-dark); color:#fff; }
+.fq-profile-primary:hover { filter:brightness(1.06); }
+.fq-profile-primary:disabled, .fq-profile-logout:disabled { opacity:.6; cursor:wait; }
+.fq-profile-user { display:flex; align-items:center; gap:12px; margin:4px 0 17px; }
+.fq-profile-avatar { display:grid; place-items:center; flex:0 0 52px; width:52px; height:52px; border:2px solid var(--border); border-radius:50%; background:var(--pink-soft); color:var(--pink-dark); font-size:21px; font-weight:900; }
+.fq-profile-user-copy h3 { margin:0 0 3px; color:var(--text); font-size:17px; }
+.fq-profile-email, .fq-profile-joined { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:9px; padding:11px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--muted); font-size:11px; }
+.fq-profile-email strong, .fq-profile-joined strong { max-width:68%; color:var(--text); font-size:11px; overflow-wrap:anywhere; text-align:end; }
+.fq-profile-logout { width:100%; margin-top:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+.fq-profile-logout:hover { border-color:var(--pink); }
+.fq-profile-status { min-height:22px; margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.8; text-align:center; }
+.fq-profile-status.error { color:var(--red); }
+.fq-profile-status.success { color:var(--green); }
+.fq-profile-privacy { margin:18px 0 0; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:10px; line-height:1.9; text-align:center; }
+.fq-profile-dialog button:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+@media(max-width:480px) { .fq-profile-dialog { padding:22px 18px; border-radius:18px; } }
+@media(prefers-reduced-motion:reduce) { .fq-profile-dialog, .fq-profile-dialog * { scroll-behavior:auto !important; transition:none !important; } }
