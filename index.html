@@ -799,6 +799,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
+  <link rel="stylesheet" href="/assets/css/profile.css?v=1">
 </head>
 
 <body>
@@ -826,9 +827,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
     <a class="primary-nav-link" href="/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">دانشگاه FriendQuiz</span></a>
     <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">مدارک دوستی</span></a>
-    <button class="nav-profile" type="button" disabled aria-disabled="true" title="به‌زودی" data-i18n-label="profileComingSoon">
+    <button id="profileBtn" class="nav-profile" type="button" aria-haspopup="dialog" aria-controls="fqProfileModal">
       <span class="profile-avatar" aria-hidden="true">👤</span>
-      <span class="nav-profile-copy"><span data-i18n="navProfile">پروفایل کاربری</span><small data-i18n="comingSoon">به‌زودی</small></span>
+      <span class="nav-profile-copy"><span data-i18n="navProfile">پروفایل کاربری</span><small id="profileBtnStatus">ورود / ثبت‌نام</small></span>
     </button>
   </nav>
 
@@ -1083,6 +1084,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 </div>
 <script src="/assets/js/daily-activities.js?v=20261216-es365fix"></script>
 <script src="/reviews-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
   "use strict";
@@ -2814,6 +2816,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
 })();
 </script>
+<script src="/assets/js/profile.js?v=1"></script>
 
 
 
