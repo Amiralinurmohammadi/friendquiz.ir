@@ -756,6 +756,47 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 .option:hover:not(:disabled){background:var(--pink-soft);box-shadow:none}
 .brand-heart{background:var(--pink-soft);border:1px solid var(--border);box-shadow:none;animation:none}
 
+
+/* Floating Telegram channel shortcut */
+.telegram-float{
+  position:fixed;
+  left:18px;
+  bottom:calc(76px + env(safe-area-inset-bottom,0px));
+  z-index:45;
+  display:grid;
+  place-items:center;
+  width:58px;
+  height:58px;
+  border:3px solid rgba(255,255,255,.96);
+  border-radius:50%;
+  background:#229ED9;
+  color:#fff;
+  box-shadow:0 6px 20px rgba(34,158,217,.32);
+  text-decoration:none;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.telegram-float:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(34,158,217,.38);
+}
+.telegram-float:focus-visible{
+  outline:3px solid var(--pink);
+  outline-offset:4px;
+}
+.telegram-float svg{display:block;width:27px;height:27px}
+@media(max-width:480px){
+  .telegram-float{
+    left:14px;
+    bottom:calc(78px + env(safe-area-inset-bottom,0px));
+    width:54px;
+    height:54px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .telegram-float{transition:none}
+  .telegram-float:hover{transform:none}
+}
+
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
 </head>
@@ -763,6 +804,14 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 <body>
 <noscript><p style="text-align:center;padding:24px;font-family:sans-serif">Please enable JavaScript · لطفاً جاوااسکریپت را فعال کنید · Bitte JavaScript aktivieren</p></noscript>
 <a class="skip-link" href="#main-content" data-i18n="skipContent">رفتن به محتوای اصلی</a>
+
+<a class="telegram-float" href="https://t.me/FriendQuiz1_0" target="_blank" rel="noopener noreferrer"
+   aria-label="ورود به کانال تلگرام FriendQuiz" title="کانال تلگرام FriendQuiz">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m22 2-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
 
 
 <main id="main-content" class="app" tabindex="-1"><div class="container">
