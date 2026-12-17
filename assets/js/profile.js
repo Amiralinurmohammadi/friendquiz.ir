@@ -320,6 +320,12 @@
       attributes: true, attributeFilter: ["lang"]
     });
     applyCopy();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("profile") === "1") {
+      // The coin-game leaderboard can link here to open the existing account dialog.
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      window.setTimeout(openModal, 0);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
   else init();
