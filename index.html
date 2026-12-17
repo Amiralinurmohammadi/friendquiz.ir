@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>if (new URLSearchParams(window.location.search).get("mode") === "quiz") document.documentElement.classList.add("fq-quiz-mode");</script>
 <meta name="theme-color" content="#ff4f91" />
 <meta name="description" content="با آزمون فرند کوییز میزان شناخت از دوستان را بسنجید، مدرک افتخاری دوستی دریافت کنید و بازی کوین دوستی را تجربه کنید." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -800,6 +801,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
   <link rel="stylesheet" href="/assets/css/profile.css?v=1">
+  <link rel="stylesheet" href="/assets/css/quiz-mode.css?v=1">
 </head>
 
 <body>
@@ -822,6 +824,8 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <button id="langBtn" class="tool" type="button" data-i18n-label="langLabel">🌐</button>
     <button id="themeBtn" class="tool" type="button" data-i18n-label="themeLabel">🌙</button>
   </div>
+
+  <a class="quiz-mode-back" href="/" aria-label="Back to the FriendQuiz homepage"><span aria-hidden="true">←</span><span>FriendQuiz</span></a>
 
   <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز" data-i18n-label="primaryNavLabel">
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
@@ -1806,6 +1810,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   const $ = (id) => document.getElementById(id);
+  const IS_QUIZ_PAGE = new URLSearchParams(window.location.search).get("mode") === "quiz";
   const SCREENS = ["intro", "quiz", "result"];
 
   const savedLang = store.get(LANG_KEY);
@@ -2715,8 +2720,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   function setLang(code, alsoClose) {
     code = LANGS.includes(code) ? code : "fa";
-    if (code === "es" && !window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, "es"); window.location.href = "/es/"; return; }
-    if (code !== "es" && window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, code); window.location.href = "/"; return; }
+    const quizSuffix = IS_QUIZ_PAGE ? "?mode=quiz" : "";
+    if (code === "es" && !window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, "es"); window.location.href = "/es/" + quizSuffix; return; }
+    if (code !== "es" && window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, code); window.location.href = "/" + quizSuffix; return; }
     state.lang = code;
     store.set(LANG_KEY, state.lang);
     renderTexts();
@@ -2728,7 +2734,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // Events / رویدادها / Ereignisse
   // ------------------------------------------------------------------
 
-  $("startBtn").addEventListener("click", startQuiz);
+  $("startBtn").addEventListener("click", () => {
+    const quizPath = window.location.pathname.startsWith("/es/") ? "/es/" : "/";
+    window.location.assign(quizPath + "?mode=quiz");
+  });
 
   $("nextBtn").addEventListener("click", nextQuestion);
   $("shareBtn").addEventListener("click", shareResult);
@@ -2810,9 +2819,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
   updateSoundBtn();
   updateReviewRatingUI();
-  loadReviews();
+  if (!IS_QUIZ_PAGE) loadReviews();
 
-  if (ALWAYS_ASK_LANGUAGE || !hasSavedLang()) openLangGate();
+  if (ALWAYS_ASK_LANGUAGE || (!hasSavedLang() && !IS_QUIZ_PAGE)) openLangGate();
+  if (IS_QUIZ_PAGE) startQuiz();
 
 })();
 </script>
