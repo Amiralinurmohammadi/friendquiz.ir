@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3f6">
-  <meta name="description" content="Juega a la Moneda de la amistad en FriendQuiz. Cada toque añade una FQ Coin virtual que se guarda en este dispositivo.">
+  <meta name="description" content="Consigue FQ Coins virtuales y compite en la clasificación global de FriendQuiz.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://friendquiz.ir/es/games/friend-coin/">
   <link rel="alternate" hreflang="es" href="https://friendquiz.ir/es/games/friend-coin/">
@@ -95,6 +95,7 @@
     @media(max-width:560px){.page-shell{padding:15px 12px 24px}.topbar{margin-bottom:25px}.hero{margin-bottom:18px}.game-panel{border-radius:16px}.coin-stage{min-height:295px}.coin-button{width:190px;height:190px}.orbit{width:242px;height:242px}.balance-value{font-size:39px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="/assets/css/fq-leaderboard.css?v=1">
 </head>
 <body>
   <div class="page-shell">
@@ -154,6 +155,22 @@
         </aside>
       </section>
 
+      <section class="leaderboard-card" id="fqLeaderboard" aria-labelledby="leaderboardTitle">
+        <header class="leaderboard-heading">
+          <div class="leaderboard-title-wrap">
+            <span class="leaderboard-kicker">🏆 FRIENDQUIZ ARCADE</span>
+            <h2 id="leaderboardTitle" data-i18n="rankTitle">Clasificación FQ</h2>
+            <p data-i18n="rankSubtitle">Los 10 mayores coleccionistas de FQ Coin</p>
+          </div>
+          <button id="leaderboardRefresh" class="leaderboard-refresh" type="button" data-i18n="rankRefresh">Actualizar</button>
+        </header>
+        <p id="leaderboardStatus" class="leaderboard-status" role="status" aria-live="polite"></p>
+        <ol id="leaderboardList" class="leaderboard-list" aria-label="FQ Coin top players"></ol>
+        <a id="leaderboardLogin" class="leaderboard-login" href="/es/?profile=1" data-i18n="signInToRank">Inicia sesión o regístrate para competir</a>
+        <p class="leaderboard-note" data-i18n="rankPublicNote">Tu nombre visible aparece en la clasificación pública. Usa un apodo, no tu nombre real ni datos personales.</p>
+        <p class="leaderboard-note" data-i18n="rankGuestNote">Inicia sesión para contar monedas en la clasificación global. Las monedas de invitado no se transfieren.</p>
+      </section>
+
       <section class="how-card" aria-labelledby="howTitle">
         <h2 id="howTitle" data-i18n="howTitle">¿Cómo se juega?</h2>
         <p data-i18n="howDescription">Cada vez que hagas clic o toques la moneda, se añadirá exactamente una moneda a tu saldo. Vuelve a tocarla para seguir acumulando.</p>
@@ -163,215 +180,8 @@
     <footer class="page-footer"><a href="/es/#special-games" data-i18n="footerBack">Volver a todos los juegos de FriendQuiz</a></footer>
   </div>
 
-  <script>
-  (() => {
-    "use strict";
-    const COIN_KEY = "friendQuizFQCoinBalanceV1";
-    const LANG_KEY = "friendQuizLang";
-    const THEME_KEY = "friendQuizTheme";
-    const MAX_BALANCE = Number.MAX_SAFE_INTEGER;
-    const $ = (id) => document.getElementById(id);
-    const COPY = {
-      fa: {
-        back:"بازگشت به بازی‌های مخصوص",language:"زبان",theme:"تغییر حالت روشن و تاریک",gameLabel:"بازی کوین دوستی",progressLabel:"پیشرفت تا هدف بعدی",
-        title:"کوین دوستی",intro:"روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن.",
-        balanceLabel:"موجودی تو",tapHint:"برای دریافت کوین، سکه را لمس کن",tapLabel:"برای دریافت دقیقاً یک FQ Coin روی سکه بزن",
-        nextMilestone:"هدف بعدی",milestoneNote:"تا هدف بعدی {remaining} کوین مانده است.",
-        storageSaved:"موجودی روی همین دستگاه ذخیره می‌شود.",storageUnavailable:"ذخیره‌سازی مرورگر در دسترس نیست؛ موجودی فقط تا پایان این نشست باقی می‌ماند.",
-        virtualHeading:"امتیاز مجازی داخل بازی",virtualDescription:"FQ Coin فقط امتیاز سرگرمی در FriendQuiz است؛ ارز دیجیتال، پول قابل برداشت یا دارایی مالی نیست و ارزش نقدی ندارد.",
-        howTitle:"چطور بازی کنیم؟",howDescription:"هر بار که روی سکه کلیک یا لمس کنی، دقیقاً یک کوین به موجودی اضافه می‌شود. برای جمع‌آوری بیشتر، دوباره سکه را بزن.",
-        footerBack:"بازگشت به همه بازی‌های FriendQuiz",limitReached:"به سقف شمارش این نسخه رسیدی."
-      },
-      en: {
-        back:"Back to special games",language:"Language",theme:"Toggle light and dark mode",gameLabel:"Friend Coin game",progressLabel:"Progress to next milestone",
-        title:"Friend Coin",intro:"Tap the coin and collect exactly one virtual FQ Coin with each tap.",
-        balanceLabel:"Your balance",tapHint:"Tap the coin to collect a coin",tapLabel:"Tap the coin to receive exactly one FQ Coin",
-        nextMilestone:"Next milestone",milestoneNote:"{remaining} coins left to the next milestone.",
-        storageSaved:"Your balance is saved on this device.",storageUnavailable:"Browser storage is unavailable. Your balance will last only for this session.",
-        virtualHeading:"In-game virtual points",virtualDescription:"FQ Coin is only a fun score inside FriendQuiz. It is not cryptocurrency, cash, a withdrawable balance, or a financial asset, and has no cash value.",
-        howTitle:"How to play",howDescription:"Each click or tap on the coin adds exactly one coin to your balance. Tap again to keep collecting.",
-        footerBack:"Back to all FriendQuiz games",limitReached:"You have reached this version's counting limit."
-      },
-      es: {
-              "back": "Volver a los juegos",
-              "language": "Idioma",
-              "theme": "Cambiar entre modo claro y oscuro",
-              "gameLabel": "Juego Friend Coin",
-              "progressLabel": "Progreso hacia el siguiente objetivo",
-              "title": "Moneda de la amistad",
-              "intro": "Toca la moneda y consigue exactamente una FQ Coin virtual con cada toque.",
-              "balanceLabel": "Tu saldo",
-              "tapHint": "Toca la moneda para conseguir una moneda",
-              "tapLabel": "Toca la moneda para recibir exactamente una FQ Coin",
-              "nextMilestone": "Siguiente objetivo",
-              "milestoneNote": "Te faltan {remaining} monedas para el siguiente objetivo.",
-              "storageSaved": "Tu saldo se guarda en este dispositivo.",
-              "storageUnavailable": "El almacenamiento del navegador no está disponible. Tu saldo solo durará durante esta sesión.",
-              "virtualHeading": "Puntos virtuales del juego",
-              "virtualDescription": "FQ Coin es solo una puntuación divertida dentro de FriendQuiz. No es una criptomoneda, dinero en efectivo, un saldo retirable ni un activo financiero; no tiene valor monetario.",
-              "howTitle": "¿Cómo se juega?",
-              "howDescription": "Cada vez que hagas clic o toques la moneda, se añadirá exactamente una moneda a tu saldo. Vuelve a tocarla para seguir acumulando.",
-              "footerBack": "Volver a todos los juegos de FriendQuiz",
-              "limitReached": "Has alcanzado el límite de recuento de esta versión."
-      },
-      de: {
-        back:"Zurück zu den Spezialspielen",language:"Sprache",theme:"Hell- und Dunkelmodus wechseln",gameLabel:"Freundschafts-Coin-Spiel",progressLabel:"Fortschritt bis zum nächsten Ziel",
-        title:"Freundschafts-Coin",intro:"Tippe auf die Münze und sammle mit jedem Tippen genau einen virtuellen FQ Coin.",
-        balanceLabel:"Dein Guthaben",tapHint:"Tippe auf die Münze, um einen Coin zu erhalten",tapLabel:"Tippe auf die Münze, um genau einen FQ Coin zu erhalten",
-        nextMilestone:"Nächstes Ziel",milestoneNote:"Noch {remaining} Coins bis zum nächsten Ziel.",
-        storageSaved:"Dein Guthaben wird auf diesem Gerät gespeichert.",storageUnavailable:"Der Browserspeicher ist nicht verfügbar. Dein Guthaben bleibt nur für diese Sitzung erhalten.",
-        virtualHeading:"Virtuelle Spielpunkte",virtualDescription:"FQ Coin ist nur ein Spielpunkt innerhalb von FriendQuiz. Es handelt sich nicht um Kryptowährung, auszahlbares Geld oder einen finanziellen Vermögenswert und hat keinen Geldwert.",
-        howTitle:"So funktioniert es",howDescription:"Jeder Klick oder jede Berührung der Münze fügt deinem Guthaben genau einen Coin hinzu. Tippe erneut, um weiter zu sammeln.",
-        footerBack:"Zurück zu allen FriendQuiz-Spielen",limitReached:"Du hast die Zählgrenze dieser Version erreicht."
-      }
-    };
-
-    let language = "fa";
-    let balance = 0;
-    let storageAvailable = true;
-
-    function safeGet(key) {
-      try { return localStorage.getItem(key); } catch (error) { return null; }
-    }
-    function safeSet(key, value) {
-      try { localStorage.setItem(key, String(value)); return true; }
-      catch (error) { return false; }
-    }
-    function canUseStorage() {
-      try {
-        const testKey = "__friendquiz_coin_storage_test__";
-        localStorage.setItem(testKey, "1");
-        localStorage.removeItem(testKey);
-        return true;
-      } catch (error) { return false; }
-    }
-    function readBalance() {
-      const raw = safeGet(COIN_KEY);
-      const value = raw === null ? 0 : Number(raw);
-      return Number.isSafeInteger(value) && value >= 0 ? value : 0;
-    }
-    function formatNumber(value) {
-      try { return new Intl.NumberFormat(language === "fa" ? "fa-IR" : language).format(value); }
-      catch (error) { return String(value); }
-    }
-    function t(key) { return COPY[language][key] || COPY.fa[key] || ""; }
-
-    function updateBalance() {
-      $("balance").textContent = formatNumber(balance);
-      const next = (Math.floor(balance / 100) + 1) * 100;
-      const progress = balance % 100;
-      $("nextTarget").textContent = formatNumber(next);
-      $("progressFill").style.width = progress + "%";
-      $("progressTrack").setAttribute("aria-valuenow", String(progress));
-      $("progressTrack").setAttribute("aria-valuetext", formatNumber(progress) + "%");
-      $("milestoneNote").textContent = t("milestoneNote").replace("{remaining}", formatNumber(next - balance));
-      $("storageNote").textContent = storageAvailable ? t("storageSaved") : t("storageUnavailable");
-    }
-
-    function applyLanguage(code, persist) {
-      language = Object.prototype.hasOwnProperty.call(COPY, code) ? code : "fa";
-      document.documentElement.lang = language;
-      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-      $("language").value = language;
-      document.querySelectorAll("[data-i18n]").forEach((node) => {
-        const key = node.dataset.i18n;
-        if (COPY[language][key]) node.textContent = COPY[language][key];
-      });
-      document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
-        const key = node.dataset.i18nAria;
-        if (COPY[language][key]) node.setAttribute("aria-label", COPY[language][key]);
-      });
-      document.title = language === "fa" ? "کوین دوستی | FriendQuiz" : language === "de" ? "Freundschafts-Coin | FriendQuiz" : language === "es" ? "Moneda de la amistad | FriendQuiz" : "Friend Coin | FriendQuiz";
-      const descriptions = {
-        fa:"در بازی کوین دوستی FriendQuiz با هر لمس سکه یک FQ Coin مجازی جمع کن. موجودی روی همین دستگاه ذخیره می‌شود.",
-        en:"Play Friend Coin on FriendQuiz. Each tap adds one virtual FQ Coin, saved locally on this device.",
-        de:"Spiele Freundschafts-Coin bei FriendQuiz. Jeder Tipp fügt einen virtuellen FQ Coin hinzu, der lokal gespeichert wird.",
-        es:"Juega a la Moneda de la amistad en FriendQuiz. Cada toque añade una FQ Coin virtual que se guarda en este dispositivo."
-      };
-      const description = document.querySelector('meta[name="description"]');
-      if (description) description.content = descriptions[language];
-      const setMeta = (selector, value) => {
-        const node = document.querySelector(selector);
-        if (node) node.setAttribute("content", value);
-      };
-      setMeta('meta[property="og:title"]', document.title);
-      setMeta('meta[property="og:description"]', descriptions[language]);
-      setMeta('meta[name="twitter:title"]', document.title);
-      setMeta('meta[name="twitter:description"]', descriptions[language]);
-      setMeta('meta[property="og:locale"]', language === "fa" ? "fa_IR" : language === "de" ? "de_DE" : language === "es" ? "es_ES" : "en_US");
-      const schemaNode = document.querySelector('script[type="application/ld+json"]');
-      if (schemaNode) {
-        try {
-          const schema = JSON.parse(schemaNode.textContent);
-          schema.name = document.title;
-          schema.description = descriptions[language];
-          schema.inLanguage = language;
-          schemaNode.textContent = JSON.stringify(schema);
-        } catch (error) {
-          console.warn("Friend Coin structured data could not be localised:", error);
-        }
-      }
-      if (persist) safeSet(LANG_KEY, language);
-      updateBalance();
-    }
-
-    function applyTheme(theme, persist) {
-      const selected = theme === "dark" ? "dark" : "light";
-      document.documentElement.dataset.theme = selected === "dark" ? "dark" : "";
-      $("themeToggle").textContent = selected === "dark" ? "☀" : "☾";
-      $("themeToggle").setAttribute("aria-label", t("theme"));
-      const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = selected === "dark" ? "#1d171e" : "#f8f3f6";
-      if (persist) safeSet(THEME_KEY, selected);
-    }
-
-    function showFloat() {
-      const active = $("coinStage").querySelectorAll(".float-coin");
-      if (active.length >= 5) active[0].remove();
-      const floater = document.createElement("span");
-      floater.className = "float-coin";
-      floater.setAttribute("aria-hidden", "true");
-      floater.textContent = "+" + formatNumber(1);
-      $("coinStage").appendChild(floater);
-      floater.addEventListener("animationend", () => floater.remove(), {once:true});
-    }
-
-    function collectOneCoin() {
-      if (balance >= MAX_BALANCE) {
-        $("storageNote").textContent = t("limitReached");
-        return;
-      }
-      balance += 1;
-      storageAvailable = safeSet(COIN_KEY, balance);
-      updateBalance();
-      const button = $("coinButton");
-      button.classList.remove("is-pressed");
-      void button.offsetWidth;
-      button.classList.add("is-pressed");
-      showFloat();
-    }
-
-    $("coinButton").addEventListener("click", collectOneCoin);
-    $("language").addEventListener("change", (event) => applyLanguage(event.target.value, true));
-    $("themeToggle").addEventListener("click", () => {
-      const isDark = document.documentElement.dataset.theme === "dark";
-      applyTheme(isDark ? "light" : "dark", true);
-    });
-    window.addEventListener("storage", (event) => {
-      if (event.key === COIN_KEY) {
-        const value = Number(event.newValue);
-        balance = Number.isSafeInteger(value) && value >= 0 ? value : 0;
-        updateBalance();
-      }
-      if (event.key === LANG_KEY && COPY[event.newValue]) applyLanguage(event.newValue, false);
-      if (event.key === THEME_KEY) applyTheme(event.newValue, false);
-    });
-
-    storageAvailable = canUseStorage();
-    balance = readBalance();
-    applyLanguage(window.location.pathname.startsWith("/es/") ? "es" : (safeGet(LANG_KEY) || "fa"), false);
-    applyTheme(safeGet(THEME_KEY) || "light", false);
-  })();
-  </script>
+  <script src="/reviews-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/fq-coin.js?v=1"></script>
 </body>
 </html>
