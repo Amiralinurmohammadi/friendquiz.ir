@@ -40,3 +40,8 @@
 .fq-profile-dialog button:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
 @media(max-width:480px) { .fq-profile-dialog { padding:22px 18px; border-radius:18px; } }
 @media(prefers-reduced-motion:reduce) { .fq-profile-dialog, .fq-profile-dialog * { scroll-behavior:auto !important; transition:none !important; } }
+/* Extended sign-up fields */
+.fq-profile-field select { width:100%; min-height:45px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font:inherit; font-size:14px; }
+.fq-profile-field select:focus { outline:2px solid var(--pink); outline-offset:2px; }
+.fq-profile-game-link { display:block; margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--pink-soft); color:var(--pink-dark); font-size:12px; font-weight:900; text-align:center; text-decoration:none; }
+.fq-profile-game-link:hover { border-color:var(--pink); }
