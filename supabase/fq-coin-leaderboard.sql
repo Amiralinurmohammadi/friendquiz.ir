@@ -1,0 +1,129 @@
+-- FriendQuiz FQ Coin global leaderboard
+-- Run once in the Supabase SQL Editor for project klmbahwnrrnraxftfkhk.
+-- Scores are server-side, account-bound virtual game points (not money).
+-- Clients can never write an arbitrary balance: collect_fq_coin() adds exactly one.
+-- Only display_name, total coins and rank are returned by the public leaderboard RPC.
+
+create table if not exists public.fq_coin_scores (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default 'FriendQuiz Player'
+    check (char_length(btrim(display_name)) between 1 and 30),
+  coins bigint not null default 0 check (coins >= 0),
+  last_earned_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.fq_coin_scores enable row level security;
+
+-- No direct table reads or writes are granted. All access goes through the
+-- narrowly-scoped functions below.
+revoke all on table public.fq_coin_scores from anon, authenticated;
+
+create or replace function public.get_my_fq_coin_balance()
+returns bigint
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_coins bigint;
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required';
+  end if;
+
+  select s.coins into v_coins
+  from public.fq_coin_scores as s
+  where s.user_id = v_user_id;
+
+  return coalesce(v_coins, 0);
+end;
+$$;
+
+create or replace function public.collect_fq_coin()
+returns table(total_coins bigint, accepted boolean)
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_display_name text;
+  v_coins bigint;
+  v_last_earned_at timestamptz;
+  v_now timestamptz;
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required';
+  end if;
+
+  v_display_name := nullif(
+    left(btrim(coalesce(auth.jwt() -> 'user_metadata' ->> 'display_name', '')), 30),
+    ''
+  );
+  if v_display_name is null then
+    v_display_name := 'FriendQuiz Player';
+  end if;
+
+  insert into public.fq_coin_scores (user_id, display_name, coins)
+  values (v_user_id, v_display_name, 0)
+  on conflict (user_id) do nothing;
+
+  select s.coins, s.last_earned_at
+    into v_coins, v_last_earned_at
+  from public.fq_coin_scores as s
+  where s.user_id = v_user_id
+  for update;
+
+  v_now := clock_timestamp();
+
+  -- Small server-side cooldown protects the shared ranking from rapid scripts.
+  if v_last_earned_at is not null
+     and v_last_earned_at > v_now - interval '200 milliseconds' then
+    return query select v_coins, false;
+    return;
+  end if;
+
+  update public.fq_coin_scores as s
+  set coins = s.coins + 1,
+      display_name = v_display_name,
+      last_earned_at = v_now,
+      updated_at = v_now
+  where s.user_id = v_user_id
+  returning s.coins into v_coins;
+
+  return query select v_coins, true;
+end;
+$$;
+
+create or replace function public.get_fq_coin_leaderboard()
+returns table(position bigint, player_name text, total_coins bigint, is_you boolean)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    row_number() over (order by s.coins desc, s.created_at asc) as position,
+    s.display_name as player_name,
+    s.coins as total_coins,
+    (s.user_id = auth.uid()) as is_you
+  from public.fq_coin_scores as s
+  order by s.coins desc, s.created_at asc
+  limit 10;
+$$;
+
+-- Prevent the default PUBLIC EXECUTE grant from exposing the private balance
+-- or coin-collection function to anonymous visitors.
+revoke all on function public.get_my_fq_coin_balance() from public, anon, authenticated;
+revoke all on function public.collect_fq_coin() from public, anon, authenticated;
+revoke all on function public.get_fq_coin_leaderboard() from public, anon, authenticated;
+
+grant execute on function public.get_my_fq_coin_balance() to authenticated;
+grant execute on function public.collect_fq_coin() to authenticated;
+grant execute on function public.get_fq_coin_leaderboard() to anon, authenticated;
+
+comment on table public.fq_coin_scores is
+  'Account-bound FriendQuiz virtual FQ Coin scores for the public top-10 leaderboard. No cash value.';
