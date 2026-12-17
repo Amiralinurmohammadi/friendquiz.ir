@@ -24,7 +24,7 @@ create or replace function public.get_my_fq_coin_balance()
 returns bigint
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
@@ -46,7 +46,7 @@ create or replace function public.collect_fq_coin()
 returns table(total_coins bigint, accepted boolean)
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
@@ -103,7 +103,7 @@ returns table(position bigint, player_name text, total_coins bigint, is_you bool
 language sql
 stable
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
   select
     row_number() over (order by s.coins desc, s.created_at asc) as position,
@@ -127,3 +127,6 @@ grant execute on function public.get_fq_coin_leaderboard() to anon, authenticate
 
 comment on table public.fq_coin_scores is
   'Account-bound FriendQuiz virtual FQ Coin scores for the public top-10 leaderboard. No cash value.';
+
+-- Refresh the PostgREST function schema cache.
+notify pgrst, 'reload schema';
