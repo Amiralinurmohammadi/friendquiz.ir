@@ -34,6 +34,10 @@ html.fq-quiz-mode .toolbar {
   margin-bottom: 10px;
 }
 
+.quiz-mode-back {
+  display: none;
+}
+
 html.fq-quiz-mode .quiz-mode-back {
   display: inline-flex;
   align-items: center;
