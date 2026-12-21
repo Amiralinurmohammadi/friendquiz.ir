@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "fa": "دوستی قدیمی با یک پیام ساده دوباره به تو نزدیک‌تر می‌شود.",
+    "en": "An old friend may feel closer again after a simple message.",
+    "de": "Eine kurze Nachricht bringt dich einem alten Freund wieder näher.",
+    "es": "Un mensaje sencillo puede acercarte de nuevo a una vieja amistad."
+  },
+  {
+    "id": 2,
+    "fa": "یک گفت‌وگوی صادقانه، سوءتفاهمی کوچک را برطرف می‌کند.",
+    "en": "A sincere conversation can clear up a small misunderstanding.",
+    "de": "Ein ehrliches Gespräch kann ein kleines Missverständnis klären.",
+    "es": "Una conversación sincera puede aclarar un pequeño malentendido."
+  },
+  {
+    "id": 3,
+    "fa": "به‌زودی فرصتی برای ساختن یک خاطره شیرین با دوستانت پیدا می‌کنی.",
+    "en": "A sweet new memory with friends is waiting to be made.",
+    "de": "Mit Freunden wartet eine schöne neue Erinnerung auf dich.",
+    "es": "Te espera la oportunidad de crear un bonito recuerdo con tus amigos."
+  },
+  {
+    "id": 4,
+    "fa": "یکی از دوستانت بیشتر از چیزی که فکر می‌کنی قدر تو را می‌داند.",
+    "en": "One of your friends appreciates you more than you realise.",
+    "de": "Ein Freund schätzt dich mehr, als du vielleicht denkst.",
+    "es": "Un amigo te aprecia más de lo que imaginas."
+  },
+  {
+    "id": 5,
+    "fa": "یک همکاری دوستانه، نتیجه‌ای بهتر از انتظار تو خواهد داشت.",
+    "en": "A friendly collaboration may turn out better than expected.",
+    "de": "Gemeinsam erreicht ihr vielleicht mehr als erwartet.",
+    "es": "Una colaboración amistosa puede salir mejor de lo esperado."
+  },
+  {
+    "id": 6,
+    "fa": "خنده‌ای دسته‌جمعی، روز معمولی‌ات را خاص می‌کند.",
+    "en": "Shared laughter makes an ordinary day feel special.",
+    "de": "Gemeinsames Lachen macht einen gewöhnlichen Tag besonders.",
+    "es": "Una risa compartida hace especial un día cualquiera."
+  },
+  {
+    "id": 7,
+    "fa": "دوستی تازه‌ای با علاقه‌ای مشترک آغاز می‌شود.",
+    "en": "A new friendship may begin with a shared interest.",
+    "de": "Aus einem gemeinsamen Interesse kann eine neue Freundschaft entstehen.",
+    "es": "Una nueva amistad puede nacer de un interés común."
+  },
+  {
+    "id": 8,
+    "fa": "مهربانی کوچکت در ذهن یک دوست باقی می‌ماند.",
+    "en": "Your small act of kindness will stay with a friend.",
+    "de": "Deine kleine Freundlichkeit bleibt einem Freund in Erinnerung.",
+    "es": "Tu pequeño gesto amable permanecerá en la memoria de alguien."
+  },
+  {
+    "id": 9,
+    "fa": "یک دوست برای شنیدن حرف‌هایت وقت می‌گذارد.",
+    "en": "A friend will make time to hear what you have to say.",
+    "de": "Ein Freund nimmt sich Zeit, dir zuzuhören.",
+    "es": "Un amigo se tomará el tiempo para escucharte."
+  },
+  {
+    "id": 10,
+    "fa": "قرار ساده‌ای به خاطره‌ای ماندگار تبدیل می‌شود.",
+    "en": "A simple get-together may become a lasting memory.",
+    "de": "Ein einfaches Treffen wird vielleicht zu einer schönen Erinnerung.",
+    "es": "Un encuentro sencillo puede convertirse en un recuerdo duradero."
+  },
+  {
+    "id": 11,
+    "fa": "با بخشیدن یک اشتباه کوچک، رابطه‌ای آرام‌تر می‌شود.",
+    "en": "Forgiving a small mistake can bring more peace to a friendship.",
+    "de": "Wenn du einen kleinen Fehler verzeihst, wird eure Freundschaft ruhiger.",
+    "es": "Perdonar un pequeño error puede dar más tranquilidad a una amistad."
+  },
+  {
+    "id": 12,
+    "fa": "دوستی از راه دور با خبری خوش سراغت می‌آید.",
+    "en": "A long-distance friend may bring you happy news.",
+    "de": "Ein Freund in der Ferne bringt vielleicht gute Nachrichten.",
+    "es": "Un amigo que está lejos quizá te traiga buenas noticias."
+  },
+  {
+    "id": 13,
+    "fa": "یک پیشنهاد دوستانه، تجربه‌ای تازه به همراه دارد.",
+    "en": "A friendly suggestion will lead to a new experience.",
+    "de": "Ein freundlicher Vorschlag führt zu einer neuen Erfahrung.",
+    "es": "Una sugerencia amistosa te llevará a vivir algo nuevo."
+  },
+  {
+    "id": 14,
+    "fa": "امروز فرصت خوبی برای تشکر از یک دوست است.",
+    "en": "Today is a good day to thank a friend.",
+    "de": "Heute ist ein guter Tag, um einem Freund Danke zu sagen.",
+    "es": "Hoy es un buen día para dar las gracias a un amigo."
+  },
+  {
+    "id": 15,
+    "fa": "کسی در جمع دوستان، استعداد پنهانت را می‌بیند.",
+    "en": "Someone in your circle will notice a talent you have.",
+    "de": "Jemand aus deinem Freundeskreis entdeckt dein verborgenes Talent.",
+    "es": "Alguien de tu grupo descubrirá un talento que tienes."
+  },
+  {
+    "id": 16,
+    "fa": "یک شوخی بامزه، فاصله‌ها را کمتر می‌کند.",
+    "en": "A funny joke will make the distance between you feel smaller.",
+    "de": "Ein lustiger Witz lässt euch einander näherkommen.",
+    "es": "Una broma divertida hará que os sintáis más cerca."
+  },
+  {
+    "id": 17,
+    "fa": "دوستت در تصمیمی مهم، همراه و دلگرمت خواهد بود.",
+    "en": "A friend will support you in an important decision.",
+    "de": "Ein Freund unterstützt dich bei einer wichtigen Entscheidung.",
+    "es": "Un amigo te apoyará en una decisión importante."
+  },
+  {
+    "id": 18,
+    "fa": "یک خاطره قدیمی دوباره لبخند به لبت می‌آورد.",
+    "en": "An old memory will bring a smile back to your face.",
+    "de": "Eine schöne alte Erinnerung bringt dich wieder zum Lächeln.",
+    "es": "Un recuerdo bonito volverá a dibujarte una sonrisa."
+  },
+  {
+    "id": 19,
+    "fa": "با یک پیام کوتاه، روز دوستی را روشن‌تر می‌کنی.",
+    "en": "A short message from you can brighten a friend's day.",
+    "de": "Eine kurze Nachricht von dir verschönert einem Freund den Tag.",
+    "es": "Un mensaje breve tuyo puede alegrarle el día a un amigo."
+  },
+  {
+    "id": 20,
+    "fa": "یک دوستی آرام‌آرام به پیوندی محکم تبدیل می‌شود.",
+    "en": "A friendship will slowly grow into a strong bond.",
+    "de": "Eine Freundschaft entwickelt sich langsam zu einer starken Verbindung.",
+    "es": "Una amistad irá creciendo poco a poco hasta hacerse fuerte."
+  },
+  {
+    "id": 21,
+    "fa": "در جمع دوستانت، ایده‌ای تازه شکل می‌گیرد.",
+    "en": "A fresh idea will emerge among your friends.",
+    "de": "Unter Freunden entsteht eine neue Idee.",
+    "es": "Entre tus amigos surgirá una idea nueva."
+  },
+  {
+    "id": 22,
+    "fa": "یک دیدار کوتاه، انرژی خوبی به تو می‌دهد.",
+    "en": "A brief meeting will give you a boost of positive energy.",
+    "de": "Ein kurzes Treffen schenkt dir neue Energie.",
+    "es": "Un encuentro breve te llenará de energía positiva."
+  },
+  {
+    "id": 23,
+    "fa": "دوستی که کمتر می‌بینی، به یادت بوده است.",
+    "en": "A friend you see less often has been thinking of you.",
+    "de": "Ein Freund, den du selten siehst, hat an dich gedacht.",
+    "es": "Un amigo al que ves poco se ha acordado de ti."
+  },
+  {
+    "id": 24,
+    "fa": "با شنیدن نظر متفاوت یک دوست، چیز تازه‌ای یاد می‌گیری.",
+    "en": "You will learn something new from a friend's different view.",
+    "de": "Durch die andere Sicht eines Freundes lernst du etwas Neues.",
+    "es": "Aprenderás algo nuevo al escuchar la opinión distinta de un amigo."
+  },
+  {
+    "id": 25,
+    "fa": "یک برنامه گروهی، هیجان دلپذیری خواهد داشت.",
+    "en": "A group plan will bring delightful excitement.",
+    "de": "Ein gemeinsamer Plan bringt schöne Aufregung.",
+    "es": "Un plan en grupo traerá una ilusión agradable."
+  },
+  {
+    "id": 26,
+    "fa": "امروز زمان خوبی برای آشتی و شروعی تازه است.",
+    "en": "Today is a good time to make peace and begin again.",
+    "de": "Heute ist ein guter Moment für Versöhnung und einen Neuanfang.",
+    "es": "Hoy es un buen momento para reconciliarse y empezar de nuevo."
+  },
+  {
+    "id": 27,
+    "fa": "دوستی قابل اعتماد، در کنارت احساس آرامش می‌سازد.",
+    "en": "A dependable friend will help you feel at ease.",
+    "de": "Ein zuverlässiger Freund gibt dir ein Gefühl der Ruhe.",
+    "es": "Una amistad de confianza te dará tranquilidad."
+  },
+  {
+    "id": 28,
+    "fa": "یک موفقیت کوچک را با دوستانت جشن می‌گیری.",
+    "en": "You will celebrate a small success with friends.",
+    "de": "Du feierst einen kleinen Erfolg mit deinen Freunden.",
+    "es": "Celebrarás un pequeño logro con tus amigos."
+  },
+  {
+    "id": 29,
+    "fa": "مهربانی دوطرفه، دوستی‌ات را عمیق‌تر می‌کند.",
+    "en": "Mutual kindness will deepen your friendship.",
+    "de": "Gegenseitige Freundlichkeit vertieft eure Freundschaft.",
+    "es": "La amabilidad mutua hará más profunda vuestra amistad."
+  },
+  {
+    "id": 30,
+    "fa": "یک گفت‌وگوی خنده‌دار، خستگی روز را کم می‌کند.",
+    "en": "A funny conversation will ease the day's tiredness.",
+    "de": "Ein lustiges Gespräch vertreibt die Müdigkeit des Tages.",
+    "es": "Una conversación divertida aliviará el cansancio del día."
+  },
+  {
+    "id": 31,
+    "fa": "دوستی تازه از یک علاقه مشترک جوانه می‌زند.",
+    "en": "A new friendship will sprout from a shared interest.",
+    "de": "Aus einem gemeinsamen Interesse wächst eine neue Freundschaft.",
+    "es": "Una nueva amistad nacerá de un interés compartido."
+  },
+  {
+    "id": 32,
+    "fa": "یکی از دوستانت خبر امیدوارکننده‌ای می‌دهد.",
+    "en": "One of your friends will share encouraging news.",
+    "de": "Ein Freund erzählt dir eine ermutigende Neuigkeit.",
+    "es": "Uno de tus amigos te dará una noticia alentadora."
+  },
+  {
+    "id": 33,
+    "fa": "با کمک هم، کاری سخت ساده‌تر می‌شود.",
+    "en": "Working together will make a difficult task easier.",
+    "de": "Zusammen wird eine schwierige Aufgabe leichter.",
+    "es": "Trabajar juntos hará más fácil una tarea difícil."
+  },
+  {
+    "id": 34,
+    "fa": "یک یادگاری کوچک معنای بزرگی پیدا می‌کند.",
+    "en": "A small keepsake will take on a special meaning.",
+    "de": "Ein kleines Andenken bekommt eine große Bedeutung.",
+    "es": "Un pequeño recuerdo adquirirá un gran significado."
+  },
+  {
+    "id": 35,
+    "fa": "دوستی‌ات با گذشت زمان پخته‌تر و محکم‌تر می‌شود.",
+    "en": "Your friendship will grow stronger and wiser with time.",
+    "de": "Mit der Zeit wird eure Freundschaft reifer und stärker.",
+    "es": "Tu amistad madurará y se fortalecerá con el tiempo."
+  },
+  {
+    "id": 36,
+    "fa": "یک دوست تو را به امتحان کردن کاری تازه تشویق می‌کند.",
+    "en": "A friend will encourage you to try something new.",
+    "de": "Ein Freund ermutigt dich, etwas Neues auszuprobieren.",
+    "es": "Un amigo te animará a probar algo nuevo."
+  },
+  {
+    "id": 37,
+    "fa": "امروز کسی از همراهی تو خوشحال خواهد شد.",
+    "en": "Someone will be glad to have your company today.",
+    "de": "Heute freut sich jemand über deine Gesellschaft.",
+    "es": "Hoy alguien se alegrará de contar con tu compañía."
+  },
+  {
+    "id": 38,
+    "fa": "یک قرار خودمانی، حال‌وهوایت را عوض می‌کند.",
+    "en": "A relaxed get-together will refresh your mood.",
+    "de": "Ein gemütliches Treffen bringt frischen Schwung.",
+    "es": "Un encuentro informal cambiará tu estado de ánimo."
+  },
+  {
+    "id": 39,
+    "fa": "با احترام به تفاوت‌ها، دوستی زیباتر می‌شود.",
+    "en": "Respecting differences will make your friendship more beautiful.",
+    "de": "Respekt für Unterschiede macht eure Freundschaft schöner.",
+    "es": "Respetar las diferencias hará más bonita vuestra amistad."
+  },
+  {
+    "id": 40,
+    "fa": "یک پیام غیرمنتظره، لبخندی به همراه دارد.",
+    "en": "An unexpected message will bring a smile.",
+    "de": "Eine unerwartete Nachricht zaubert dir ein Lächeln ins Gesicht.",
+    "es": "Un mensaje inesperado te sacará una sonrisa."
+  },
+  {
+    "id": 41,
+    "fa": "در کنار دوستانت، ایده‌ای خلاقانه پیدا می‌کنی.",
+    "en": "You will find a creative idea with your friends.",
+    "de": "Mit deinen Freunden findest du eine kreative Idee.",
+    "es": "Encontrarás una idea creativa junto a tus amigos."
+  },
+  {
+    "id": 42,
+    "fa": "دوستی قدیمی فرصتی برای شروع دوباره پیدا می‌کند.",
+    "en": "An old friendship will get a chance to begin anew.",
+    "de": "Eine alte Freundschaft bekommt eine neue Chance.",
+    "es": "Una amistad antigua tendrá la oportunidad de empezar de nuevo."
+  },
+  {
+    "id": 43,
+    "fa": "یک تشویق صمیمانه، انگیزه‌ای تازه می‌دهد.",
+    "en": "A heartfelt compliment will give you fresh motivation.",
+    "de": "Ein aufrichtiges Lob schenkt dir neue Motivation.",
+    "es": "Un elogio sincero te dará nueva motivación."
+  },
+  {
+    "id": 44,
+    "fa": "با همدلی، روز سخت یک دوست را بهتر می‌کنی.",
+    "en": "Empathy will help make a friend's difficult day better.",
+    "de": "Mitfühlen hilft dir, den schweren Tag eines Freundes aufzuhellen.",
+    "es": "Tu empatía mejorará el día difícil de un amigo."
+  },
+  {
+    "id": 45,
+    "fa": "یک سفر یا گردش گروهی خاطره‌انگیز در پیش است.",
+    "en": "A memorable group outing may be ahead.",
+    "de": "Ein unvergesslicher Ausflug mit Freunden könnte bevorstehen.",
+    "es": "Se acerca una salida en grupo que recordarás con cariño."
+  },
+  {
+    "id": 46,
+    "fa": "دوستت نکته‌ای خوب درباره خودت به تو یادآوری می‌کند.",
+    "en": "A friend will remind you of something good about yourself.",
+    "de": "Ein Freund erinnert dich an etwas Gutes an dir.",
+    "es": "Un amigo te recordará algo bueno de ti."
+  },
+  {
+    "id": 47,
+    "fa": "یک راز کوچک و بی‌خطر، بهانه‌ای برای خنده می‌شود.",
+    "en": "A harmless little secret will become a reason to laugh.",
+    "de": "Ein harmloses kleines Geheimnis sorgt für gemeinsames Lachen.",
+    "es": "Un pequeño secreto inofensivo será motivo de risas."
+  },
+  {
+    "id": 48,
+    "fa": "در دوستی‌هایت تعادل و آرامش بیشتری پیدا می‌کنی.",
+    "en": "You will find more balance and calm in your friendships.",
+    "de": "In deinen Freundschaften findest du mehr Ausgeglichenheit.",
+    "es": "Encontrarás más equilibrio y calma en tus amistades."
+  },
+  {
+    "id": 49,
+    "fa": "یک همکاری تازه، اعتماد میان شما را بیشتر می‌کند.",
+    "en": "A new collaboration will strengthen your trust.",
+    "de": "Eine neue Zusammenarbeit stärkt euer Vertrauen.",
+    "es": "Una nueva colaboración reforzará la confianza entre vosotros."
+  },
+  {
+    "id": 50,
+    "fa": "به‌زودی دلیلی تازه برای قدردانی از دوستانت پیدا می‌کنی.",
+    "en": "Soon you will find another reason to appreciate your friends.",
+    "de": "Du findest bald einen neuen Grund, deine Freunde zu schätzen.",
+    "es": "Pronto encontrarás otra razón para valorar a tus amigos."
+  }
+]
