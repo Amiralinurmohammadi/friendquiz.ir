@@ -1,57 +1,82 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ff4f91">
-<meta name="description" content="فال روزانه دوستی در FriendQuiz؛ هر روز یک پیام مثبت و الهام‌بخش برای دوستی‌های بهتر.">
+<meta name="description" content="فال دوستی روزانه در FriendQuiz؛ هر روز یک پیام مثبت و الهام‌بخش برای دوستی‌های بهتر.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://friendquiz.ir/fortune/">
+<link rel="alternate" hreflang="fa" href="https://friendquiz.ir/fortune/">
+<link rel="alternate" hreflang="en" href="https://friendquiz.ir/fortune/">
+<link rel="alternate" hreflang="de" href="https://friendquiz.ir/fortune/">
+<link rel="alternate" hreflang="es" href="https://friendquiz.ir/fortune/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FriendQuiz">
 <meta property="og:title" content="فال دوستی روزانه | FriendQuiz">
-<meta property="og:description" content="هر روز یک پیام مثبت برای دوستی‌های قشنگ‌تر.">
+<meta property="og:description" content="کتاب فال دوستی را باز کن و پیام مثبت امروزت را بخوان.">
+<meta property="og:url" content="https://friendquiz.ir/fortune/">
 <title>فال دوستی روزانه | FriendQuiz</title>
+<link rel="stylesheet" href="./fortune.css">
 <style>
-:root{color-scheme:light;--pink:#ff4f91;--deep:#d92f70;--ink:#321b28;--muted:#755467;--bg:#fff3f8;--card:#fff;--line:#f2cddd}
-[data-theme=dark]{color-scheme:dark;--ink:#fff1f6;--muted:#d0aebb;--bg:#1c1218;--card:#291b23;--line:#563646}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px 48px;font-family:Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#ffe0ec,transparent 32%),var(--bg)}
-main{width:min(680px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top a,.top button{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
-header{text-align:center;margin:46px 0 24px}header .symbol{font-size:48px}h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.sub{color:var(--muted);line-height:1.9}
+:root{--pink:#ff4f91;--deep:#d92f70;--ink:#321b28;--muted:#755467;--bg:#fff3f8;--card:#fff;--line:#f2cddd}
+:root[data-theme=dark]{color-scheme:dark;--ink:#fff1f6;--muted:#d0aebb;--bg:#1c1218;--card:#291b23;--line:#563646}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 15px 45px;font-family:Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#ffe0ec,transparent 34%),var(--bg);transition:background .2s,color .2s}
+:root[data-theme=dark] body{background:radial-gradient(circle at 12% 8%,#49243a,transparent 36%),var(--bg)}
+main{width:min(760px,100%);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top a,.top button{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 14px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
+header{text-align:center;margin:34px 0 24px}
+header .symbol{font-size:42px;color:var(--deep)}
+h1{font-size:clamp(27px,6vw,42px);margin:7px 0}
+.sub{color:var(--muted);line-height:1.9;margin:0 auto;max-width:580px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 22px 65px #ad205b20;text-align:center}
 .pill{display:inline-block;padding:7px 14px;border-radius:99px;background:#ffe0ec;color:#b72d65;font-weight:900;font-size:13px}
-#fortune{font-size:clamp(21px,4.5vw,29px);line-height:2;font-weight:850;margin:28px 0 22px;min-height:130px;display:grid;place-items:center}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}button.action{border:0;border-radius:14px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer}.primary{color:white;background:linear-gradient(120deg,#ff6aa4,#d92f70)}.secondary{background:var(--bg);color:var(--ink);border:1px solid var(--line)!important}
-.note{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.8}.back{text-align:center;margin-top:22px}.back a{color:var(--deep);font-weight:900;text-decoration:none}
-</style></head>
-<body><main>
-<div class="top"><a href="/">← بازگشت به FriendQuiz</a><button id="theme" type="button" aria-label="تغییر پوسته">🌙</button></div>
-<header><div class="symbol" aria-hidden="true">✦</div><h1>فال دوستی روزانه</h1><p class="sub">یک پیام کوچک و مثبت برای امروزت؛ گاهی یک جمله می‌تواند شروع یک اتفاق قشنگ باشد.</p></header>
-<section class="card" aria-live="polite"><span class="pill" id="day">فال امروز</span><div id="fortune">در حال آماده‌سازی فال امروز...</div><div class="actions"><button class="action primary" id="share">اشتراک‌گذاری فال</button></div><p class="note">هر روز فقط یک فال تازه؛ فال‌ها برای سرگرمی و ایجاد حس خوب هستند و پیش‌بینی قطعی آینده نیستند.</p></section>
-<div class="back"><a href="/">رفتن به آزمون شناخت دوستان ←</a></div>
+:root[data-theme=dark] .pill{background:#4a2637;color:#ffd5e5}
+.fq-instruction{color:var(--muted);line-height:1.8;margin:14px 0 8px}
+.fq-book{margin:20px auto 10px}
+.fq-result[hidden]{display:none}
+.fq-result{margin:20px auto 0}
+.fq-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fq-note{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.9}
+.back{text-align:center;margin-top:22px}
+.back a{color:var(--deep);font-weight:900;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media(max-width:520px){body{padding:14px 12px 30px}.card{border-radius:22px}.top a,.top button{font-size:13px;padding:9px 11px}}
+</style>
+</head>
+<body>
+<main data-friendquiz-fortune data-lang="fa">
+  <div class="top">
+    <a href="/">← بازگشت به FriendQuiz</a>
+    <button id="fq-theme" type="button" aria-label="تغییر پوسته">🌙</button>
+  </div>
+  <header>
+    <div class="symbol" aria-hidden="true">✦</div>
+    <h1>فال دوستی روزانه</h1>
+    <p class="sub">کتاب را باز کن و پیام مثبت امروزت را بخوان؛ شاید همین جمله، بهانه‌ای برای ساختن یک خاطره قشنگ باشد.</p>
+  </header>
+  <section class="card" aria-live="polite">
+    <span class="pill" id="fq-day">فال امروز</span>
+    <p class="fq-instruction">برای باز شدن کتاب، سه بار روی آن بزن.</p>
+    <div class="fq-book" aria-label="کتاب فال دوستی">
+      <div class="fq-book-pages"></div>
+      <div class="fq-book-cover"><span>فال دوستی<br><small>FriendQuiz</small></span></div>
+    </div>
+    <button class="fq-open" type="button">سه بار روی کتاب بزن</button>
+    <div class="fq-result" hidden>
+      <span class="fq-percent">۱۰۰٪ دوستی</span>
+      <p class="fq-fortune-text" id="fq-fortune-text"></p>
+      <div class="fq-actions"><button class="fq-share" type="button">اشتراک‌گذاری فال</button></div>
+    </div>
+    <p class="fq-note">هر روز فقط یک فال تازه نمایش داده می‌شود. فال‌ها برای سرگرمی و ایجاد حس خوب هستند و پیش‌بینی قطعی آینده نیستند.</p>
+  </section>
+  <div class="back"><a href="/">رفتن به آزمون شناخت دوستان ←</a></div>
 </main>
 <script>
-(()=>{const fortunes=[
-"امروز فرصت خوبی است تا به یکی از دوستانت نشان بدهی بودنش چقدر ارزشمند است.",
-"یک گفت‌وگوی ساده و صمیمی می‌تواند حال هر دوی شما را بهتر کند.",
-"مهربانی کوچکی که امروز هدیه می‌دهی، ممکن است مدت‌ها در خاطر کسی بماند.",
-"به توانایی‌هایت اعتماد کن؛ قدم‌های کوچک هم تو را به هدف‌های بزرگ نزدیک می‌کنند.",
-"امروز برای شنیدن حرف‌های یک دوست وقت بگذار؛ توجه تو می‌تواند بهترین هدیه باشد.",
-"یک خاطره خوب تازه در انتظار تو و آدم‌های دوست‌داشتنی زندگی‌ات است.",
-"اگر مدت‌هاست به دوستی پیام نداده‌ای، امروز می‌تواند شروع دوباره‌ای باشد.",
-"با خودت مهربان باش؛ تو هم به همان اندازه که به دیگران محبت می‌کنی، شایسته مهربانی هستی.",
-"امروز یک دلیل تازه برای لبخند پیدا می‌کنی؛ حتی اگر خیلی کوچک باشد.",
-"دوستی واقعی با صداقت، احترام و شنیدن یکدیگر قوی‌تر می‌شود.",
-"یک ایده تازه را جدی بگیر؛ شاید شروع ماجرای خوبی باشد.",
-"امروز از موفقیت یک نفر خوشحال شو؛ شادیِ تقسیم‌شده زیباتر است.",
-"به خودت فرصت رشد بده؛ لازم نیست همه چیز یک‌شبه اتفاق بیفتد.",
-"یک تشکر صادقانه می‌تواند روز یک دوست را روشن‌تر کند.",
-"امروز بهترین زمان برای ساختن یک خاطره ساده و دوست‌داشتنی است.",
-"به جای نگرانی درباره همه مسیر، فقط قدم بعدی را بردار.",
-"یک لبخند و یک احوال‌پرسی گرم، شروع خوبی برای امروز است.",
-"دوستان خوب به هم فضا می‌دهند تا هرکدام خودشان باشند و رشد کنند.",
-"امروز چیزی تازه یاد بگیر و آن را با یک دوست به اشتراک بگذار.",
-"اتفاق‌های خوب گاهی از تصمیم‌های کوچک و شجاعانه شروع می‌شوند.",
-"قدر آدم‌هایی را بدان که در روزهای معمولی هم کنارت هستند.",
-"امروز می‌توانی با یک رفتار محترمانه، روز کسی را بهتر کنی.",
-"به مسیرت ادامه بده؛ پیشرفت آرام هم پیشرفت است.",
-"یک خاطره قدیمی را با دوستی مرور کن و دوباره لبخند بزن.",
-"امروز برای خودت و دیگران کمی بیشتر صبور باش."
-];const now=new Date();const start=new Date(now.getFullYear(),0,0);const day=Math.floor((now-start)/86400000);const key='fq-fortune-'+now.getFullYear()+'-'+day;const index=(day*7+Math.floor(day/3))%fortunes.length;document.getElementById('day').textContent='فال روز '+day+' سال';document.getElementById('fortune').textContent=fortunes[index];document.getElementById('share').addEventListener('click',async()=>{const message='فال امروز من از FriendQuiz ✦\n'+fortunes[index]+'\nhttps://friendquiz.ir/fortune/';try{if(navigator.share)await navigator.share({title:'فال دوستی روزانه | FriendQuiz',text:message});else if(navigator.clipboard){await navigator.clipboard.writeText(message);alert('متن فال کپی شد؛ می‌توانی آن را برای دوستت بفرستی.')}else alert(message)}catch(e){if(e.name!=='AbortError')alert('اشتراک‌گذاری در این مرورگر در دسترس نیست.')}});const saved=localStorage.getItem('fq-fortune-theme');if(saved==='dark')document.documentElement.dataset.theme='dark';document.getElementById('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('fq-fortune-theme',dark?'dark':'light')});})();
-</script></body></html>
+(()=>{const b=document.getElementById('fq-theme');const key='fq-fortune-theme';const saved=localStorage.getItem(key);if(saved==='dark')document.documentElement.dataset.theme='dark';const paint=()=>{b.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'};paint();b.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem(key,dark?'dark':'light');paint()});})();
+</script>
+<script src="./fortune.js" defer></script>
+</body>
+</html>
