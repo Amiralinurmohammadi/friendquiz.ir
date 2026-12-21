@@ -4,79 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ff4f91">
-<meta name="description" content="فال دوستی روزانه در FriendQuiz؛ هر روز یک پیام مثبت و الهام‌بخش برای دوستی‌های بهتر.">
+<meta name="description" content="فال دوستی شب یلدا در FriendQuiz؛ هر سال یک پیام مثبت و اختصاصی برای دوستی‌های بهتر.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://friendquiz.ir/fortune/">
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/fortune/">
 <link rel="alternate" hreflang="en" href="https://friendquiz.ir/fortune/">
 <link rel="alternate" hreflang="de" href="https://friendquiz.ir/fortune/">
 <link rel="alternate" hreflang="es" href="https://friendquiz.ir/fortune/">
+<link rel="alternate" hreflang="x-default" href="https://friendquiz.ir/fortune/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FriendQuiz">
-<meta property="og:title" content="فال دوستی روزانه | FriendQuiz">
-<meta property="og:description" content="کتاب فال دوستی را باز کن و پیام مثبت امروزت را بخوان.">
+<meta property="og:title" content="فال دوستی شب یلدا | FriendQuiz">
+<meta property="og:description" content="کتاب فال دوستی را در شب یلدا باز کن و پیام دوستانه سالت را دریافت کن.">
 <meta property="og:url" content="https://friendquiz.ir/fortune/">
-<title>فال دوستی روزانه | FriendQuiz</title>
+<meta property="og:image" content="https://friendquiz.ir/assets/friendquiz-og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<title>فال دوستی شب یلدا | FriendQuiz</title>
 <link rel="stylesheet" href="./fortune.css">
-<style>
-:root{--pink:#ff4f91;--deep:#d92f70;--ink:#321b28;--muted:#755467;--bg:#fff3f8;--card:#fff;--line:#f2cddd}
-:root[data-theme=dark]{color-scheme:dark;--ink:#fff1f6;--muted:#d0aebb;--bg:#1c1218;--card:#291b23;--line:#563646}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:22px 15px 45px;font-family:Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#ffe0ec,transparent 34%),var(--bg);transition:background .2s,color .2s}
-:root[data-theme=dark] body{background:radial-gradient(circle at 12% 8%,#49243a,transparent 36%),var(--bg)}
-main{width:min(760px,100%);margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top a,.top button{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 14px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
-header{text-align:center;margin:34px 0 24px}
-header .symbol{font-size:42px;color:var(--deep)}
-h1{font-size:clamp(27px,6vw,42px);margin:7px 0}
-.sub{color:var(--muted);line-height:1.9;margin:0 auto;max-width:580px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 22px 65px #ad205b20;text-align:center}
-.pill{display:inline-block;padding:7px 14px;border-radius:99px;background:#ffe0ec;color:#b72d65;font-weight:900;font-size:13px}
-:root[data-theme=dark] .pill{background:#4a2637;color:#ffd5e5}
-.fq-instruction{color:var(--muted);line-height:1.8;margin:14px 0 8px}
-.fq-book{margin:20px auto 10px}
-.fq-result[hidden]{display:none}
-.fq-result{margin:20px auto 0}
-.fq-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
-.fq-note{margin-top:18px;color:var(--muted);font-size:13px;line-height:1.9}
-.back{text-align:center;margin-top:22px}
-.back a{color:var(--deep);font-weight:900;text-decoration:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-@media(max-width:520px){body{padding:14px 12px 30px}.card{border-radius:22px}.top a,.top button{font-size:13px;padding:9px 11px}}
-</style>
 </head>
 <body>
-<main data-friendquiz-fortune data-lang="fa">
-  <div class="top">
-    <a href="/">← بازگشت به FriendQuiz</a>
-    <button id="fq-theme" type="button" aria-label="تغییر پوسته">🌙</button>
+<main class="fq-shell" data-friendquiz-fortune>
+  <div class="fq-topbar">
+    <a class="fq-top-link" href="/" data-i18n="back">بازگشت به FriendQuiz</a>
+    <div class="fq-controls">
+      <label class="fq-sr-only" for="fq-language" data-i18n="languageLabel">زبان</label>
+      <select id="fq-language" class="fq-control" aria-label="Language">
+        <option value="fa">فارسی</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option>
+      </select>
+      <button id="fq-theme" class="fq-control fq-theme" type="button" aria-label="تغییر پوسته">☾</button>
+    </div>
   </div>
-  <header>
-    <div class="symbol" aria-hidden="true">✦</div>
-    <h1>فال دوستی روزانه</h1>
-    <p class="sub">کتاب را باز کن و پیام مثبت امروزت را بخوان؛ شاید همین جمله، بهانه‌ای برای ساختن یک خاطره قشنگ باشد.</p>
+
+  <header class="fq-header">
+    <div class="fq-brand-mark" aria-hidden="true"><span>FQ</span></div>
+    <p class="fq-eyebrow">FRIENDQUIZ · YALDA EDITION</p>
+    <h1 data-i18n="title">فال دوستی شب یلدا</h1>
+    <p class="fq-lead" data-i18n="subtitle">در بلندترین شب سال، یک پیام روشن برای دوستی‌هایت دریافت کن.</p>
   </header>
-  <section class="card" aria-live="polite">
-    <span class="pill" id="fq-day">فال امروز</span>
-    <p class="fq-instruction">برای باز شدن کتاب، سه بار روی آن بزن.</p>
-    <div class="fq-book" aria-label="کتاب فال دوستی">
-      <div class="fq-book-pages"></div>
-      <div class="fq-book-cover"><span>فال دوستی<br><small>FriendQuiz</small></span></div>
+
+  <section class="fq-panel" aria-labelledby="fq-panel-title">
+    <div class="fq-panel-top">
+      <span class="fq-chip" id="fq-year">فال سالانه یلدا</span>
+      <span class="fq-season" data-i18n="season">ویژه شب یلدا</span>
     </div>
-    <button class="fq-open" type="button">سه بار روی کتاب بزن</button>
-    <div class="fq-result" hidden>
-      <span class="fq-percent">۱۰۰٪ دوستی</span>
-      <p class="fq-fortune-text" id="fq-fortune-text"></p>
-      <div class="fq-actions"><button class="fq-share" type="button">اشتراک‌گذاری فال</button></div>
+    <h2 id="fq-panel-title" class="fq-panel-title" data-i18n="panelTitle">کتاب فال دوستی</h2>
+    <p class="fq-instruction" data-i18n="instruction">برای دریافت فال، در زمان فعال بودن برنامه سه بار روی کتاب بزن.</p>
+
+    <div class="fq-book-stage">
+      <button class="fq-book" id="fq-book" type="button" aria-label="کتاب فال دوستی">
+        <span class="fq-book-pages fq-page-one"></span>
+        <span class="fq-book-pages fq-page-two"></span>
+        <span class="fq-book-page-content"><span class="fq-page-star">✦</span><span data-i18n="bookInside">یک پیام خوب در انتظار توست</span></span>
+        <span class="fq-book-cover">
+          <span class="fq-cover-frame"></span>
+          <span class="fq-cover-emblem">✦</span>
+          <span class="fq-cover-title" data-i18n="bookTitle">فال دوستی</span>
+          <span class="fq-cover-subtitle">FRIENDQUIZ</span>
+          <span class="fq-cover-year" data-i18n="yalda">شب یلدا</span>
+        </span>
+      </button>
+      <span class="fq-book-shadow" aria-hidden="true"></span>
     </div>
-    <p class="fq-note">هر روز فقط یک فال تازه نمایش داده می‌شود. فال‌ها برای سرگرمی و ایجاد حس خوب هستند و پیش‌بینی قطعی آینده نیستند.</p>
+
+    <div class="fq-tap-progress" aria-label="Tap progress">
+      <span class="fq-tap-dot"></span><span class="fq-tap-dot"></span><span class="fq-tap-dot"></span>
+    </div>
+    <button class="fq-primary fq-tap" id="fq-tap" type="button" disabled data-i18n="loading">در حال بررسی زمان یلدا…</button>
+    <p id="fq-status" class="fq-status" role="status" aria-live="polite" data-i18n="loadingStatus">اتصال به سامانه فال یلدا…</p>
+    <p id="fq-countdown" class="fq-countdown" hidden></p>
+
+    <article id="fq-result" class="fq-result" hidden aria-live="polite">
+      <div class="fq-result-top">
+        <span class="fq-gold-seal" aria-hidden="true">✦</span>
+        <span class="fq-percent" data-i18n="percent">۱۰۰٪ دوستی</span>
+      </div>
+      <p class="fq-fortune-label" data-i18n="fortuneLabel">پیام دوستی تو</p>
+      <p id="fq-fortune-text" class="fq-fortune-text"></p>
+      <p id="fq-result-year" class="fq-result-year"></p>
+      <p class="fq-symbol-note" data-i18n="symbolNote">نشان ۱۰۰٪ دوستی یک نماد گرافیکی مثبت است و معیار واقعی یا علمیِ دوستی نیست.</p>
+      <div class="fq-share-actions">
+        <button id="fq-share" class="fq-primary" type="button" data-i18n="share">اشتراک‌گذاری</button>
+        <button id="fq-copy" class="fq-secondary" type="button" data-i18n="copy">کپی متن فال</button>
+        <button id="fq-download" class="fq-secondary" type="button" data-i18n="download">دریافت کارت تصویری</button>
+      </div>
+      <canvas id="fq-card" class="fq-card-canvas" width="1080" height="1350" aria-label="FriendQuiz Yalda friendship fortune card"></canvas>
+    </article>
+
+    <div class="fq-divider"></div>
+    <p class="fq-footnote" data-i18n="annualRule">هر شناسه فقط یک فال در هر سال یلدایی دریافت می‌کند. پس از ثبت، همان فال با بارگذاری دوباره صفحه نمایش داده می‌شود.</p>
+    <p class="fq-guest-note" data-i18n="guestNote">در نسخه فعلی، محدودیت مهمان به شناسه همین مرورگر وابسته است؛ پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر می‌تواند شناسه مهمان را عوض کند.</p>
   </section>
-  <div class="back"><a href="/">رفتن به آزمون شناخت دوستان ←</a></div>
+
+  <footer class="fq-footer">
+    <a href="/" data-i18n="home">صفحه اصلی FriendQuiz</a>
+    <span>© FriendQuiz</span>
+  </footer>
 </main>
-<script>
-(()=>{const b=document.getElementById('fq-theme');const key='fq-fortune-theme';const saved=localStorage.getItem(key);if(saved==='dark')document.documentElement.dataset.theme='dark';const paint=()=>{b.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'};paint();b.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem(key,dark?'dark':'light');paint()});})();
-</script>
+
+<script src="/reviews-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./fortune.js" defer></script>
 </body>
 </html>
