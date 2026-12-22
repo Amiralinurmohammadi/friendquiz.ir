@@ -227,14 +227,14 @@
     return t("genericError");
   }
   function parseIdentifier(raw) {
-    let value = String(raw || "").trim().replace(/[\\s().-]/g, "");
+    let value = String(raw || "").trim().replace(/[\s().-]/g, "");
     if (value.includes("@")) {
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) throw new Error("identifier");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new Error("identifier");
       return { kind: "email", value };
     }
     if (value.startsWith("00")) value = "+" + value.slice(2);
-    if (/^09\\d{9}$/.test(value)) value = "+98" + value.slice(1);
-    if (!/^\\+[1-9]\\d{7,14}$/.test(value)) throw new Error("identifier");
+    if (/^09\d{9}$/.test(value)) value = "+98" + value.slice(1);
+    if (!/^\+[1-9]\d{7,14}$/.test(value)) throw new Error("identifier");
     return { kind: "phone", value };
   }
   async function submitAuth(event) {
@@ -319,7 +319,7 @@
     event.preventDefault();
     if (!client || !pendingPhone) return;
     const token = byId("fqOtpCode").value.trim();
-    if (!/^\\d{6,8}$/.test(token)) {
+    if (!/^\d{6,8}$/.test(token)) {
       setStatus("fqAuthStatus", t("otpError"), "error");
       return;
     }
