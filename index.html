@@ -9,6 +9,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://friendquiz.ir/" />
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/" />
+<link rel="alternate" hreflang="en" href="https://friendquiz.ir/en/" />
+<link rel="alternate" hreflang="de" href="https://friendquiz.ir/de/" />
 <link rel="alternate" hreflang="es" href="https://friendquiz.ir/es/" />
 <link rel="alternate" hreflang="x-default" href="https://friendquiz.ir/" />
 <meta property="og:type" content="website" />
@@ -1837,8 +1839,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   const SCREENS = ["intro", "quiz", "result"];
 
   const savedLang = store.get(LANG_KEY);
+  const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
   const state = {
-    lang: window.location.pathname.startsWith("/es/") ? "es" : (LANGS.includes(savedLang) ? savedLang : "fa"),
+    lang: routeLanguage ? routeLanguage[1] : (LANGS.includes(savedLang) ? savedLang : "fa"),
     theme: store.get(THEME_KEY) === "dark" ? "dark" : "light",
     screen: "intro",
     active: null,
@@ -1846,7 +1849,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     timerOn: store.get(TIMER_KEY) !== "off",
     remaining: QUESTION_SECONDS * 1000, deadline: 0, timerId: null
   };
-  if (window.location.pathname.startsWith("/es/")) store.set(LANG_KEY, "es");
+  if (routeLanguage) store.set(LANG_KEY, routeLanguage[1]);
 
   function t(key) {
     return (COPY[state.lang] && COPY[state.lang][key]) ||
