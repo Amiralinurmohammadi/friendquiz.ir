@@ -303,6 +303,14 @@
     document.title=tr("title")+" | FriendQuiz";
     const description=document.querySelector('meta[name="description"]');
     if(description)description.content=tr("subtitle");
+    const backLink=root.querySelector('a[data-i18n="back"]');
+    if(backLink)backLink.href=locale==="fa"?"/":"/"+locale+"/";
+    const setMeta=(selector,value)=>{const node=document.querySelector(selector);if(node)node.setAttribute("content",value);};
+    setMeta('meta[property="og:title"]',tr("title")+" | FriendQuiz");
+    setMeta('meta[property="og:description"]',tr("subtitle"));
+    setMeta('meta[name="twitter:title"]',tr("title")+" | FriendQuiz");
+    setMeta('meta[name="twitter:description"]',tr("subtitle"));
+    setMeta('meta[property="og:locale"]',({fa:"fa_IR",en:"en_US",de:"de_DE",es:"es_ES"})[locale]);
     languageSelect.value=locale;
     try{localStorage.setItem("friendQuizLang",locale);}catch(_){}
     updateYearLabels();

@@ -420,7 +420,11 @@
   }
 
   $("coinButton").addEventListener("click", collectOneCoin);
-  $("language").addEventListener("change", (event) => applyLanguage(event.target.value, true));
+  $("language").addEventListener("change", (event) => {
+    const nextLanguage = event.target.value;
+    const destination = nextLanguage === "fa" ? "/games/friend-coin/" : "/" + nextLanguage + "/games/friend-coin/";
+    window.location.assign(destination);
+  });
   $("themeToggle").addEventListener("click", () => {
     const isDark = document.documentElement.dataset.theme === "dark";
     applyTheme(isDark ? "light" : "dark", true);
@@ -440,7 +444,8 @@
   storageAvailable = canUseStorage();
   balance = readBalance();
   const savedLanguage = safeGet(LANG_KEY);
-  applyLanguage(window.location.pathname.startsWith("/es/") ? "es" : (savedLanguage || "fa"), false);
+  const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
+  applyLanguage(routeLanguage ? routeLanguage[1] : "fa", false);
   applyTheme(safeGet(THEME_KEY) || "light", false);
   refreshLeaderboard();
   initSupabase();

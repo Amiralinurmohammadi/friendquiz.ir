@@ -10,7 +10,7 @@
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
-  function lang(){if(window.location.pathname.startsWith("/es/"))return "es";try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return "fa";}
+  function lang(){const route=/^\/(en|de|es)\//.exec(window.location.pathname);if(route)return route[1];try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return "fa";}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
@@ -39,7 +39,18 @@
     $("activityIntro").textContent=t("intro");
     $("activityTodayLabel").textContent=t("today");
     $("activityShareBtn").textContent=t("shareButton");
-    if(!data||data.items.length!==365)return;
+    if(!data||data.items.length!==365){
+      const now=new Date(),p=persianParts(now),day=dayNumber(p);
+      $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
+      const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":l==="es"?"es-ES-u-ca-persian":"en-US-u-ca-persian";
+      try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}catch(e){}
+      const loading={fa:"در حال بارگذاری پیشنهاد امروز…",en:"Loading today's idea…",de:"Die heutige Idee wird geladen…",es:"Cargando la idea de hoy…"};
+      $("dailyActivityText").textContent=loading[l]||loading.en;
+      $("activityDoneBtn").disabled=true;
+      $("activityDoneBtn").textContent=t("mark");
+      $("dailyActivityStatus").textContent=loading[l]||loading.en;
+      return;
+    }
     const now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
     $("dailyActivityText").textContent=item[l]||item.en||item.fa;
@@ -130,5 +141,6 @@
   $("activityDoneBtn").addEventListener("click",markDone);
   $("activityShareBtn").addEventListener("click",share);
   window.renderFriendQuizDailyActivity=render;
+  render();
   load();
 })();

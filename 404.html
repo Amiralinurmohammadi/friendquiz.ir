@@ -8,20 +8,61 @@
   <title>صفحه پیدا نشد | FriendQuiz</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#ffe0ec,#fff3f8);color:#321b28;font-family:Tahoma,Arial,sans-serif}
-    main{width:min(520px,100%);padding:36px 24px;text-align:center;background:#fff;border:1px solid #f2cddd;border-radius:24px;box-shadow:0 18px 55px rgba(180,35,95,.15)}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#ffe0ec,#fff3f8);color:#321b28;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+    main{width:min(560px,100%);padding:36px 24px;text-align:center;background:#fff;border:1px solid #f2cddd;border-radius:24px;box-shadow:0 18px 55px rgba(180,35,95,.15)}
     .heart{font-size:52px}h1{font-size:clamp(28px,7vw,42px);margin:10px 0;color:#d92f70}
     p{line-height:2;color:#755467;margin:0 0 22px}
-    a{display:inline-block;padding:13px 22px;border-radius:14px;background:linear-gradient(135deg,#ff4f91,#d92f70);color:#fff;text-decoration:none;font-weight:700}
+    .home{display:inline-block;padding:13px 22px;border-radius:14px;background:linear-gradient(135deg,#ff4f91,#d92f70);color:#fff;text-decoration:none;font-weight:800}
+    .languages{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .languages a{padding:7px 10px;border:1px solid #f2cddd;border-radius:9px;color:#bd356b;text-decoration:none;font-size:12px;font-weight:800}
     a:focus-visible{outline:3px solid #321b28;outline-offset:4px}
   </style>
 </head>
 <body>
   <main>
     <div class="heart" aria-hidden="true">💗</div>
-    <h1>این صفحه پیدا نشد!</h1>
-    <p>ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد. می‌توانی به صفحه اصلی فرند کوییز برگردی و آزمون را ادامه بدهی.</p>
-    <a href="/">بازگشت به FriendQuiz</a>
+    <h1 id="title">این صفحه پیدا نشد!</h1>
+    <p id="message">ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد. می‌توانی به صفحه اصلی FriendQuiz برگردی و آزمون را ادامه بدهی.</p>
+    <a class="home" id="home" href="/">بازگشت به FriendQuiz</a>
+    <nav class="languages" aria-label="Choose language">
+      <a href="/" lang="fa">فارسی</a>
+      <a href="/en/" lang="en">English</a>
+      <a href="/de/" lang="de">Deutsch</a>
+      <a href="/es/" lang="es">Español</a>
+    </nav>
   </main>
+  <script>
+  (() => {
+    const copy = {
+      fa: {title:"این صفحه پیدا نشد!",message:"ممکن است نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد. می‌توانی به صفحه اصلی FriendQuiz برگردی و آزمون را ادامه بدهی.",home:"بازگشت به FriendQuiz",url:"/"},
+      en: {title:"Page not found",message:"The address may be incorrect or the page may have moved. Return to FriendQuiz and continue exploring.",home:"Back to FriendQuiz",url:"/en/"},
+      de: {title:"Seite nicht gefunden",message:"Die Adresse ist möglicherweise falsch oder die Seite wurde verschoben. Kehre zu FriendQuiz zurück und entdecke weitere Inhalte.",home:"Zurück zu FriendQuiz",url:"/de/"},
+      es: {title:"No se encontró la página",message:"Puede que la dirección sea incorrecta o que la página se haya movido. Vuelve a FriendQuiz y sigue explorando.",home:"Volver a FriendQuiz",url:"/es/"}
+    };
+    let language = "fa";
+    const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
+    if (routeLanguage && copy[routeLanguage[1]]) {
+      language = routeLanguage[1];
+    } else {
+      try {
+        const saved = localStorage.getItem("friendQuizLang");
+        if (copy[saved]) language = saved;
+        else {
+          const preferred = (navigator.languages && navigator.languages[0] || navigator.language || "fa").slice(0,2).toLowerCase();
+          if (copy[preferred]) language = preferred;
+        }
+      } catch (_) {}
+    }
+    const text = copy[language];
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+    document.title = text.title + " | FriendQuiz";
+    document.getElementById("title").textContent = text.title;
+    document.getElementById("message").textContent = text.message;
+    const home = document.getElementById("home");
+    home.textContent = text.home;
+    home.href = text.url;
+  })();
+  </script>
 </body>
 </html>
