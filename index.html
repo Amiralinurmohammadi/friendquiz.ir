@@ -1841,7 +1841,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   const savedLang = store.get(LANG_KEY);
   const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
   const state = {
-    lang: routeLanguage ? routeLanguage[1] : (LANGS.includes(savedLang) ? savedLang : "fa"),
+    lang: routeLanguage ? routeLanguage[1] : "fa",
     theme: store.get(THEME_KEY) === "dark" ? "dark" : "light",
     screen: "intro",
     active: null,
@@ -1849,7 +1849,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     timerOn: store.get(TIMER_KEY) !== "off",
     remaining: QUESTION_SECONDS * 1000, deadline: 0, timerId: null
   };
-  if (routeLanguage) store.set(LANG_KEY, routeLanguage[1]);
+  store.set(LANG_KEY, state.lang);
 
   function t(key) {
     return (COPY[state.lang] && COPY[state.lang][key]) ||
