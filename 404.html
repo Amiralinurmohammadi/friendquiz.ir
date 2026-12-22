@@ -40,14 +40,19 @@
       es: {title:"No se encontró la página",message:"Puede que la dirección sea incorrecta o que la página se haya movido. Vuelve a FriendQuiz y sigue explorando.",home:"Volver a FriendQuiz",url:"/es/"}
     };
     let language = "fa";
-    try {
-      const saved = localStorage.getItem("friendQuizLang");
-      if (copy[saved]) language = saved;
-      else {
-        const preferred = (navigator.languages && navigator.languages[0] || navigator.language || "fa").slice(0,2).toLowerCase();
-        if (copy[preferred]) language = preferred;
-      }
-    } catch (_) {}
+    const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
+    if (routeLanguage && copy[routeLanguage[1]]) {
+      language = routeLanguage[1];
+    } else {
+      try {
+        const saved = localStorage.getItem("friendQuizLang");
+        if (copy[saved]) language = saved;
+        else {
+          const preferred = (navigator.languages && navigator.languages[0] || navigator.language || "fa").slice(0,2).toLowerCase();
+          if (copy[preferred]) language = preferred;
+        }
+      } catch (_) {}
+    }
     const text = copy[language];
     document.documentElement.lang = language;
     document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
