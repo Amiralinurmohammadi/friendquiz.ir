@@ -2597,6 +2597,30 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // Static texts / متن‌های ثابت / Feste Texte
   // ------------------------------------------------------------------
 
+  function updateLocalizedInternalLinks() {
+    const lang = state.lang;
+    document.querySelectorAll("a[href]").forEach((anchor) => {
+      const raw = anchor.getAttribute("href");
+      if (!raw || raw.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      let url;
+      try { url = new URL(raw, window.location.origin); } catch (_) { return; }
+      if (url.origin !== window.location.origin) return;
+      let path = url.pathname.replace(/^\/(?:en|de|es)(?=\/)/, "");
+      if (path.startsWith("/assets/") || path.startsWith("/supabase/")) return;
+      if (path === "/fortune/") {
+        anchor.setAttribute("href", "/fortune/?lang=" + lang);
+        return;
+      }
+      let localized = null;
+      if (path === "/") localized = lang === "fa" ? "/" : "/" + lang + "/";
+      else if (path === "/about/") localized = lang === "fa" ? "/about/" : "/" + lang + "/about/";
+      else if (path === "/university/" || path.startsWith("/university/articles/")) localized = lang === "fa" ? path : "/" + lang + path;
+      else if (path === "/games/friend-coin/") localized = lang === "fa" ? path : "/" + lang + path;
+      else if (path === "/custom-quiz/") localized = lang === "fa" ? path : "/" + lang + path;
+      if (localized) anchor.setAttribute("href", localized + url.search + url.hash);
+    });
+  }
+
   function renderTexts() {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
@@ -2644,6 +2668,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     updateReviewRatingUI();
     renderReviewList(reviewState.items);
 
+    updateLocalizedInternalLinks();
     updateTimerUI();
     if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
     // Rebuild the open screen in the new language (answers are kept)
@@ -2703,8 +2728,13 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   function setLang(code, alsoClose) {
     code = LANGS.includes(code) ? code : "fa";
     const quizSuffix = IS_QUIZ_PAGE ? "?mode=quiz" : "";
-    if (code === "es" && !window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, "es"); window.location.href = "/es/" + quizSuffix; return; }
-    if (code !== "es" && window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, code); window.location.href = "/" + quizSuffix; return; }
+    const currentRoute = /^\/(en|de|es)\//.exec(window.location.pathname);
+    const isRootRoute = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    if ((currentRoute && currentRoute[1] !== code) || (isRootRoute && code !== "fa")) {
+      store.set(LANG_KEY, code);
+      window.location.href = (code === "fa" ? "/" : "/" + code + "/") + quizSuffix;
+      return;
+    }
     state.lang = code;
     store.set(LANG_KEY, state.lang);
     renderTexts();
@@ -2717,7 +2747,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", () => {
-    const quizPath = window.location.pathname.startsWith("/es/") ? "/es/" : "/";
+    const quizPath = state.lang === "fa" ? "/" : "/" + state.lang + "/";
     window.location.assign(quizPath + "?mode=quiz");
   });
 
