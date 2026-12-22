@@ -55,13 +55,11 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
-  select exists (
+as 'select exists (
     select 1
     from public.friendquiz_reviews
     where user_id = auth.uid()
-  );
-$;
+  );';
 
 revoke all on function public.has_friendquiz_review() from PUBLIC, anon, authenticated;
 grant execute on function public.has_friendquiz_review() to authenticated;
