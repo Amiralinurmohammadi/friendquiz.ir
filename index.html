@@ -36,12 +36,25 @@
   "alternateName": "فرند کوییز",
   "url": "https://friendquiz.ir/",
   "inLanguage": "fa",
-  "description": "آزمون رایگان شناخت دوستان و دریافت مدرک افتخاری دوستی با پشتیبانی از فارسی، انگلیسی و آلمانی.",
+  "description": "آزمون رایگان شناخت دوستان و دریافت مدرک افتخاری دوستی؛ رابط کاربری با پشتیبانی از فارسی، انگلیسی، آلمانی و اسپانیایی.",
   "hasPart": {
     "@type": "WebPage",
     "name": "Friend Coin | FriendQuiz",
     "url": "https://friendquiz.ir/games/friend-coin/"
   }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://friendquiz.ir/#organization",
+  "name": "FriendQuiz",
+  "alternateName": ["فرند کوییز", "فرندکوییز"],
+  "url": "https://friendquiz.ir/",
+  "logo": {"@type": "ImageObject", "url": "https://friendquiz.ir/assets/apple-touch-icon.png"},
+  "description": "پلتفرم وب چندزبانه برای آزمون سرگرمی دوستی، بازی‌های گروهی و راهنماهای آموزشی درباره ارتباط و دوستی.",
+  "knowsAbout": ["دوستی سالم", "مهارت‌های ارتباطی", "شناخت علایق دوستان", "بازی‌های گروهی"]
 }
 </script>
 <script type="application/ld+json">
@@ -830,6 +843,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   <nav class="primary-nav" aria-label="ناوبری اصلی فرند کوییز" data-i18n-label="primaryNavLabel">
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
     <a class="primary-nav-link" href="/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">دانشگاه FriendQuiz</span></a>
+      <a class="primary-nav-link" href="/about/" data-about-nav><span class="nav-icon" aria-hidden="true">ⓘ</span><span data-i18n="navAbout">درباره FriendQuiz</span></a>
     <a class="primary-nav-link" href="/fortune/"><span class="nav-icon" aria-hidden="true">✦</span><span data-i18n="navFortune">فال دوستی</span></a>
     <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">مدارک دوستی</span></a>
     <button id="profileBtn" class="nav-profile" type="button" aria-haspopup="dialog" aria-controls="fqProfileModal">
@@ -1178,6 +1192,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       customQuizCta: "ساخت آزمون شخصی",
       navGames: "بازی‌های مخصوص",
       navUniversity: "دانشگاه FriendQuiz",
+      navAbout: "درباره FriendQuiz",
       navFortune: "فال دوستی",
       navCertificates: "مدارک دوستی",
       navProfile: "پروفایل کاربری",
@@ -1294,6 +1309,7 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       customQuizCta: "Create a custom quiz",
       navGames: "Special games",
       navUniversity: "FriendQuiz Academy",
+      navAbout: "About FriendQuiz",
       navFortune: "Friendship Fortune",
       navCertificates: "Friendship awards",
       navProfile: "User profile",
@@ -1410,6 +1426,7 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       customQuizCta: "Eigenes Quiz erstellen",
       navGames: "Spezielle Spiele",
       navUniversity: "FriendQuiz Akademie",
+      navAbout: "Über FriendQuiz",
       navFortune: "Freundschaftsorakel",
       navCertificates: "Freundschaftsurkunden",
       navProfile: "Benutzerprofil",
@@ -1660,6 +1677,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "customQuizCta": "Crear un test personalizado",
   "navGames": "Juegos",
   "navUniversity": "Academia FriendQuiz",
+  "navAbout": "Acerca de FriendQuiz",
   "navFortune": "Fortuna de la amistad",
   "navCertificates": "Diplomas de amistad",
   "navProfile": "Perfil de usuario",
@@ -2625,6 +2643,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   function renderTexts() {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
+    const aboutNav = document.querySelector("[data-about-nav]");
+    if (aboutNav) aboutNav.href = ({ fa: "/about/", en: "/en/about/", de: "/de/about/", es: "/es/about/" })[state.lang] || "/about/";
     document.title = t("pageTitle");
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.content = t("pageDescription");
