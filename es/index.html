@@ -2542,7 +2542,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       submit.textContent = reviewState.locked ? t("reviewThankYouButton") : t("reviewSubmit");
     }
     if (login) {
-      login.hidden = !!(reviewState.session && reviewState.session.user) || reviewState.locked;
+      login.hidden = !reviewsConfigured() || !!(reviewState.session && reviewState.session.user) || reviewState.locked;
       login.disabled = !reviewsConfigured();
       login.textContent = t("reviewLoginButton");
     }
@@ -2566,8 +2566,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
         setReviewStatus(t("reviewLoginRequired"), "");
         return;
       }
-      reviewState.locked = await hasReviewFromUser(session);
+      const alreadyReviewed = await hasReviewFromUser(session);
       if (checkId !== reviewState.authCheckId) return;
+      reviewState.locked = alreadyReviewed;
       setReviewStatus(reviewState.locked ? t("reviewAlreadySubmitted") : "", reviewState.locked ? "success" : "");
     } catch (error) {
       if (checkId !== reviewState.authCheckId) return;
@@ -2649,15 +2650,12 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
   async function loadReviews() {
-    const submit = $("reviewSubmit");
     if (!reviewsConfigured()) {
-      if (submit) submit.disabled = true;
       setReviewStatus(t("reviewsUnavailable"), "");
       renderReviewList([]);
+      updateReviewControls();
       return;
     }
-    if (submit) submit.disabled = false;
-    setReviewStatus(t("reviewsLoading"), "");
     try {
       const query = "?select=id,name,rating,comment,created_at&status=eq.approved&order=created_at.desc&limit=8";
       const response = await fetch(reviewEndpoint(query), {
@@ -2668,11 +2666,18 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       const items = await response.json();
       reviewState.items = Array.isArray(items) ? items : [];
       renderReviewList(reviewState.items);
-      setReviewStatus("", "");
     } catch (error) {
       console.error("FriendQuiz reviews:", error);
-      renderReviewList([]);
-      setReviewStatus(t("reviewsLoadError"), "error");
+      reviewState.items = [];
+      const list = $("reviewList");
+      const summary = $("reviewSummary");
+      if (list) {
+        const message = document.createElement("div");
+        message.className = "review-empty";
+        message.textContent = t("reviewsLoadError");
+        list.replaceChildren(message);
+      }
+      if (summary) summary.hidden = true;
     }
   }
 
@@ -2829,6 +2834,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     if (ratingGroup) ratingGroup.setAttribute("aria-label", t("reviewRatingLabel"));
     updateReviewRatingUI();
     updateReviewControls();
+    if (reviewState.locked) setReviewStatus(t("reviewAlreadySubmitted"), "success");
+    else if (reviewState.accessError) setReviewStatus(t("reviewAccessError"), "error");
+    else if (!reviewState.session || !reviewState.session.user) setReviewStatus(t("reviewLoginRequired"), "");
     renderReviewList(reviewState.items);
 
     updateLocalizedInternalLinks();
