@@ -12,7 +12,7 @@
       invalidLogin:"ایمیل یا رمز عبور درست نیست.", userExists:"این ایمیل قبلاً ثبت‌نام کرده است. وارد حساب شو.",
       weakPassword:"رمز عبور باید حداقل ۸ نویسه داشته باشد.", signupCheck:"حساب ساخته شد. برای تکمیل ثبت‌نام، ایمیلت را بررسی و تأیید کن.",
       signupDone:"حساب با موفقیت ساخته شد.", loginDone:"با موفقیت وارد شدی.", saveDone:"نام نمایشی ذخیره شد.",
-      nameError:"نام نمایشی باید بین ۲ تا ۳۰ نویسه باشد.", genericError:"مشکلی پیش آمد. دوباره تلاش کن.",
+      nameError:"نام نمایشی باید بین ۲ تا ۳۰ نویسه باشد.", genericError:"مشکلی پیش آمد. دوباره تلاش کن.", debugError:"جزئیات خطا: ",
       working:"در حال انجام…", loggedOut:"ورود / ثبت‌نام", myAccount:"حساب من", passwordHint:"حداقل ۸ نویسه"
     },
     en: {
@@ -25,7 +25,7 @@
       invalidLogin:"The email or password is incorrect.", userExists:"This email is already registered. Please log in.",
       weakPassword:"Your password must be at least 8 characters.", signupCheck:"Account created. Check your email and confirm your address to finish signing up.",
       signupDone:"Your account was created.", loginDone:"You are now signed in.", saveDone:"Display name saved.",
-      nameError:"Display name must be 2–30 characters.", genericError:"Something went wrong. Please try again.",
+      nameError:"Display name must be 2–30 characters.", genericError:"Something went wrong. Please try again.", debugError:"Error details: ",
       working:"Working…", loggedOut:"Log in / Sign up", myAccount:"My account", passwordHint:"At least 8 characters"
     },
     de: {
@@ -38,7 +38,7 @@
       invalidLogin:"E-Mail oder Passwort ist falsch.", userExists:"Diese E-Mail ist bereits registriert. Bitte melde dich an.",
       weakPassword:"Das Passwort muss mindestens 8 Zeichen haben.", signupCheck:"Konto erstellt. Bitte bestätige deine E-Mail-Adresse.",
       signupDone:"Dein Konto wurde erstellt.", loginDone:"Du bist angemeldet.", saveDone:"Anzeigename gespeichert.",
-      nameError:"Der Anzeigename muss 2 bis 30 Zeichen lang sein.", genericError:"Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+      nameError:"Der Anzeigename muss 2 bis 30 Zeichen lang sein.", genericError:"Etwas ist schiefgelaufen. Bitte versuche es erneut.", debugError:"Fehlerdetails: ",
       working:"Wird ausgeführt…", loggedOut:"Anmelden / Registrieren", myAccount:"Mein Konto", passwordHint:"Mindestens 8 Zeichen"
     },
     es: {
@@ -51,7 +51,7 @@
       invalidLogin:"El correo o la contraseña no son correctos.", userExists:"Este correo ya está registrado. Inicia sesión.",
       weakPassword:"La contraseña debe tener al menos 8 caracteres.", signupCheck:"Cuenta creada. Revisa tu correo y confirma la dirección para terminar.",
       signupDone:"Tu cuenta se creó correctamente.", loginDone:"Has iniciado sesión.", saveDone:"Nombre visible guardado.",
-      nameError:"El nombre visible debe tener entre 2 y 30 caracteres.", genericError:"Se produjo un error. Inténtalo de nuevo.",
+      nameError:"El nombre visible debe tener entre 2 y 30 caracteres.", genericError:"Se produjo un error. Inténtalo de nuevo.", debugError:"Detalles del error: ",
       working:"Procesando…", loggedOut:"Iniciar sesión / Registrarse", myAccount:"Mi cuenta", passwordHint:"Al menos 8 caracteres"
     }
   };
@@ -306,10 +306,8 @@
       }
     } catch (error) {
       const message = String(error && error.message || "").toLowerCase();
-      setStatus("fqAuthStatus",
-        message.includes("sms") || message.includes("phone provider") ? t("phoneUnavailable") : friendlyError(error),
-        "error"
-      );
+      const knownError = message.includes("sms") || message.includes("phone provider") ? t("phoneUnavailable") : (message.includes("invalid login credentials") || message.includes("already registered") || (message.includes("password") && (message.includes("at least") || message.includes("short"))) ? friendlyError(error) : t("debugError") + String(error && error.message || "Unknown error").slice(0, 180));
+      setStatus("fqAuthStatus", knownError, "error");
     } finally {
       submit.disabled = false;
       updateModeUI();
