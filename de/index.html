@@ -2539,6 +2539,11 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     return base + "/rest/v1/" + REVIEW_TABLE + query;
   }
 
+  function reviewRpcEndpoint(functionName) {
+    const base = String(REVIEW_CONFIG.supabaseUrl || "").replace(/\/+$/, "");
+    return base + "/rest/v1/rpc/" + encodeURIComponent(functionName);
+  }
+
   function reviewHeaders(extra, session) {
     const key = String(REVIEW_CONFIG.supabaseAnonKey || "");
     const headers = Object.assign({
@@ -2555,15 +2560,14 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
   async function hasReviewFromUser(session) {
-    if (!session || !session.user || !session.user.id) return false;
-    const query = "?select=id,status&user_id=eq." + encodeURIComponent(session.user.id) + "&limit=1";
-    const response = await fetch(reviewEndpoint(query), {
-      method: "GET",
-      headers: reviewHeaders({ Accept: "application/json" }, session)
+    if (!session || !session.user) return false;
+    const response = await fetch(reviewRpcEndpoint("has_friendquiz_review"), {
+      method: "POST",
+      headers: reviewHeaders({ Accept: "application/json" }, session),
+      body: "{}"
     });
     if (!response.ok) throw new Error("Could not verify existing review: " + response.status);
-    const rows = await response.json();
-    return Array.isArray(rows) && rows.length > 0;
+    return (await response.json()) === true;
   }
 
   function setReviewStatus(message, kind) {
