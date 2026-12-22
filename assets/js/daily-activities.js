@@ -10,7 +10,7 @@
   };
   let data=null;
   const $=(id)=>document.getElementById(id);
-  function lang(){if(window.location.pathname.startsWith("/es/"))return "es";try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return "fa";}
+  function lang(){const route=/^\/(en|de|es)\//.exec(window.location.pathname);if(route)return route[1];try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return "fa";}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
   function persianParts(date){
