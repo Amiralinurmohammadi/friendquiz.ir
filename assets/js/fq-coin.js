@@ -420,7 +420,11 @@
   }
 
   $("coinButton").addEventListener("click", collectOneCoin);
-  $("language").addEventListener("change", (event) => applyLanguage(event.target.value, true));
+  $("language").addEventListener("change", (event) => {
+    const nextLanguage = event.target.value;
+    const destination = nextLanguage === "fa" ? "/games/friend-coin/" : "/" + nextLanguage + "/games/friend-coin/";
+    window.location.assign(destination);
+  });
   $("themeToggle").addEventListener("click", () => {
     const isDark = document.documentElement.dataset.theme === "dark";
     applyTheme(isDark ? "light" : "dark", true);
