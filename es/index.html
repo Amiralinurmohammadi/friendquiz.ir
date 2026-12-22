@@ -1029,6 +1029,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
             <input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
           <p class="review-hint" data-i18n="reviewModerationHint">Las opiniones se publican después de ser revisadas.</p>
+          <button id="reviewLoginBtn" class="btn secondary review-submit" type="button" data-i18n="reviewLoginButton" hidden>ورود یا ثبت‌نام برای ثبت نظر</button>
           <button id="reviewSubmit" class="btn primary review-submit" type="submit" data-i18n="reviewSubmit">Enviar opinión</button>
           <p id="reviewStatus" class="review-status" role="status" aria-live="polite" data-i18n="reviewsUnavailable">Las opiniones públicas todavía no están conectadas a una base de datos.</p>
         </form>
@@ -1241,6 +1242,11 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       reviewSending: "در حال ارسال نظر...",
       reviewSubmitted: "نظر شما دریافت شد و پس از بررسی مدیر منتشر می‌شود.",
       reviewSendError: "ارسال نظر انجام نشد. لطفاً کمی بعد دوباره تلاش کن.",
+      reviewLoginRequired: "برای ثبت نظر ابتدا وارد حساب کاربری خود شو یا ثبت‌نام کن.",
+      reviewLoginButton: "ورود یا ثبت‌نام برای ثبت نظر",
+      reviewAlreadySubmitted: "ممنون بابت نظر گران‌قدر شما درباره سایت FriendQuiz! هر حساب فقط یک بار می‌تواند نظر ثبت کند و امکان ویرایش یا ثبت دوباره وجود ندارد.",
+      reviewThankYouButton: "ممنون بابت نظر شما",
+      reviewAccessError: "وضعیت نظر شما بررسی نشد. لطفاً دوباره تلاش کن."
       reviewCountLabel: "نظر منتشرشده",
 footer: "برای دریافت کوییز اختصاصی خودت، در تلگرام به این آیدی پیام بده:"
     },
@@ -1356,6 +1362,11 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       reviewSending: "Submitting your review...",
       reviewSubmitted: "Your review was received and will appear after moderation.",
       reviewSendError: "Your review could not be submitted. Please try again shortly.",
+      reviewLoginRequired: "Please sign in or create an account before submitting a review.",
+      reviewLoginButton: "Sign in or register to leave a review",
+      reviewAlreadySubmitted: "Thank you for your valuable feedback about FriendQuiz! Each account can submit one review only, and reviews cannot be edited or resubmitted.",
+      reviewThankYouButton: "Thank you for your review",
+      reviewAccessError: "We could not verify your review status. Please try again."
       reviewCountLabel: "published reviews",
 footer: "Want your own custom quiz? Message me on Telegram:"
     },
@@ -1471,8 +1482,45 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       reviewSending: "Bewertung wird gesendet...",
       reviewSubmitted: "Deine Bewertung wurde empfangen und nach Prüfung veröffentlicht.",
       reviewSendError: "Die Bewertung konnte nicht gesendet werden. Bitte später erneut versuchen.",
+      reviewLoginRequired: "Bitte melde dich an oder erstelle ein Konto, bevor du eine Bewertung abgibst.",
+      reviewLoginButton: "Anmelden oder registrieren, um eine Bewertung abzugeben",
+      reviewAlreadySubmitted: "Vielen Dank für deine wertvolle Rückmeldung zu FriendQuiz! Jedes Konto kann nur eine Bewertung abgeben. Bewertungen können nicht bearbeitet oder erneut gesendet werden.",
+      reviewThankYouButton: "Vielen Dank für deine Bewertung",
+      reviewAccessError: "Dein Bewertungsstatus konnte nicht überprüft werden. Bitte versuche es erneut."
       reviewCountLabel: "veröffentlichte Bewertungen",
 footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
+    },
+    es: {
+      reviewsTitle: "Opiniones de los usuarios",
+      reviewsSubtitle: "Comparte tu experiencia con FriendQuiz.",
+      reviewFormTitle: "Deja tu opinión",
+      reviewNameLabel: "Nombre visible",
+      reviewNamePlaceholder: "Por ejemplo: usuario de FriendQuiz",
+      reviewRatingLabel: "Tu valoración",
+      reviewStar1: "1 estrella",
+      reviewStar2: "2 estrellas",
+      reviewStar3: "3 estrellas",
+      reviewStar4: "4 estrellas",
+      reviewStar5: "5 estrellas",
+      reviewCommentLabel: "Tu opinión",
+      reviewCommentPlaceholder: "Cuéntanos tu experiencia...",
+      reviewModerationHint: "Las opiniones se publican después de ser revisadas.",
+      reviewSubmit: "Enviar opinión",
+      reviewsListTitle: "Lo que dicen los usuarios",
+      reviewsUnavailable: "Las opiniones públicas todavía no están conectadas a una base de datos.",
+      reviewsLoading: "Cargando opiniones...",
+      reviewsEmpty: "Todavía no hay opiniones publicadas. ¡Sé la primera persona!",
+      reviewsLoadError: "No se pudieron cargar las opiniones. Inténtalo más tarde.",
+      reviewInvalid: "El nombre debe tener al menos 2 caracteres y la opinión al menos 10.",
+      reviewSending: "Enviando tu opinión...",
+      reviewSubmitted: "Tu opinión se recibió y se publicará después de la revisión.",
+      reviewSendError: "No se pudo enviar tu opinión. Inténtalo de nuevo más tarde.",
+      reviewLoginRequired: "Para enviar una opinión, inicia sesión o crea una cuenta.",
+      reviewLoginButton: "Iniciar sesión o registrarse para opinar",
+      reviewAlreadySubmitted: "¡Gracias por tu valiosa opinión sobre FriendQuiz! Cada cuenta puede enviar una sola opinión y no se puede editar ni volver a enviar.",
+      reviewThankYouButton: "Gracias por tu opinión",
+      reviewAccessError: "No se pudo comprobar el estado de tu opinión. Inténtalo de nuevo más tarde.",
+      reviewCountLabel: "opiniones publicadas"
     }
   };
 
@@ -2426,7 +2474,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
   const REVIEW_CONFIG = window.FRIENDQUIZ_REVIEW_CONFIG || {};
   const REVIEW_TABLE = "friendquiz_reviews";
-  const reviewState = { rating: 5, sending: false, items: [] };
+  const reviewState = { rating: 5, sending: false, items: [], session: null, locked: false, checking: false, accessError: false, authCheckId: 0 };
 
   function reviewsConfigured() {
     try {
@@ -2445,13 +2493,31 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     return base + "/rest/v1/" + REVIEW_TABLE + query;
   }
 
-  function reviewHeaders(extra) {
+  function reviewHeaders(extra, session) {
     const key = String(REVIEW_CONFIG.supabaseAnonKey || "");
-    // Publishable keys are API keys, not user JWTs: send them via apikey only.
-    return Object.assign({
+    const headers = Object.assign({
       apikey: key,
       "Content-Type": "application/json"
     }, extra || {});
+    if (session && session.access_token) headers.Authorization = "Bearer " + session.access_token;
+    return headers;
+  }
+
+  async function getReviewSession() {
+    if (!window.FriendQuizAuth || typeof window.FriendQuizAuth.getSession !== "function") return null;
+    return window.FriendQuizAuth.getSession();
+  }
+
+  async function hasReviewFromUser(session) {
+    if (!session || !session.user || !session.user.id) return false;
+    const query = "?select=id,status&user_id=eq." + encodeURIComponent(session.user.id) + "&limit=1";
+    const response = await fetch(reviewEndpoint(query), {
+      method: "GET",
+      headers: reviewHeaders({ Accept: "application/json" }, session)
+    });
+    if (!response.ok) throw new Error("Could not verify existing review: " + response.status);
+    const rows = await response.json();
+    return Array.isArray(rows) && rows.length > 0;
   }
 
   function setReviewStatus(message, kind) {
@@ -2461,6 +2527,62 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     node.className = "review-status" + (kind ? " " + kind : "");
   }
 
+  function updateReviewControls() {
+    const form = $("reviewForm");
+    const submit = $("reviewSubmit");
+    const login = $("reviewLoginBtn");
+    if (form) {
+      form.querySelectorAll("#reviewName, #reviewComment, #reviewRating button").forEach((control) => {
+        control.disabled = reviewState.locked;
+      });
+    }
+    if (submit) {
+      submit.disabled = !reviewsConfigured() || reviewState.locked || reviewState.sending ||
+        reviewState.checking || reviewState.accessError;
+      submit.textContent = reviewState.locked ? t("reviewThankYouButton") : t("reviewSubmit");
+    }
+    if (login) {
+      login.hidden = !!(reviewState.session && reviewState.session.user) || reviewState.locked;
+      login.disabled = !reviewsConfigured();
+      login.textContent = t("reviewLoginButton");
+    }
+  }
+
+  async function syncReviewAccess() {
+    if (!reviewsConfigured()) {
+      updateReviewControls();
+      return;
+    }
+    const checkId = ++reviewState.authCheckId;
+    reviewState.checking = true;
+    reviewState.accessError = false;
+    updateReviewControls();
+    try {
+      const session = await getReviewSession();
+      if (checkId !== reviewState.authCheckId) return;
+      reviewState.session = session;
+      if (!session || !session.user) {
+        reviewState.locked = false;
+        setReviewStatus(t("reviewLoginRequired"), "");
+        return;
+      }
+      reviewState.locked = await hasReviewFromUser(session);
+      if (checkId !== reviewState.authCheckId) return;
+      setReviewStatus(reviewState.locked ? t("reviewAlreadySubmitted") : "", reviewState.locked ? "success" : "");
+    } catch (error) {
+      if (checkId !== reviewState.authCheckId) return;
+      console.error("FriendQuiz review access:", error);
+      reviewState.session = null;
+      reviewState.accessError = true;
+      setReviewStatus(t("reviewAccessError"), "error");
+    } finally {
+      if (checkId === reviewState.authCheckId) {
+        reviewState.checking = false;
+        updateReviewControls();
+      }
+    }
+  }
+
   function updateReviewRatingUI() {
     const group = $("reviewRating");
     if (!group) return;
@@ -2468,6 +2590,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       const value = Number(button.dataset.rating);
       button.classList.toggle("active", value <= reviewState.rating);
       button.setAttribute("aria-pressed", value === reviewState.rating ? "true" : "false");
+      button.disabled = reviewState.locked;
     });
   }
 
@@ -2555,41 +2678,80 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   async function submitReview(event) {
     event.preventDefault();
-    if (reviewState.sending) return;
+    if (reviewState.locked) {
+      setReviewStatus(t("reviewAlreadySubmitted"), "success");
+      return;
+    }
+    if (reviewState.sending || reviewState.checking) return;
     if (!reviewsConfigured()) {
       setReviewStatus(t("reviewsUnavailable"), "error");
       return;
     }
     if ($("reviewWebsite").value.trim()) return;
+
+    let session;
+    try {
+      session = await getReviewSession();
+    } catch (error) {
+      console.error("FriendQuiz review session:", error);
+      setReviewStatus(t("reviewAccessError"), "error");
+      return;
+    }
+    if (!session || !session.user) {
+      reviewState.session = null;
+      updateReviewControls();
+      setReviewStatus(t("reviewLoginRequired"), "");
+      if (window.FriendQuizAuth && typeof window.FriendQuizAuth.open === "function") {
+        window.FriendQuizAuth.open();
+      }
+      return;
+    }
+
     const name = $("reviewName").value.trim();
     const comment = $("reviewComment").value.trim();
     if (name.length < 2 || name.length > 40 || comment.length < 10 || comment.length > 500) {
       setReviewStatus(t("reviewInvalid"), "error");
       return;
     }
-    reviewState.sending = true;
-    $("reviewSubmit").disabled = true;
-    setReviewStatus(t("reviewSending"), "");
+
+    reviewState.session = session;
+    reviewState.checking = true;
+    updateReviewControls();
     try {
+      if (await hasReviewFromUser(session)) {
+        reviewState.locked = true;
+        setReviewStatus(t("reviewAlreadySubmitted"), "success");
+        return;
+      }
+
+      reviewState.sending = true;
+      reviewState.checking = false;
+      updateReviewControls();
+      setReviewStatus(t("reviewSending"), "");
       const response = await fetch(reviewEndpoint(""), {
         method: "POST",
-        headers: reviewHeaders({ Prefer: "return=minimal" }),
-        body: JSON.stringify({ name, rating: reviewState.rating, comment })
+        headers: reviewHeaders({ Prefer: "return=minimal" }, session),
+        body: JSON.stringify({ name, rating: reviewState.rating, comment, user_id: session.user.id })
       });
       if (!response.ok) {
         const detail = await response.text().catch(() => "");
+        if (response.status === 409 || detail.includes("23505") || /duplicate key/i.test(detail)) {
+          reviewState.locked = true;
+          setReviewStatus(t("reviewAlreadySubmitted"), "success");
+          return;
+        }
         throw new Error("Review submission failed: " + response.status + " " + detail.slice(0, 180));
       }
-      $("reviewForm").reset();
-      reviewState.rating = 5;
+      reviewState.locked = true;
+      setReviewStatus(t("reviewAlreadySubmitted"), "success");
       updateReviewRatingUI();
-      setReviewStatus(t("reviewSubmitted"), "success");
     } catch (error) {
       console.error("FriendQuiz review submission:", error);
       setReviewStatus(t("reviewSendError"), "error");
     } finally {
       reviewState.sending = false;
-      $("reviewSubmit").disabled = false;
+      reviewState.checking = false;
+      updateReviewControls();
     }
   }
 
@@ -2666,6 +2828,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     const ratingGroup = $("reviewRating");
     if (ratingGroup) ratingGroup.setAttribute("aria-label", t("reviewRatingLabel"));
     updateReviewRatingUI();
+    updateReviewControls();
     renderReviewList(reviewState.items);
 
     updateLocalizedInternalLinks();
@@ -2759,6 +2922,14 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   $("shareCertificateBtn").addEventListener("click", shareCertificate);
   $("restartBtn").addEventListener("click", startQuiz);
   $("reviewForm").addEventListener("submit", submitReview);
+  $("reviewLoginBtn").addEventListener("click", () => {
+    if (window.FriendQuizAuth && typeof window.FriendQuizAuth.open === "function") {
+      window.FriendQuizAuth.open();
+    } else {
+      setReviewStatus(t("reviewAccessError"), "error");
+    }
+  });
+  window.addEventListener("friendquiz-auth-change", syncReviewAccess);
   $("reviewRating").addEventListener("click", (event) => {
     const button = event.target.closest("[data-rating]");
     if (!button) return;
