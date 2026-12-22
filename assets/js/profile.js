@@ -419,10 +419,27 @@
         });
       }
     } catch (_) { client = null; }
+
+    window.FriendQuizAuth = {
+      getSession: async function () {
+        if (!client) return null;
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+        return data && data.session ? data.session : null;
+      },
+      open: openModal
+    };
+    const announceAuth = (session) => {
+      window.dispatchEvent(new CustomEvent("friendquiz-auth-change", {
+        detail: { session: session || null, user: session && session.user ? session.user : null }
+      }));
+    };
+
     if (client) {
       client.auth.onAuthStateChange((event, session) => {
         activeUser = session && session.user ? session.user : null;
         updateNav();
+        announceAuth(session);
         const modal = byId("fqProfileModal");
         if (modal && !modal.hidden) {
           if (activeUser) showAccountPanel(activeUser);
@@ -432,8 +449,15 @@
       client.auth.getSession().then(({ data }) => {
         activeUser = data && data.session ? data.session.user : null;
         updateNav();
-      }).catch(() => updateNav());
-    } else updateNav();
+        announceAuth(data && data.session ? data.session : null);
+      }).catch(() => {
+        updateNav();
+        announceAuth(null);
+      });
+    } else {
+      updateNav();
+      announceAuth(null);
+    }
     new MutationObserver(() => applyCopy()).observe(document.documentElement, {
       attributes: true, attributeFilter: ["lang"]
     });
