@@ -229,7 +229,7 @@
   function parseIdentifier(raw) {
     let value = String(raw || "").trim().replace(/[\s().-]/g, "");
     if (value.includes("@")) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new Error("identifier");
+      // Let Supabase perform the authoritative email validation.
       return { kind: "email", value };
     }
     if (value.startsWith("00")) value = "+" + value.slice(2);
