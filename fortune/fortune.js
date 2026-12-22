@@ -27,121 +27,115 @@
     fa: {
       title:"فال دوستی شب یلدا", subtitle:"در بلندترین شب سال، یک پیام روشن برای دوستی‌هایت دریافت کن.",
       back:"بازگشت به FriendQuiz", languageLabel:"زبان", season:"ویژه شب یلدا",
-      panelTitle:"کتاب فال دوستی", instruction:"برای دریافت فال، در زمان فعال بودن برنامه سه بار روی کتاب بزن.",
+      panelTitle:"کتاب فال دوستی", instruction:"در شب یلدا، از ساعت ۱۶ تا ۸ صبح به وقت تهران، فقط یک بار روی کتاب یا دکمه زیر بزن.",
       bookInside:"یک پیام خوب در انتظار توست", bookTitle:"فال دوستی", yalda:"شب یلدا",
       percent:"۱۰۰٪ دوستی", fortuneLabel:"پیام دوستی تو",
       symbolNote:"نشان ۱۰۰٪ دوستی فقط یک نماد گرافیکی مثبت است و معیار واقعی یا علمیِ دوستی نیست.",
       share:"اشتراک‌گذاری", copy:"کپی متن فال", download:"دریافت کارت تصویری",
-      annualRule:"هر شناسه فقط یک فال در هر سال یلدایی دریافت می‌کند. پس از ثبت، همان فال با بارگذاری دوباره صفحه نمایش داده می‌شود.",
-      guestNote:"در نسخه فعلی، محدودیت مهمان به شناسه همین مرورگر وابسته است؛ پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر می‌تواند شناسه مهمان را عوض کند.",
-      home:"صفحه اصلی FriendQuiz", loading:"در حال بررسی زمان یلدا…", loadingStatus:"اتصال به سامانه فال یلدا…",
+      annualRule:"هر نفر در هر شب یلدا فقط یک فال می‌گیرد. فال روی همین مرورگر ذخیره می‌شود و با بارگذاری دوباره صفحه تغییر نمی‌کند.",
+      guestNote:"این بخش بدون حساب کاربری، پایگاه داده یا اتصال به Supabase کار می‌کند. محدودیت یک‌بار با حافظه همین مرورگر اعمال می‌شود؛ پاک‌کردن داده‌ها یا استفاده از دستگاه دیگر می‌تواند آن را دور بزند.",
+      home:"صفحه اصلی FriendQuiz", loading:"آماده‌سازی فال‌ها…", loadingStatus:"در حال آماده‌سازی ۵۰ فال دوستی…",
       tap:"یک بار دیگر روی کتاب بزن", tapCount:n=>"یک بار دیگر روی کتاب بزن ("+n+"/3)",
-      tapReady:"سه بار روی کتاب بزن", wait:"فال یلدایی هنوز فعال نشده است.",
-      countdown:"زمان فعال‌شدن بعدی", openNow:"سامانه فال یلدا فعال است؛ سه بار روی کتاب بزن.",
-      saving:"در حال ثبت فال سالانه تو…", saved:"فال یلدایی تو با موفقیت ثبت شد.",
-      already:"فال امسال تو از قبل ثبت شده است؛ همان فال را می‌بینی.",
-      closed:"بازه دریافت فال به پایان رسیده است.", setup:"اتصال امن فال یلدا هنوز در Supabase راه‌اندازی نشده است. فایل راهنمای SQL در مخزن قرار دارد.",
-      error:"ارتباط با سامانه فال برقرار نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.",
-      fortuneError:"متن‌های فال بارگذاری نشدند. صفحه را دوباره بارگذاری کن.",
+      tapReady:"گرفتن فال دوستی", wait:"فال فقط در شب یلدا از ساعت ۱۶ تا ۸ صبح به وقت تهران فعال است.",
+      countdown:"زمان فعال‌شدن بعدی", openNow:"شب یلداست! برای دریافت فال فقط یک بار روی کتاب یا دکمه زیر بزن.",
+      saving:"در حال باز شدن فال تو…", saved:"فال دوستی تو آماده است. این فال تا یلدای بعدی در همین مرورگر ذخیره می‌شود.",
+      already:"امسال یک بار فال گرفته‌ای؛ این همان فال یلدایی توست.",
+      closed:"بازه دریافت فال به پایان رسیده است.", setup:"این قابلیت به راه‌اندازی پایگاه داده نیاز ندارد.",
+      error:"مشکلی پیش آمد. لطفاً دوباره تلاش کن.",
+      fortuneError:"بارگذاری فهرست ۵۰ فال ممکن نشد. صفحه را دوباره بارگذاری کن.",
       copied:"متن فال کپی شد.", copyFail:"کپی خودکار در این مرورگر در دسترس نیست.",
       shared:"گزینه‌های اشتراک‌گذاری باز شد.", downloaded:"کارت تصویری آماده شد.",
       shareTitle:"فال دوستی شب یلدا | FriendQuiz", shareCaption:"فال دوستی من برای سال یلدایی ",
       nextTime:"شروع بازه بعدی: ", timeLeft:"مانده تا شروع: ", day:"روز", hour:"ساعت", minute:"دقیقه", second:"ثانیه",
-      year:"سال یلدایی ", noStorage:"ذخیره‌سازی مرورگر در دسترس نیست؛ برای حفظ نتیجه از حالت خصوصی خارج شو.",
-      tapBook:"کتاب فال دوستی را سه بار لمس کن."
+      year:"سال یلدایی ", noStorage:"ذخیره‌سازی مرورگر در دسترس نیست؛ برای ثبت فقط یک فال در این شب، حالت خصوصی را خاموش کن.",
+      tapBook:"برای دریافت تنها فال امسال، یک بار کتاب را باز کن."
     },
     en: {
       title:"Yalda Friendship Fortune", subtitle:"On the longest night of the year, receive a bright message for your friendships.",
       back:"Back to FriendQuiz", languageLabel:"Language", season:"Yalda special",
-      panelTitle:"The Friendship Fortune Book", instruction:"When the Yalda window is open, tap the book three times to receive your fortune.",
+      panelTitle:"The Friendship Fortune Book", instruction:"On Yalda Night, from 16:00 to 08:00 Tehran time, tap the book or button once. You can receive one fortune per Yalda night.",
       bookInside:"A kind message is waiting for you", bookTitle:"Friendship Fortune", yalda:"Yalda Night",
       percent:"100% FRIENDSHIP", fortuneLabel:"Your friendship message",
       symbolNote:"The 100% Friendship seal is a positive visual symbol, not a real or scientific measure of friendship.",
       share:"Share", copy:"Copy fortune text", download:"Create fortune card",
-      annualRule:"Each identifier can receive one fortune per Yalda year. Once saved, the same fortune appears again when the page is reloaded.",
-      guestNote:"Guest access is currently tied to this browser. Clearing browser data or switching devices can create a different guest identity.",
-      home:"FriendQuiz home", loading:"Checking the Yalda schedule…", loadingStatus:"Connecting to the Yalda fortune service…",
+      annualRule:"You can receive only one fortune each Yalda Night. It is saved in this browser and stays the same when you reload the page.",
+      guestNote:"This feature works without an account, database, or Supabase connection. The one-time limit is stored in this browser; clearing browser data or using another device can reset it.",
+      home:"FriendQuiz home", loading:"Preparing the fortunes…", loadingStatus:"Preparing 50 friendship fortunes…",
       tap:"Tap the book once more", tapCount:n=>"Tap once more ("+n+"/3)",
-      tapReady:"Tap the book three times", wait:"The Yalda fortune window is not open yet.",
-      countdown:"Next opening", openNow:"The Yalda fortune service is open. Tap the book three times.",
-      saving:"Saving your annual fortune…", saved:"Your Yalda fortune has been saved.",
-      already:"Your fortune for this Yalda year was already saved. Here it is.",
-      closed:"The fortune window has ended.", setup:"The secure Yalda service has not yet been set up in Supabase. The SQL setup file is available in the repository.",
-      error:"Could not connect to the fortune service. Check your connection and reload the page.",
-      fortuneError:"Fortune texts could not be loaded. Please reload the page.",
+      tapReady:"Reveal my friendship fortune", wait:"Fortune access is available only on Yalda Night, from 16:00 to 08:00 Tehran time.",
+      countdown:"Next opening", openNow:"It is Yalda Night! Tap the book or button once to receive your fortune.",
+      saving:"Opening your fortune…", saved:"Your friendship fortune is ready. It is saved in this browser until next Yalda.",
+      already:"You have already received a fortune this Yalda Night. Here is your saved one.",
+      closed:"The fortune window has ended.", setup:"This feature does not require a database setup.",
+      error:"Something went wrong. Please try again.",
+      fortuneError:"The list of 50 fortunes could not be loaded. Please reload the page.",
       copied:"Fortune text copied.", copyFail:"Automatic copying is unavailable in this browser.",
       shared:"Sharing options opened.", downloaded:"Your fortune card is ready.",
       shareTitle:"Yalda Friendship Fortune | FriendQuiz", shareCaption:"My friendship fortune for Yalda year ",
       nextTime:"Next opening: ", timeLeft:"Time until opening: ", day:"days", hour:"hours", minute:"minutes", second:"seconds",
-      year:"Yalda year ", noStorage:"Browser storage is unavailable. Leave private browsing mode to keep your result.",
-      tapBook:"Tap the Friendship Fortune book three times."
+      year:"Yalda year ", noStorage:"Browser storage is unavailable. Turn off private browsing to save your one fortune for this night.",
+      tapBook:"Open the book once to receive your only fortune this year."
     },
     de: {
       title:"Freundschaftsorakel zur Yalda-Nacht", subtitle:"Erhalte in der längsten Nacht des Jahres eine positive Botschaft für deine Freundschaften.",
       back:"Zurück zu FriendQuiz", languageLabel:"Sprache", season:"Yalda-Special",
-      panelTitle:"Das Buch der Freundschaft", instruction:"Tippe während des Yalda-Zeitraums dreimal auf das Buch, um dein Orakel zu erhalten.",
+      panelTitle:"Das Buch der Freundschaft", instruction:"In der Yalda-Nacht, von 16:00 bis 08:00 Uhr Teheraner Zeit, kannst du einmal auf das Buch oder die Schaltfläche tippen.",
       bookInside:"Eine schöne Botschaft wartet auf dich", bookTitle:"Freundschaftsorakel", yalda:"Yalda-Nacht",
       percent:"100 % FREUNDSCHAFT", fortuneLabel:"Deine Freundschaftsbotschaft",
       symbolNote:"Das 100-%-Siegel ist ein positives grafisches Symbol und keine echte oder wissenschaftliche Messung von Freundschaft.",
       share:"Teilen", copy:"Orakeltext kopieren", download:"Bildkarte erstellen",
-      annualRule:"Jede Kennung kann pro Yalda-Jahr nur ein Orakel erhalten. Nach dem Speichern wird dasselbe Ergebnis auch nach erneutem Laden angezeigt.",
-      guestNote:"Der Gastzugang ist derzeit an diesen Browser gebunden. Wenn du Browserdaten löschst oder ein anderes Gerät verwendest, kann eine neue Gastkennung entstehen.",
-      home:"FriendQuiz-Startseite", loading:"Yalda-Zeit wird geprüft…", loadingStatus:"Verbindung zum Yalda-Orakel…",
+      annualRule:"Du kannst in jeder Yalda-Nacht nur ein Orakel erhalten. Es wird in diesem Browser gespeichert und bleibt auch nach dem Neuladen gleich.",
+      guestNote:"Diese Funktion benötigt weder ein Konto noch eine Datenbank oder eine Supabase-Verbindung. Die Einmal-Beschränkung wird in diesem Browser gespeichert; das Löschen der Browserdaten oder ein anderes Gerät kann sie zurücksetzen.",
+      home:"FriendQuiz-Startseite", loading:"Die Orakel werden vorbereitet…", loadingStatus:"50 Freundschafts-Orakel werden vorbereitet…",
       tap:"Tippe noch einmal auf das Buch", tapCount:n=>"Noch einmal tippen ("+n+"/3)",
-      tapReady:"Tippe dreimal auf das Buch", wait:"Das Yalda-Zeitfenster ist noch nicht geöffnet.",
-      countdown:"Nächste Öffnung", openNow:"Das Yalda-Orakel ist geöffnet. Tippe dreimal auf das Buch.",
-      saving:"Dein Jahresorakel wird gespeichert…", saved:"Dein Yalda-Orakel wurde gespeichert.",
-      already:"Dein Orakel für dieses Yalda-Jahr wurde bereits gespeichert. Hier ist es.",
-      closed:"Das Zeitfenster für das Orakel ist beendet.", setup:"Der sichere Yalda-Dienst wurde in Supabase noch nicht eingerichtet. Die SQL-Datei zur Einrichtung liegt im Repository.",
-      error:"Der Orakel-Dienst ist nicht erreichbar. Prüfe deine Verbindung und lade die Seite erneut.",
-      fortuneError:"Die Orakeltexte konnten nicht geladen werden. Bitte lade die Seite erneut.",
+      tapReady:"Mein Freundschaftsorakel öffnen", wait:"Das Orakel ist nur in der Yalda-Nacht von 16:00 bis 08:00 Uhr Teheraner Zeit verfügbar.",
+      countdown:"Nächste Öffnung", openNow:"Es ist Yalda-Nacht! Tippe einmal auf das Buch oder die Schaltfläche.",
+      saving:"Dein Orakel wird geöffnet…", saved:"Dein Freundschaftsorakel ist bereit und bleibt bis zur nächsten Yalda-Nacht in diesem Browser gespeichert.",
+      already:"Du hast in dieser Yalda-Nacht bereits ein Orakel erhalten. Hier ist dein gespeichertes Ergebnis.",
+      closed:"Das Zeitfenster für das Orakel ist beendet.", setup:"Für diese Funktion ist keine Datenbankeinrichtung erforderlich.",
+      error:"Es ist ein Fehler aufgetreten. Bitte versuche es erneut.",
+      fortuneError:"Die Liste der 50 Orakel konnte nicht geladen werden. Bitte lade die Seite erneut.",
       copied:"Orakeltext kopiert.", copyFail:"Automatisches Kopieren ist in diesem Browser nicht verfügbar.",
       shared:"Teilen wurde geöffnet.", downloaded:"Deine Bildkarte ist fertig.",
       shareTitle:"Yalda-Freundschaftsorakel | FriendQuiz", shareCaption:"Mein Freundschaftsorakel für das Yalda-Jahr ",
       nextTime:"Nächste Öffnung: ", timeLeft:"Zeit bis zur Öffnung: ", day:"Tage", hour:"Stunden", minute:"Minuten", second:"Sekunden",
-      year:"Yalda-Jahr ", noStorage:"Der Browserspeicher ist nicht verfügbar. Verlasse den privaten Modus, um dein Ergebnis zu behalten.",
-      tapBook:"Tippe dreimal auf das Buch der Freundschaft."
+      year:"Yalda-Jahr ", noStorage:"Der Browserspeicher ist nicht verfügbar. Deaktiviere den privaten Modus, damit dein einmaliges Orakel gespeichert werden kann.",
+      tapBook:"Öffne das Buch einmal, um dein einziges Orakel für dieses Jahr zu erhalten."
     },
     es: {
       title:"Fortuna de amistad de Yalda", subtitle:"En la noche más larga del año, recibe un mensaje positivo para tus amistades.",
       back:"Volver a FriendQuiz", languageLabel:"Idioma", season:"Edición especial de Yalda",
-      panelTitle:"El libro de la amistad", instruction:"Cuando se abra el periodo de Yalda, toca el libro tres veces para recibir tu fortuna.",
+      panelTitle:"El libro de la amistad", instruction:"En la noche de Yalda, de 16:00 a 08:00 (hora de Teherán), toca el libro o el botón una sola vez para recibir tu fortuna.",
       bookInside:"Hay un bonito mensaje esperándote", bookTitle:"Fortuna de amistad", yalda:"Noche de Yalda",
       percent:"100 % AMISTAD", fortuneLabel:"Tu mensaje de amistad",
       symbolNote:"El sello 100 % Amistad es un símbolo gráfico positivo, no una medida real ni científica de la amistad.",
       share:"Compartir", copy:"Copiar el texto", download:"Crear tarjeta de imagen",
-      annualRule:"Cada identificador puede recibir una sola fortuna por año de Yalda. Una vez guardada, la misma fortuna aparecerá al volver a cargar la página.",
-      guestNote:"Por ahora, el acceso de invitado está vinculado a este navegador. Si borras sus datos o cambias de dispositivo, puede generarse otra identidad de invitado.",
-      home:"Inicio de FriendQuiz", loading:"Comprobando el calendario de Yalda…", loadingStatus:"Conectando con el servicio de fortuna de Yalda…",
+      annualRule:"Solo puedes recibir una fortuna cada noche de Yalda. Se guarda en este navegador y no cambia al volver a cargar la página.",
+      guestNote:"Esta función no necesita cuenta, base de datos ni conexión con Supabase. El límite de un uso se guarda en este navegador; borrar sus datos o usar otro dispositivo puede restablecerlo.",
+      home:"Inicio de FriendQuiz", loading:"Preparando las fortunas…", loadingStatus:"Preparando 50 fortunas de amistad…",
       tap:"Toca el libro una vez más", tapCount:n=>"Toca una vez más ("+n+"/3)",
-      tapReady:"Toca el libro tres veces", wait:"El periodo para recibir la fortuna de Yalda aún no está abierto.",
-      countdown:"Próxima apertura", openNow:"El servicio de Yalda está abierto. Toca el libro tres veces.",
-      saving:"Guardando tu fortuna anual…", saved:"Tu fortuna de Yalda se ha guardado.",
-      already:"Tu fortuna de este año de Yalda ya estaba guardada. Aquí la tienes.",
-      closed:"El periodo para recibir la fortuna ha terminado.", setup:"El servicio seguro de Yalda todavía no está configurado en Supabase. El archivo SQL de configuración está en el repositorio.",
-      error:"No se pudo conectar con el servicio de fortuna. Comprueba tu conexión y vuelve a cargar la página.",
-      fortuneError:"No se han podido cargar los textos de las fortunas. Vuelve a cargar la página.",
+      tapReady:"Revelar mi fortuna de amistad", wait:"La fortuna solo está disponible la noche de Yalda, de 16:00 a 08:00 (hora de Teherán).",
+      countdown:"Próxima apertura", openNow:"¡Es la noche de Yalda! Toca el libro o el botón una sola vez.",
+      saving:"Abriendo tu fortuna…", saved:"Tu fortuna de amistad está lista. Se guardará en este navegador hasta la próxima Yalda.",
+      already:"Ya has recibido una fortuna esta noche de Yalda. Aquí tienes la que guardaste.",
+      closed:"El periodo para recibir la fortuna ha terminado.", setup:"Esta función no necesita configurar ninguna base de datos.",
+      error:"Ha ocurrido un error. Inténtalo de nuevo.",
+      fortuneError:"No se pudo cargar la lista de 50 fortunas. Vuelve a cargar la página.",
       copied:"Texto copiado.", copyFail:"La copia automática no está disponible en este navegador.",
       shared:"Se han abierto las opciones para compartir.", downloaded:"Tu tarjeta de imagen está lista.",
       shareTitle:"Fortuna de amistad de Yalda | FriendQuiz", shareCaption:"Mi fortuna de amistad para el año de Yalda ",
       nextTime:"Próxima apertura: ", timeLeft:"Tiempo hasta la apertura: ", day:"días", hour:"horas", minute:"minutos", second:"segundos",
-      year:"Año de Yalda ", noStorage:"El almacenamiento del navegador no está disponible. Sal del modo privado para conservar tu resultado.",
-      tapBook:"Toca el libro de la amistad tres veces."
+      year:"Año de Yalda ", noStorage:"El almacenamiento del navegador no está disponible. Desactiva la navegación privada para guardar tu única fortuna de esta noche.",
+      tapBook:"Abre el libro una vez para recibir tu única fortuna de este año."
     }
   };
 
   let locale = getInitialLocale();
   let fortunes = [];
   let fortuneRecord = null;
-  let serviceReady = false;
   let isOpen = false;
-  let nextOpenAt = null;
-  let taps = 0;
   let busy = false;
-  let supabase = null;
-  let guestToken = null;
   let storageAvailable = true;
-  let activeUser = null;
 
   function getInitialLocale() {
     let query = new URLSearchParams(window.location.search).get("lang");
@@ -155,254 +149,165 @@
     return (COPY[locale] && COPY[locale][key]) || COPY.en[key] || key;
   }
 
-  function applyLocale(next) {
-    locale = LANGS.includes(next) ? next : "fa";
-    const rtl = locale === "fa";
-    root.dataset.lang = locale;
-    document.documentElement.lang = locale;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const value = COPY[locale][el.dataset.i18n];
-      if (typeof value === "string") el.textContent = value;
-    });
-    document.title = tr("title") + " | FriendQuiz";
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = tr("subtitle");
-    languageSelect.value = locale;
-    try { localStorage.setItem("friendQuizLang", locale); } catch (_) {}
-    updateYearLabels();
-    updateStatus();
-    if (fortuneRecord) renderFortune(fortuneRecord);
-    if (isOpen && !fortuneRecord) tapButton.textContent = tr("tapReady");
-  }
-
-  function guestIdentity() {
+  function tehranCalendarParts(date) {
     try {
-      let value = localStorage.getItem("fq-yalda-guest-v1");
-      if (value && /^[0-9a-f-]{36}$/i.test(value)) return value;
-      if (!window.crypto || !window.crypto.getRandomValues) throw new Error("Secure random unavailable");
-      if (typeof window.crypto.randomUUID === "function") value = window.crypto.randomUUID();
-      else {
-        const bytes = new Uint8Array(16);
-        window.crypto.getRandomValues(bytes);
-        bytes[6] = (bytes[6] & 15) | 64;
-        bytes[8] = (bytes[8] & 63) | 128;
-        value = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-        value = value.slice(0,8)+"-"+value.slice(8,12)+"-"+value.slice(12,16)+"-"+value.slice(16,20)+"-"+value.slice(20);
-      }
-      localStorage.setItem("fq-yalda-guest-v1", value);
-      return value;
-    } catch (error) {
-      storageAvailable = false;
-      return null;
-    }
+      const parts = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", {
+        timeZone:"Asia/Tehran", year:"numeric", month:"numeric", day:"numeric",
+        hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+      }).formatToParts(date || new Date());
+      const value = (type) => Number(parts.find((part) => part.type === type)?.value);
+      const year=value("year"), month=value("month"), day=value("day");
+      const hour=value("hour"), minute=value("minute");
+      if (![year,month,day,hour,minute].every(Number.isFinite)) return null;
+      return {year,month,day,minuteOfDay:hour*60+minute};
+    } catch (_) { return null; }
   }
 
-  function setStatus(message, kind) {
-    statusEl.textContent = message;
-    statusEl.classList.remove("error", "success");
-    if (kind) statusEl.classList.add(kind);
+  function yaldaAccessState() {
+    const p=tehranCalendarParts(new Date());
+    if(!p)return {year:"",open:false};
+    const open=(p.month===9&&p.day===30&&p.minuteOfDay>=960)||(p.month===10&&p.day===1&&p.minuteOfDay<480);
+    return {year:p.year,open};
   }
 
   function jalaliYearLabel() {
+    const p=tehranCalendarParts(new Date());
+    return p?String(p.year):"";
+  }
+
+  function updateYearLabels(year) {
+    const y=year||jalaliYearLabel();
+    yearEl.textContent=tr("year")+(y||"");
+    if(fortuneRecord&&fortuneRecord.yalda_year)resultYearEl.textContent=tr("year")+fortuneRecord.yalda_year;
+  }
+
+  function fortuneStorageKey(year) {
+    return "fq-yalda-fortune-v2-"+String(year);
+  }
+
+  function readSavedFortune(year) {
     try {
-      const parts = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", {
-        timeZone:"Asia/Tehran", year:"numeric"
-      }).formatToParts(new Date());
-      const year = parts.find((part) => part.type === "year");
-      return year ? year.value : "";
-    } catch (_) { return ""; }
+      const raw=localStorage.getItem(fortuneStorageKey(year));
+      if(!raw)return null;
+      const r=JSON.parse(raw);
+      if(!r||Number(r.yalda_year)!==Number(year)||!Number.isInteger(Number(r.fortune_id))||Number(r.fortune_id)<1||Number(r.fortune_id)>50)return null;
+      return {yalda_year:Number(r.yalda_year),fortune_id:Number(r.fortune_id),claimed_at:r.claimed_at||"",already_claimed:true};
+    } catch (_) { storageAvailable=false; return null; }
   }
 
-  function updateYearLabels() {
-    const y = jalaliYearLabel();
-    yearEl.textContent = tr("year") + (y || "");
-    if (fortuneRecord && fortuneRecord.yalda_year) resultYearEl.textContent = tr("year") + fortuneRecord.yalda_year;
-  }
-
-  function formatNextTime(value) {
-    try {
-      return new Intl.DateTimeFormat(LOCALES[locale], {
-        timeZone:"Asia/Tehran", year:"numeric", month:"long", day:"numeric",
-        hour:"2-digit", minute:"2-digit"
-      }).format(new Date(value));
-    } catch (_) { return value; }
-  }
-
-  function updateCountdown() {
-    if (!nextOpenAt || isOpen) {
-      countdownEl.hidden = true;
-      return;
-    }
-    const diff = new Date(nextOpenAt).getTime() - Date.now();
-    if (!Number.isFinite(diff) || diff <= 0) {
-      countdownEl.textContent = tr("wait");
-      countdownEl.hidden = false;
-      return;
-    }
-    let seconds = Math.floor(diff / 1000);
-    const days = Math.floor(seconds / 86400); seconds %= 86400;
-    const hours = Math.floor(seconds / 3600); seconds %= 3600;
-    const minutes = Math.floor(seconds / 60); seconds %= 60;
-    const remaining = [];
-    if (days) remaining.push(days + " " + tr("day"));
-    remaining.push(hours + " " + tr("hour"));
-    remaining.push(minutes + " " + tr("minute"));
-    remaining.push(seconds + " " + tr("second"));
-    countdownEl.textContent = tr("nextTime") + formatNextTime(nextOpenAt) + " · " + tr("timeLeft") + remaining.join("، ");
-    countdownEl.hidden = false;
-  }
-
-  function updateStatus() {
-    if (!serviceReady) return;
-    if (fortuneRecord) {
-      const already = fortuneRecord.already_claimed === true || fortuneRecord.status === "claimed";
-      setStatus(already ? tr("already") : tr("saved"), "success");
-      return;
-    }
-    if (isOpen) {
-      setStatus(tr("openNow"));
-      countdownEl.hidden = true;
-      tapButton.disabled = false;
-      book.disabled = false;
-      tapButton.textContent = taps ? tr("tapCount")(3 - taps) : tr("tapReady");
-      return;
-    }
-    setStatus(tr("wait"));
-    tapButton.disabled = true;
-    book.disabled = true;
-    tapButton.textContent = tr("wait");
-    updateCountdown();
+  function setStatus(message,kind) {
+    statusEl.textContent=message;
+    statusEl.classList.remove("error","success");
+    if(kind)statusEl.classList.add(kind);
   }
 
   function findFortune(id) {
-    return fortunes.find((item) => Number(item.id) === Number(id));
+    return fortunes.find((item)=>Number(item.id)===Number(id));
   }
 
   function renderFortune(record) {
-    const item = findFortune(record.fortune_id);
-    if (!item) {
-      setStatus(tr("fortuneError"), "error");
+    const item=findFortune(record.fortune_id);
+    if(!item){setStatus(tr("fortuneError"),"error");return;}
+    fortuneRecord=record;
+    fortuneTextEl.textContent=item[locale]||item.fa;
+    resultYearEl.textContent=tr("year")+record.yalda_year;
+    resultEl.hidden=false;
+    book.classList.remove("is-opening");
+    book.classList.add("is-open");
+    book.disabled=true;
+    tapButton.disabled=true;
+    tapButton.hidden=true;
+    setStatus(record.already_claimed?tr("already"):tr("saved"),"success");
+  }
+
+  function updateAvailability() {
+    const state=yaldaAccessState();
+    isOpen=state.open;
+    updateYearLabels(state.year);
+    countdownEl.hidden=true;
+    if(!isOpen){
+      fortuneRecord=null;
+      resultEl.hidden=true;
+      book.classList.remove("is-open","is-opening");
+      book.disabled=true;
+      tapButton.hidden=false;
+      tapButton.disabled=true;
+      tapButton.textContent=tr("wait");
+      setStatus(tr("wait"));
       return;
     }
-    fortuneRecord = record;
-    fortuneTextEl.textContent = item[locale] || item.fa;
-    resultYearEl.textContent = tr("year") + record.yalda_year;
-    resultEl.hidden = false;
-    book.classList.add("is-open");
-    book.disabled = true;
-    tapButton.disabled = true;
-    tapButton.hidden = true;
-    dots.forEach((dot) => dot.classList.add("on"));
-    updateStatus();
+    const saved=readSavedFortune(state.year);
+    if(saved){renderFortune(saved);return;}
+    fortuneRecord=null;
+    resultEl.hidden=true;
+    book.classList.remove("is-open","is-opening");
+    tapButton.hidden=false;
+    tapButton.disabled=!storageAvailable||!fortunes.length;
+    book.disabled=!storageAvailable||!fortunes.length;
+    if(!storageAvailable){tapButton.textContent=tr("wait");setStatus(tr("noStorage"),"error");return;}
+    tapButton.textContent=tr("tapReady");
+    setStatus(tr("openNow"));
   }
 
-  function getSupabaseClient() {
-    const config = window.FRIENDQUIZ_REVIEW_CONFIG || {};
-    if (!window.supabase || typeof window.supabase.createClient !== "function") return null;
-    if (!config.supabaseUrl || !config.supabaseAnonKey) return null;
-    return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
-      auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:true }
-    });
-  }
-
-  async function refreshState() {
-    const [fortuneResponse, sessionResponse] = await Promise.all([
-      fetch(new URL("./fortunes.json", window.location.href), { cache:"no-store" }),
-      supabase.auth.getSession()
-    ]);
-    if (!fortuneResponse.ok) throw new Error("fortunes.json request failed");
-    const data = await fortuneResponse.json();
-    if (!Array.isArray(data) || data.length !== 50) throw new Error("Fortune library must contain 50 items");
-    fortunes = data;
-    activeUser = sessionResponse && sessionResponse.data && sessionResponse.data.session
-      ? sessionResponse.data.session.user : null;
-
-    const response = await supabase.rpc("friendquiz_get_yalda_fortune", {
-      p_guest_token: guestToken
-    });
-    if (response.error) {
-      console.error("FriendQuiz Yalda state:", response.error);
-      const message = String(response.error.message || "");
-      if (/function.*not found|schema cache|does not exist/i.test(message)) {
-        throw new Error("SETUP_REQUIRED");
-      }
-      throw response.error;
-    }
-    const state = response.data || {};
-    nextOpenAt = state.next_open_at || null;
-    isOpen = state.is_open === true;
-    serviceReady = true;
-    updateYearLabels();
-    if (state.status === "claimed" && state.fortune_id) {
-      renderFortune(state);
-    } else {
-      resultEl.hidden = true;
-      tapButton.hidden = false;
-      tapButton.disabled = !isOpen;
-      book.disabled = !isOpen;
-      updateStatus();
-    }
-  }
-
-  async function claimFortune() {
-    if (busy || !isOpen || fortuneRecord) return;
-    busy = true;
-    tapButton.disabled = true;
-    book.disabled = true;
-    setStatus(tr("saving"));
-    tapButton.textContent = tr("saving");
-
+  async function loadFortunes() {
     try {
-      const response = await supabase.rpc("friendquiz_claim_yalda_fortune", {
-        p_guest_token: guestToken,
-        p_locale: locale
-      });
-      if (response.error) {
-        console.error("FriendQuiz Yalda claim:", response.error);
-        const message = String(response.error.message || "");
-        if (/function.*not found|schema cache|does not exist/i.test(message)) {
-          throw new Error("SETUP_REQUIRED");
-        }
-        throw response.error;
-      }
-      const record = response.data || {};
-      if (record.status === "closed") {
-        isOpen = false;
-        nextOpenAt = record.next_open_at || nextOpenAt;
-        taps = 0;
-        dots.forEach((dot) => dot.classList.remove("on"));
-        book.classList.remove("is-open");
-        busy = false;
-        updateStatus();
-        return;
-      }
-      if (!record.fortune_id) throw new Error("The server did not return a fortune");
-      record.already_claimed = record.already_claimed === true;
-      renderFortune(record);
-    } catch (error) {
-      console.error("FriendQuiz Yalda:", error);
-      setStatus(error && error.message === "SETUP_REQUIRED" ? tr("setup") : tr("error"), "error");
-      tapButton.disabled = !isOpen;
-      book.disabled = !isOpen;
-      tapButton.textContent = tr("tapReady");
-    } finally {
-      busy = false;
+      const response=await fetch(new URL("./fortunes.json",window.location.href),{cache:"no-store"});
+      if(!response.ok)throw new Error("Fortune list request failed: "+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data)||data.length!==50)throw new Error("Fortune list must contain exactly 50 items");
+      fortunes=data;
+      updateAvailability();
+    } catch(error) {
+      console.error("FriendQuiz Yalda fortune list:",error);
+      setStatus(tr("fortuneError"),"error");
+      tapButton.disabled=true;
+      book.disabled=true;
     }
+  }
+
+  function claimFortune() {
+    const state=yaldaAccessState();
+    if(!state.open){busy=false;updateAvailability();return;}
+    const saved=readSavedFortune(state.year);
+    if(saved){busy=false;renderFortune(saved);return;}
+    if(!storageAvailable||fortunes.length!==50){busy=false;setStatus(tr("noStorage"),"error");updateAvailability();return;}
+    const selected=fortunes[Math.floor(Math.random()*fortunes.length)];
+    const record={yalda_year:state.year,fortune_id:Number(selected.id),claimed_at:new Date().toISOString()};
+    try { localStorage.setItem(fortuneStorageKey(state.year),JSON.stringify(record)); }
+    catch(_){storageAvailable=false;busy=false;setStatus(tr("noStorage"),"error");updateAvailability();return;}
+    busy=false;
+    renderFortune({...record,already_claimed:false});
   }
 
   function tapBook() {
-    if (!isOpen || busy || fortuneRecord || !serviceReady) return;
-    taps = Math.min(3, taps + 1);
-    dots.forEach((dot, index) => dot.classList.toggle("on", index < taps));
-    if (taps < 3) {
-      tapButton.textContent = tr("tapCount")(3 - taps);
-      return;
-    }
-    book.classList.add("is-open");
-    tapButton.disabled = true;
-    book.disabled = true;
-    window.setTimeout(claimFortune, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 20 : 880);
+    if(!isOpen||busy||fortuneRecord||!storageAvailable||fortunes.length!==50)return;
+    busy=true;
+    tapButton.disabled=true;
+    book.disabled=true;
+    book.classList.add("is-opening");
+    setStatus(tr("saving"));
+    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(claimFortune,reduced?20:620);
+  }
+
+  function applyLocale(next) {
+    locale=LANGS.includes(next)?next:"fa";
+    const rtl=locale==="fa";
+    root.dataset.lang=locale;
+    document.documentElement.lang=locale;
+    document.documentElement.dir=rtl?"rtl":"ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el)=>{
+      const value=COPY[locale][el.dataset.i18n];
+      if(typeof value==="string")el.textContent=value;
+    });
+    document.title=tr("title")+" | FriendQuiz";
+    const description=document.querySelector('meta[name="description"]');
+    if(description)description.content=tr("subtitle");
+    languageSelect.value=locale;
+    try{localStorage.setItem("friendQuizLang",locale);}catch(_){}
+    updateYearLabels();
+    if(fortuneRecord)renderFortune(fortuneRecord);
+    else if(fortunes.length)updateAvailability();
   }
 
   function fortuneMessage() {
@@ -548,29 +453,20 @@
   downloadButton.addEventListener("click", downloadCard);
   shareButton.addEventListener("click", shareFortune);
 
+
   initTheme();
   applyLocale(locale);
-  guestToken = guestIdentity();
-
-  if (!guestToken) {
-    setStatus(tr("noStorage"), "error");
-    tapButton.disabled = true;
-    book.disabled = true;
-  } else {
-    try {
-      supabase = getSupabaseClient();
-      if (!supabase) throw new Error("Supabase client or public configuration unavailable");
-      refreshState().catch((error) => {
-        console.error("FriendQuiz Yalda initialization:", error);
-        setStatus(error && error.message === "SETUP_REQUIRED" ? tr("setup") : tr("error"), "error");
-        tapButton.disabled = true; book.disabled = true;
-      });
-    } catch (error) {
-      console.error("FriendQuiz Yalda configuration:", error);
-      setStatus(tr("error"), "error");
-      tapButton.disabled = true; book.disabled = true;
-    }
+  try {
+    const probe="fq-yalda-storage-check";
+    localStorage.setItem(probe,"1");
+    localStorage.removeItem(probe);
+  } catch (_) {
+    storageAvailable=false;
   }
+  loadFortunes();
+  window.setInterval(() => {
+    const next=yaldaAccessState();
+    if(next.open!==isOpen)updateAvailability();
+  },15000);
 
-  window.setInterval(updateCountdown, 1000);
 })();
