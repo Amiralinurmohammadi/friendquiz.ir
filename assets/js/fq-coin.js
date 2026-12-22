@@ -445,7 +445,7 @@
   balance = readBalance();
   const savedLanguage = safeGet(LANG_KEY);
   const routeLanguage = /^\/(en|de|es)\//.exec(window.location.pathname);
-  applyLanguage(routeLanguage ? routeLanguage[1] : (savedLanguage || "fa"), false);
+  applyLanguage(routeLanguage ? routeLanguage[1] : "fa", false);
   applyTheme(safeGet(THEME_KEY) || "light", false);
   refreshLeaderboard();
   initSupabase();
