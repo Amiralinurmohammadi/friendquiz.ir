@@ -22,9 +22,9 @@
   {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "کوین دوستی | FriendQuiz",
+  "name": "Friend Coin | FriendQuiz",
   "url": "https://friendquiz.ir/en/games/friend-coin/",
-  "description": "بازی رایگان کوین دوستی FriendQuiz؛ سکه‌های مجازی جمع کن و در رتبه‌بندی جهانی رقابت کن. این امتیاز ارزش مالی یا نقدی ندارد.",
+  "description": "بازی رایگان Friend Coin FriendQuiz؛ سکه‌های مجازی جمع کن و در رتبه‌بندی جهانی رقابت کن. این امتیاز ارزش مالی یا نقدی ندارد.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Any",
   "browserRequirements": "JavaScript enabled",
@@ -99,58 +99,58 @@
 <body>
   <div class="page-shell">
     <header class="topbar">
-      <a class="back-link" href="/en/#special-games" data-i18n="back" data-i18n-aria="back">بازگشت به بازی‌های مخصوص</a>
+      <a class="back-link" href="/en/#special-games" data-i18n="back" data-i18n-aria="back">Back to special games</a>
       <div class="top-actions">
-        <label class="sr-only" for="language" data-i18n="language">زبان</label>
-        <select id="language" class="language-select" aria-label="زبان" data-i18n-aria="language">
+        <label class="sr-only" for="language" data-i18n="language">Language</label>
+        <select id="language" class="language-select" aria-label="Language" data-i18n-aria="language">
           <option value="fa">فارسی</option>
           <option value="en">English</option>
           <option value="de">Deutsch</option>
           <option value="es">Español</option>
         </select>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="تغییر پوسته" data-i18n-aria="theme">☾</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode" data-i18n-aria="theme">☾</button>
       </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="coinTitle">
         <span class="eyebrow">FRIENDQUIZ ARCADE</span>
-        <h1 id="coinTitle" data-i18n="title">کوین دوستی</h1>
-        <p data-i18n="intro">روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن.</p>
+        <h1 id="coinTitle" data-i18n="title">Friend Coin</h1>
+        <p data-i18n="intro">Tap the coin to collect one virtual FQ Coin. Sign in to compete on the global leaderboard.</p>
       </section>
 
-      <section class="game-panel" aria-label="بازی کوین دوستی" data-i18n-aria="gameLabel">
+      <section class="game-panel" aria-label="بازی Friend Coin" data-i18n-aria="gameLabel">
         <div class="balance-card">
-          <span class="balance-label" data-i18n="balanceLabel">موجودی تو</span>
+          <span class="balance-label" data-i18n="balanceLabel">Your balance</span>
           <output id="balance" class="balance-value" aria-live="polite">0</output>
           <span class="balance-unit">FQ COIN</span>
         </div>
 
         <div id="coinStage" class="coin-stage">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="coinButton" class="coin-button" type="button" aria-label="برای دریافت یک کوین لمس کن" data-i18n-aria="tapLabel">
+          <button id="coinButton" class="coin-button" type="button" aria-label="Tap the coin to receive exactly one FQ Coin" data-i18n-aria="tapLabel">
             <span class="coin-shell" aria-hidden="true">
               <span class="coin-face"><span class="coin-monogram">FQ</span><span class="coin-caption">FRIEND COIN</span></span>
             </span>
           </button>
-          <span class="tap-hint" data-i18n="tapHint">برای دریافت کوین، سکه را لمس کن</span>
+          <span class="tap-hint" data-i18n="tapHint">Tap the coin to collect a coin</span>
         </div>
 
         <div class="milestone-card">
           <div class="milestone-top">
-            <span data-i18n="nextMilestone">هدف بعدی</span>
+            <span data-i18n="nextMilestone">Next milestone</span>
             <strong id="nextTarget">100</strong>
           </div>
-          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا هدف بعدی" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا Next milestone" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="progressFill" class="progress-fill"></div>
           </div>
-          <p id="milestoneNote" class="milestone-note">تا هدف بعدی ۱۰۰ کوین مانده است.</p>
+          <p id="milestoneNote" class="milestone-note">تا Next milestone ۱۰۰ کوین مانده است.</p>
         </div>
-        <p id="storageNote" class="storage-note" role="status">حالت مهمان: سکه‌ها فقط روی همین دستگاه ذخیره می‌شوند و در رتبه‌بندی حساب نمی‌شوند.</p>
+        <p id="storageNote" class="storage-note" role="status">Guest mode: these coins are saved only on this device and do not count toward rankings.</p>
 
         <aside class="virtual-note">
-          <strong data-i18n="virtualHeading">امتیاز مجازی داخل بازی</strong>
-          <span data-i18n="virtualDescription">FQ Coin فقط امتیاز سرگرمی در FriendQuiz است؛ ارز دیجیتال، پول قابل برداشت یا دارایی مالی نیست و ارزش نقدی ندارد.</span>
+          <strong data-i18n="virtualHeading">In-game virtual points</strong>
+          <span data-i18n="virtualDescription">FQ Coin is only a fun score inside FriendQuiz. It is not cryptocurrency, cash, a withdrawable balance or a financial asset, and has no cash value.</span>
         </aside>
       </section>
 
@@ -158,25 +158,25 @@
         <header class="leaderboard-heading">
           <div class="leaderboard-title-wrap">
             <span class="leaderboard-kicker">🏆 FRIENDQUIZ ARCADE</span>
-            <h2 id="leaderboardTitle" data-i18n="rankTitle">جدول برترین‌های FQ</h2>
-            <p data-i18n="rankSubtitle">۱۰ جمع‌آورندهٔ برتر سکه در FriendQuiz</p>
+            <h2 id="leaderboardTitle" data-i18n="rankTitle">FQ Leaderboard</h2>
+            <p data-i18n="rankSubtitle">The top 10 FQ Coin collectors on FriendQuiz</p>
           </div>
-          <button id="leaderboardRefresh" class="leaderboard-refresh" type="button" data-i18n="rankRefresh">به‌روزرسانی</button>
+          <button id="leaderboardRefresh" class="leaderboard-refresh" type="button" data-i18n="rankRefresh">Refresh</button>
         </header>
         <p id="leaderboardStatus" class="leaderboard-status" role="status" aria-live="polite"></p>
         <ol id="leaderboardList" class="leaderboard-list" aria-label="FQ Coin top players"></ol>
-        <a id="leaderboardLogin" class="leaderboard-login" href="/?profile=1" data-i18n="signInToRank">ورود و ثبت‌نام برای شرکت در رتبه‌بندی</a>
-        <p class="leaderboard-note" data-i18n="rankPublicNote">نام نمایشی حساب در جدول عمومی دیده می‌شود؛ از نام مستعار استفاده کن، نه نام واقعی یا اطلاعات شخصی.</p>
-        <p class="leaderboard-note" data-i18n="rankGuestNote">برای ثبت سکه در جدول جهانی، وارد حساب کاربری شو. سکه‌های حالت مهمان به رتبه‌بندی منتقل نمی‌شوند.</p>
+        <a id="leaderboardLogin" class="leaderboard-login" href="/?profile=1" data-i18n="signInToRank">Log in or sign up to join the rankings</a>
+        <p class="leaderboard-note" data-i18n="rankPublicNote">Your account display name appears on the public leaderboard. Use a nickname, not your real name or personal information.</p>
+        <p class="leaderboard-note" data-i18n="rankGuestNote">Sign in to count coins on the global leaderboard. Guest coins are not transferred to rankings.</p>
       </section>
 
       <section class="how-card" aria-labelledby="howTitle">
-        <h2 id="howTitle" data-i18n="howTitle">چطور بازی کنیم؟</h2>
-        <p data-i18n="howDescription">هر بار که روی سکه کلیک یا لمس کنی، دقیقاً یک کوین به موجودی اضافه می‌شود. برای جمع‌آوری بیشتر، دوباره سکه را بزن.</p>
+        <h2 id="howTitle" data-i18n="howTitle">How to play</h2>
+        <p data-i18n="howDescription">Each tap adds exactly one coin. Sign in to compete on the shared leaderboard.</p>
       </section>
     </main>
 
-    <footer class="page-footer"><a href="/en/#special-games" data-i18n="footerBack">بازگشت به همه بازی‌های FriendQuiz</a></footer>
+    <footer class="page-footer"><a href="/en/#special-games" data-i18n="footerBack">Back to all FriendQuiz games</a></footer>
   </div>
 
   <script src="/reviews-config.js"></script>
