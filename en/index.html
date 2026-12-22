@@ -63,7 +63,7 @@
 {"@context":"https://schema.org","@type":"WebPage","name":"فرند کوییز | آزمون شناخت دوستان و مدرک دوستی","url":"https://friendquiz.ir/en/","description":"Take the free FriendQuiz to see how well you know your friends, get a shareable friendship award and try fun friendship games.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"FriendQuiz","url":"https://friendquiz.ir/"}}
 </script>
 
-<link rel="apple-touch-icon" href="/en/assets/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E" />
 <style>
 :root{--pink:#ff4f91;--pink-dark:#d92f70;--pink-soft:#ffe0ec;--bg:#fff3f8;--card:#fff;--text:#321b28;--muted:#755467;--green:#18a957;--green-soft:#dcf8e8;--red:#e53935;--red-soft:#ffe1e1;--border:#f2cddd;--shadow:0 18px 55px rgba(180,35,95,.15);--radius:24px}
@@ -814,9 +814,9 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 }
 
 </style>
-  <link rel="stylesheet" href="/en/assets/css/daily-activities.css">
-  <link rel="stylesheet" href="/en/assets/css/profile.css?v=2">
-  <link rel="stylesheet" href="/en/assets/css/quiz-mode.css?v=1">
+  <link rel="stylesheet" href="/assets/css/daily-activities.css">
+  <link rel="stylesheet" href="/assets/css/profile.css?v=2">
+  <link rel="stylesheet" href="/assets/css/quiz-mode.css?v=1">
 </head>
 
 <body>
@@ -846,7 +846,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <a class="primary-nav-link" href="#special-games"><span class="nav-icon" aria-hidden="true">🎮</span><span data-i18n="navGames">بازی‌های مخصوص</span></a>
     <a class="primary-nav-link" href="/en/university/"><span class="nav-icon" aria-hidden="true">📖</span><span data-i18n="navUniversity">دانشگاه FriendQuiz</span></a>
       <a class="primary-nav-link" href="/en/about/" data-about-nav><span class="nav-icon" aria-hidden="true">ⓘ</span><span data-i18n="navAbout">درباره FriendQuiz</span></a>
-    <a class="primary-nav-link" href="/en/fortune/"><span class="nav-icon" aria-hidden="true">✦</span><span data-i18n="navFortune">فال دوستی</span></a>
+    <a class="primary-nav-link" href="/fortune/?lang=en"><span class="nav-icon" aria-hidden="true">✦</span><span data-i18n="navFortune">فال دوستی</span></a>
     <a class="primary-nav-link" href="#friendship-certificates"><span class="nav-icon" aria-hidden="true">🏅</span><span data-i18n="navCertificates">مدارک دوستی</span></a>
     <button id="profileBtn" class="nav-profile" type="button" aria-haspopup="dialog" aria-controls="fqProfileModal">
       <span class="profile-avatar" aria-hidden="true">👤</span>
@@ -2643,6 +2643,30 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // Static texts / متن‌های ثابت / Feste Texte
   // ------------------------------------------------------------------
 
+  function updateLocalizedInternalLinks() {
+    const lang = state.lang;
+    document.querySelectorAll("a[href]").forEach((anchor) => {
+      const raw = anchor.getAttribute("href");
+      if (!raw || raw.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      let url;
+      try { url = new URL(raw, window.location.origin); } catch (_) { return; }
+      if (url.origin !== window.location.origin) return;
+      let path = url.pathname.replace(/^\/(?:en|de|es)(?=\/)/, "");
+      if (path.startsWith("/assets/") || path.startsWith("/supabase/")) return;
+      if (path === "/fortune/") {
+        anchor.setAttribute("href", "/fortune/?lang=" + lang);
+        return;
+      }
+      let localized = null;
+      if (path === "/") localized = lang === "fa" ? "/" : "/" + lang + "/";
+      else if (path === "/about/") localized = lang === "fa" ? "/about/" : "/" + lang + "/about/";
+      else if (path === "/university/" || path.startsWith("/university/articles/")) localized = lang === "fa" ? path : "/" + lang + path;
+      else if (path === "/games/friend-coin/") localized = lang === "fa" ? path : "/" + lang + path;
+      else if (path === "/custom-quiz/") localized = lang === "fa" ? path : "/" + lang + path;
+      if (localized) anchor.setAttribute("href", localized + url.search + url.hash);
+    });
+  }
+
   function renderTexts() {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
@@ -2690,6 +2714,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     updateReviewRatingUI();
     renderReviewList(reviewState.items);
 
+    updateLocalizedInternalLinks();
     updateTimerUI();
     if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
     // Rebuild the open screen in the new language (answers are kept)
@@ -2749,8 +2774,13 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   function setLang(code, alsoClose) {
     code = LANGS.includes(code) ? code : "fa";
     const quizSuffix = IS_QUIZ_PAGE ? "?mode=quiz" : "";
-    if (code === "es" && !window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, "es"); window.location.href = "/es/" + quizSuffix; return; }
-    if (code !== "es" && window.location.pathname.startsWith("/es/")) { store.set(LANG_KEY, code); window.location.href = "/" + quizSuffix; return; }
+    const currentRoute = /^\/(en|de|es)\//.exec(window.location.pathname);
+    const isRootRoute = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    if ((currentRoute && currentRoute[1] !== code) || (isRootRoute && code !== "fa")) {
+      store.set(LANG_KEY, code);
+      window.location.href = (code === "fa" ? "/" : "/" + code + "/") + quizSuffix;
+      return;
+    }
     state.lang = code;
     store.set(LANG_KEY, state.lang);
     renderTexts();
@@ -2763,7 +2793,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   $("startBtn").addEventListener("click", () => {
-    const quizPath = window.location.pathname.startsWith("/es/") ? "/es/" : "/";
+    const quizPath = state.lang === "fa" ? "/" : "/" + state.lang + "/";
     window.location.assign(quizPath + "?mode=quiz");
   });
 
