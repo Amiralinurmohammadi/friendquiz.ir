@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ff4f91">
-<meta name="description" content="فال دوستی شب یلدا در FriendQuiz؛ هر سال یک پیام مثبت و اختصاصی برای دوستی‌های بهتر.">
+<meta name="description" content="۵۰ فال مثبت دوستی در FriendQuiz؛ فقط در شب یلدا، هر نفر یک بار می‌تواند فال بگیرد.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://friendquiz.ir/fortune/">
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/fortune/">
@@ -48,7 +48,7 @@
       <span class="fq-season" data-i18n="season">ویژه شب یلدا</span>
     </div>
     <h2 id="fq-panel-title" class="fq-panel-title" data-i18n="panelTitle">کتاب فال دوستی</h2>
-    <p class="fq-instruction" data-i18n="instruction">برای دریافت فال، در زمان فعال بودن برنامه سه بار روی کتاب بزن.</p>
+    <p class="fq-instruction" data-i18n="instruction">در شب یلدا، از ساعت ۱۶ تا ۸ صبح به وقت تهران، فقط یک بار روی کتاب یا دکمه زیر بزن.</p>
 
     <div class="fq-book-stage">
       <button class="fq-book" id="fq-book" type="button" aria-label="کتاب فال دوستی">
@@ -66,11 +66,8 @@
       <span class="fq-book-shadow" aria-hidden="true"></span>
     </div>
 
-    <div class="fq-tap-progress" aria-label="Tap progress">
-      <span class="fq-tap-dot"></span><span class="fq-tap-dot"></span><span class="fq-tap-dot"></span>
-    </div>
-    <button class="fq-primary fq-tap" id="fq-tap" type="button" disabled data-i18n="loading">در حال بررسی زمان یلدا…</button>
-    <p id="fq-status" class="fq-status" role="status" aria-live="polite" data-i18n="loadingStatus">اتصال به سامانه فال یلدا…</p>
+    <button class="fq-primary fq-tap" id="fq-tap" type="button" disabled data-i18n="tapReady">گرفتن فال دوستی</button>
+    <p id="fq-status" class="fq-status" role="status" aria-live="polite" data-i18n="loadingStatus">فال فقط در شب یلدا از ساعت ۱۶ تا ۸ صبح به وقت تهران فعال است.</p>
     <p id="fq-countdown" class="fq-countdown" hidden></p>
 
     <article id="fq-result" class="fq-result" hidden aria-live="polite">
@@ -91,8 +88,8 @@
     </article>
 
     <div class="fq-divider"></div>
-    <p class="fq-footnote" data-i18n="annualRule">هر شناسه فقط یک فال در هر سال یلدایی دریافت می‌کند. پس از ثبت، همان فال با بارگذاری دوباره صفحه نمایش داده می‌شود.</p>
-    <p class="fq-guest-note" data-i18n="guestNote">در نسخه فعلی، محدودیت مهمان به شناسه همین مرورگر وابسته است؛ پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر می‌تواند شناسه مهمان را عوض کند.</p>
+    <p class="fq-footnote" data-i18n="annualRule">هر نفر در هر شب یلدا فقط یک فال می‌گیرد. فال روی همین مرورگر ذخیره می‌شود و با بارگذاری دوباره صفحه تغییر نمی‌کند.</p>
+    <p class="fq-guest-note" data-i18n="guestNote">این بخش بدون حساب کاربری، پایگاه داده یا اتصال به Supabase کار می‌کند. محدودیت یک‌بار با حافظه همین مرورگر اعمال می‌شود؛ پاک‌کردن داده‌ها یا استفاده از دستگاه دیگر می‌تواند آن را دور بزند.</p>
   </section>
 
   <footer class="fq-footer">
@@ -101,8 +98,6 @@
   </footer>
 </main>
 
-<script src="/reviews-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./fortune.js" defer></script>
 </body>
 </html>
