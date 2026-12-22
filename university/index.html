@@ -78,7 +78,7 @@ footer{margin-top:30px;text-align:center;color:var(--muted);font-size:11px}.sr{p
 <p data-copy="editorialIntro">راهنمایی را انتخاب کنید که با پرسش یا موقعیت شما مرتبط است. هر مقاله مستقل است و می‌توانید نکته‌های آن را با شرایط و تجربه‌های خود هماهنگ کنید.</p>
 <ul><li data-copy="rule1">برای پیدا کردن موضوعی تازه برای گفت‌وگو، راهنمای ۳۰ سؤال شناخت دوست را بخوانید.</li><li data-copy="rule2">برای دورهمی و سرگرمی گروهی، از فهرست ۱۵ بازی دوستانه ایده بگیرید.</li><li data-copy="rule3">برای بهتر شنیدن و گفت‌وگو، تمرین‌های گوش‌دادن فعال را مرور کنید.</li><li data-copy="rule4">برای فکر کردن به کیفیت رابطه، نشانه‌های دوستی سالم و احترام به مرزها را بشناسید.</li></ul>
 </section>
-<nav class="links" data-copy-aria="internalNav" aria-label="پیوندهای داخلی"><a href="/" data-copy="home">رفتن به آزمون دوستی</a><a class="alt" href="/#special-games" data-copy="games">بازی‌های مخصوص FriendQuiz</a><a class="alt" href="/about/" data-copy="about">درباره FriendQuiz</a></nav>
+<nav class="links" data-copy-aria="internalNav" aria-label="پیوندهای داخلی"><a href="/" data-copy="home">رفتن به آزمون دوستی</a><a class="alt" href="/#special-games" data-copy="games">بازی‌های مخصوص FriendQuiz</a><a class="alt" id="aboutLanguageLink" href="/about/" data-copy="about">درباره FriendQuiz</a></nav>
 </main>
 <footer data-copy="footer">دانشگاه FriendQuiz · مطالب آموزشی برای ارتباط‌های بهتر و دوستی آگاهانه‌تر</footer>
 </div>
@@ -122,6 +122,7 @@ function safeGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function safeSet(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
 function applyLanguage(code,persist){
 lang=Object.prototype.hasOwnProperty.call(COPY,code)?code:"fa";
+const aboutLink=byId("aboutLanguageLink");if(aboutLink)aboutLink.href=({fa:"/about/",en:"/en/about/",de:"/de/about/"})[lang]||"/about/";
 document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";byId("language").value=lang;
 document.querySelectorAll("[data-copy]").forEach(node=>{node.textContent=t(node.dataset.copy);});
 document.querySelectorAll("[data-copy-aria]").forEach(node=>node.setAttribute("aria-label",t(node.dataset.copyAria)));
