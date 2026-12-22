@@ -128,7 +128,6 @@ lang=Object.prototype.hasOwnProperty.call(COPY,code)?code:"fa";
 const aboutLink=byId("aboutLanguageLink");if(aboutLink)aboutLink.href=({fa:"/about/",en:"/en/about/",de:"/de/about/"})[lang]||"/about/";
 const homeLink=document.querySelector(".back");if(homeLink)homeLink.href=lang==="fa"?"/":"/"+lang+"/";
 document.querySelectorAll('a[href^="/university/articles/"]').forEach(a=>{if(lang!=="fa")a.href="/"+lang+a.getAttribute("href");});
-const aboutLink=byId("aboutLanguageLink");if(aboutLink)aboutLink.href=({fa:"/about/",en:"/en/about/",de:"/de/about/"})[lang]||"/about/";
 document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";byId("language").value=lang;
 document.querySelectorAll("[data-copy]").forEach(node=>{node.textContent=t(node.dataset.copy);});
 document.querySelectorAll("[data-copy-aria]").forEach(node=>node.setAttribute("aria-label",t(node.dataset.copyAria)));
