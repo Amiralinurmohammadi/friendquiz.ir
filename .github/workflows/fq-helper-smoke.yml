@@ -1,0 +1,33 @@
+name: FQ Helper staging smoke test
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  staging-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check staging Edge Function health
+        run: |
+          node --input-type=module <<'JS'
+          const url = "https://vipafvppffcdrpooejbm.supabase.co/functions/v1/fq-helper";
+          const response = await fetch(url, {
+            method: "GET",
+            headers: { "Origin": "https://friendquiz.ir" },
+            signal: AbortSignal.timeout(15000)
+          });
+          if (!response.ok) {
+            throw new Error("FQ Helper health endpoint returned HTTP " + response.status);
+          }
+          const data = await response.json();
+          if (!data || !["ready", "not_ready"].includes(data.status)) {
+            throw new Error("Unexpected health response shape.");
+          }
+          console.log("Staging FQ Helper endpoint is reachable.");
+          console.log("AI secrets configured:", data.status === "ready" ? "yes" : "no");
+          JS
