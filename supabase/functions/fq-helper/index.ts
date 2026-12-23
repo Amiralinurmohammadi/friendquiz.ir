@@ -10,7 +10,7 @@ const RULES = [
 "Useful links: Home https://friendquiz.ir/ ; Friend Coin https://friendquiz.ir/games/friend-coin/ ; Friendship Fortune https://friendquiz.ir/fortune/ ; Custom Quiz info https://friendquiz.ir/custom-quiz/ ; About https://friendquiz.ir/about/ .",
 "Never claim to inspect private accounts, balances, payments, emails, or profiles. Never ask for passwords, verification codes, or payment-card details. Do not invent features or prices. Do not claim to change settings, add coins, or complete payments. If uncertain, say so and refer to the site administrator. Keep answers under 100 words where possible."
 ].join("\n");
-function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}}
+function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Vary":"Origin"}}
 function reply(body,status,origin){return new Response(JSON.stringify(body),{status,headers:{...cors(origin),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
 function secret(name){const raw=Deno.env.get(name);if(!raw)return"";try{return JSON.parse(raw).default||""}catch{return""}}
 function publicKey(){return secret("SUPABASE_PUBLISHABLE_KEYS")||Deno.env.get("SUPABASE_ANON_KEY")||""}
@@ -20,6 +20,10 @@ async function hash(s,key){const cryptoKey=await crypto.subtle.importKey("raw",n
 function answerText(x){if(typeof x.output_text==="string")return x.output_text.trim();return(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim()}
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin")||"";
+ if(req.method==="GET"){
+  const ready=!!(publicKey()&&serviceKey()&&Deno.env.get("SUPABASE_URL")&&Deno.env.get("OPENAI_API_KEY")&&(Deno.env.get("OPENAI_MODEL")||"").trim());
+  return reply({status:ready?"ready":"not_ready"},200,origin);
+ }
  if(req.method==="OPTIONS"){if(origin&&!ORIGINS.has(origin))return new Response(null,{status:403});return new Response(null,{status:204,headers:cors(origin)});}
  if(req.method!=="POST")return reply({error:"Method not allowed."},405,origin);
  if(origin&&!ORIGINS.has(origin))return reply({error:"Origin not allowed."},403,origin);
