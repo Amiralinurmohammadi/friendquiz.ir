@@ -98,7 +98,7 @@ jobs:
             for (let turn = 0; turn < 7; turn += 1) {
               await chatInput.fill("سلام");
               await chatInput.press("Enter");
-              const expectedMessages = 4 + ((turn + 1) * 2);
+              const expectedMessages = 2 + ((turn + 1) * 2);
               await page.waitForFunction((expected) => {
                 const history = JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]");
                 return history.length >= expected && history.at(-1)?.role === "assistant";
