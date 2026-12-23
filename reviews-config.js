@@ -13,5 +13,7 @@ window.FRIENDQUIZ_REVIEW_CONFIG = {
   supabaseUrl: "https://klmbahwnrrnraxftfkhk.supabase.co",
   supabaseAnonKey: "sb_publishable_JwrJ1RbRRXQWXof_bfEimA_QTGcR_HJ",
   // Show the widget; the client uses multilingual FAQ replies until server secrets are ready.
-  fqHelperEnabled: true
+  fqHelperEnabled: true,
+  // AI API requests stay off until the owner explicitly enables metered OpenAI usage.
+  fqHelperAiEnabled: false
 };
