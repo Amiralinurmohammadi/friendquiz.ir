@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b2d">
+<title>مار و پله جنگلی | FriendQuiz</title>
+<meta name="description" content="بازی مار و پله جنگلی FriendQuiz؛ با دوستان یا هوش مصنوعی بازی کن.">
+<link rel="canonical" href="https://friendquiz.ir/games/snakes-and-ladders/">
+<style>
+:root{color-scheme:dark;--forest:#153b2d;--deep:#0b241c;--gold:#e5c77e;--cream:#f5edda;--soft:#c6d3bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#476d42 0,transparent 42%),linear-gradient(145deg,#173e2d,#0b251d);color:var(--cream);font-family:Tahoma,"Segoe UI",sans-serif}
+button,select{font:inherit}
+.jungle{min-height:100vh;position:relative;overflow:hidden;isolation:isolate}
+.jungle:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;pointer-events:none;background:radial-gradient(ellipse 22% 9% at 0 0,#76905a 0 45%,transparent 75%),radial-gradient(ellipse 25% 10% at 100% 0,#587947 0 45%,transparent 75%)}
+.top,.wrap{width:min(1380px,calc(100% - 34px));margin:auto}
+.top{padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff1d5;text-decoration:none;font-weight:900}
+.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#e4d09a,#9a7547);color:#23422d;display:grid;place-items:center;font:bold 20px Georgia;box-shadow:inset 0 2px 3px #fff9,0 7px 16px #07180f}
+.brand small{display:block;color:#c2cfb6;font-size:9px;letter-spacing:1.5px;margin-top:3px}
+.back{border:1px solid #ffffff30;border-radius:30px;padding:10px 14px;color:#eee5d1;text-decoration:none;font-size:12px}
+.hero{text-align:center;padding:12px 0 22px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#dfc98e;font-weight:bold}
+.hero h1{font:clamp(34px,5vw,58px)/1.1 Georgia,serif;margin:12px 0;color:#fff4dc;text-shadow:0 5px 25px #06170f}
+.hero p{font-size:13px;color:#c6d3bd;line-height:1.9;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.board-card,.panel{border:1px solid #d9c68a55;background:linear-gradient(145deg,#315b3bdc,#112d22f2);box-shadow:0 22px 55px #06180f88;border-radius:22px}
+.board-card{padding:clamp(9px,2vw,20px)}
+.board-title{display:flex;justify-content:space-between;gap:10px;margin:0 3px 12px;font-size:12px}
+.board-title span{color:#c3d0b9;font-size:10px}
+.frame{position:relative;width:min(100%,720px);aspect-ratio:1;margin:auto;padding:9px;border-radius:15px;background:linear-gradient(145deg,#e8d29a,#785334 24%,#4b3827 78%,#d7bd7e);box-shadow:0 14px 30px #07170f,inset 0 2px 4px white}
+.board{position:absolute;inset:9px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));direction:ltr;border-radius:9px;overflow:hidden;background:#d9c798}
+.cell{position:relative;min-width:0;min-height:0;border:1px solid #6f58302c;background:linear-gradient(145deg,#eadbb4,#c8b27d);box-shadow:inset 1px 1px 2px #fff8,inset -2px -2px 3px #775a3024}
+.cell:nth-child(4n+1){background:linear-gradient(145deg,#d7c798,#b8a979)}
+.cell.start,.cell.goal{background:linear-gradient(145deg,#d2dda6,#839b61)}
+.num{position:absolute;top:3px;right:4px;font-size:clamp(6px,.85vw,11px);font-weight:900;color:#594a31;text-shadow:0 1px white}
+.cell.start .num,.cell.goal .num{color:#24452b}
+.overlay,.tokens{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);pointer-events:none}
+.overlay{z-index:4}.tokens{z-index:6}
+.token{position:absolute;width:clamp(13px,2vw,24px);height:clamp(17px,2.5vw,29px);border-radius:48% 48% 38% 38%;transform:translate(-50%,-70%);background:linear-gradient(110deg,var(--light),var(--c) 50%,var(--dark));box-shadow:2px 4px 5px #35251399,inset 2px 1px 2px #fff9,inset -2px -2px 3px #0005;transition:left .2s,top .2s}
+.token:before{content:"";position:absolute;width:62%;height:42%;left:19%;top:-25%;border-radius:50%;background:radial-gradient(circle at 35% 30%,white,var(--light) 18%,var(--c) 70%,var(--dark))}
+.p0{--c:#d45a43;--light:#ffb18c;--dark:#772a25}.p1{--c:#4e8bc1;--light:#b7e1ff;--dark:#21466f}.p2{--c:#d6b34d;--light:#fff0a3;--dark:#806022}.p3{--c:#8d68b8;--light:#dfc2ff;--dark:#49316f}
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{padding:16px}
+.panel h3{font-size:12px;color:#ead8a9;margin:0 0 12px}
+.turn{display:flex;align-items:center;gap:10px;background:#ffffff0d;border:1px solid #ffffff15;padding:11px;border-radius:13px}
+.avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#e8d39c,#9d7846);box-shadow:inset 0 2px 3px white;position:relative}
+.avatar:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#d7b568 50%,#78522e);top:9px;left:12px}
+.turn strong{font-size:12px}.turn small{display:block;color:#c2cfb7;font-size:10px;margin-top:4px}
+.dice-row{display:flex;align-items:center;gap:16px;margin:17px 0}
+.dice{width:62px;height:62px;border:0;border-radius:14px;background:linear-gradient(145deg,#fff8e9,#c9b999);box-shadow:0 8px 0 #806f52,0 12px 16px #06170f,inset 0 2px 4px white;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:10px;gap:2px;transform:rotate(-7deg);cursor:pointer}
+.dice:disabled{cursor:not-allowed;opacity:.75}.dice.rolling{animation:roll .55s ease}
+.dot{width:8px;height:8px;border-radius:50%;background:#35533a;align-self:center;justify-self:center}
+@keyframes roll{50%{transform:rotate(190deg) scale(.9)}100%{transform:rotate(353deg)}}
+.hint{font-size:11px;color:#c6d2bc;line-height:1.8}.hint b{display:block;color:#f3e7c9;font-size:13px}
+.action{width:100%;border:0;border-radius:12px;padding:12px;background:linear-gradient(145deg,#e7d293,#c49b57);color:#203b29;font-weight:900;font-size:12px;box-shadow:0 4px 0 #78552f;cursor:pointer}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#ffffff0d;color:#e8e2cf;border:1px solid #ffffff28;box-shadow:none}
+.players{display:grid;gap:7px}.player{display:flex;justify-content:space-between;align-items:center;padding:9px;border-radius:10px;background:#ffffff09;font-size:11px}
+.player.active{border:1px solid #d9ca8a88;background:#d6c77b18}
+.player em{width:9px;height:9px;border-radius:50%;display:inline-block;margin-inline-end:8px}
+.log{font-size:10px;line-height:1.9;color:#c8d2c1;max-height:110px;overflow:auto}
+.log p{margin:0;padding:3px 0;border-bottom:1px solid #ffffff10}
+.rules{font-size:10px;line-height:2.1;color:#c1cdb8;padding-inline-start:18px;margin:0}
+.footer{text-align:center;color:#a9b99e;font-size:10px;padding:18px 0 30px}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#04150edb;backdrop-filter:blur(10px)}
+.modal.hidden{display:none}
+.dialog{width:min(480px,100%);border:1px solid #ddc98b88;border-radius:24px;padding:27px;background:radial-gradient(ellipse at top,#426647,#173b2b 60%,#10291f);box-shadow:0 30px 90px #000a;text-align:center}
+.dialog h2{font:30px Georgia;margin:5px 0 10px;color:#fff1d3}
+.dialog p{font-size:12px;line-height:1.9;color:#c5d1bc}
+.field{text-align:start;margin:14px 0}.field label{display:block;font-size:11px;color:#e8d9b5;margin-bottom:7px}
+.field select{width:100%;padding:12px;border-radius:10px;background:#0d2b20;color:white;border:1px solid #ddc98b66}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{padding:12px;border-radius:11px;background:#ffffff0d;border:1px solid #ffffff30;color:white;font-size:11px;cursor:pointer}
+.mode.selected{border-color:#e6c87c;background:#d8bb7130}
+.win{font:34px Georgia;color:#f0d38a}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.panel:first-child{grid-column:1/-1}.frame{width:min(100%,660px)}}
+@media(max-width:540px){.top,.wrap{width:calc(100% - 20px)}.top{padding:13px 0}.hero{padding:10px 0 17px}.hero p{font-size:11px}.board-card{padding:8px;border-radius:16px}.frame{padding:6px}.board{inset:6px}.overlay,.tokens{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}.num{top:2px;right:2px;font-size:clamp(6px,1.6vw,9px)}.side{gap:8px}.panel{padding:12px;border-radius:14px}.dice{width:53px;height:53px;padding:8px}.dot{width:7px;height:7px}.action{padding:11px 7px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="jungle">
+<header class="top">
+<a class="brand" href="/"><span class="mark">FQ</span><span>FriendQuiz<small>PLAY • CONNECT • EXPLORE</small></span></a>
+<a class="back" href="/">بازگشت به فرندکوییز ←</a>
+</header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">A LITTLE ADVENTURE IN THE WILD</div><h1>Jungle Snakes &amp; Ladders</h1><p>تاس بنداز، از نردبان‌های چوبی بالا برو و مراقب مارهای جنگل باش.</p></section>
+<section class="layout">
+<div class="board-card"><div class="board-title"><b>مسیر ماجراجویی · ۱ تا ۱۰۰</b><span>اولین نفر در خانه ۱۰۰ برنده است</span></div><div class="frame"><div class="board" id="board" aria-label="صفحه بازی مار و پله"></div><svg class="overlay" id="decor" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tokens" id="tokens"></div></div></div>
+<aside class="side">
+<section class="panel"><h3>نوبت بازی</h3><div class="turn"><div class="avatar"></div><div><strong id="turnName">بازیکن ۱</strong><small id="turnPos">خانه ۱ · شروع ماجراجویی</small></div></div><div class="dice-row"><button class="dice" id="dice" type="button" aria-label="پرتاب تاس"></button><div class="hint"><b id="status">نوبت توست!</b><span id="hint">برای پرتاب تاس لمس کن</span></div></div><button class="action" id="roll" type="button">پرتاب تاس</button></section>
+<section class="panel"><h3>بازیکنان</h3><div class="players" id="players"></div></section>
+<section class="panel"><h3>گزارش مسیر</h3><div class="log" id="log" aria-live="polite"><p>ماجراجویی تازه‌ای در جنگل آغاز می‌شود.</p></div><button class="action secondary" id="new" type="button" style="margin-top:10px">شروع بازی جدید</button></section>
+<section class="panel"><h3>راهنمای بازی</h3><ul class="rules"><li>هر بازیکن به نوبت تاس می‌اندازد.</li><li>نردبان تو را به خانه بالاتر می‌برد.</li><li>مار تو را به خانه پایین‌تر می‌فرستد.</li><li>برای برد باید دقیقاً به خانه ۱۰۰ برسی.</li></ul><button class="action secondary" id="sound" type="button" style="margin-top:8px">صدا: روشن</button></section>
+</aside>
+</section>
+<div class="footer">ساخته‌شده برای لحظه‌های خوب کنار دوستان · FriendQuiz</div>
+</main>
+</div>
+<div class="modal" id="setup"><div class="dialog"><div class="eyebrow">FRIENDQUIZ ORIGINAL GAME</div><h2>به جنگل خوش اومدی</h2><p>بازیکن‌ها رو انتخاب کن و برای یک رقابت دوستانه آماده شو.</p><div class="field"><label for="count">تعداد بازیکنان</label><select id="count"><option value="2">۲ بازیکن</option><option value="3">۳ بازیکن</option><option value="4">۴ بازیکن</option></select></div><div class="field"><label>حالت بازی</label><div class="modes"><button class="mode selected" type="button" data-mode="local">دوستان کنار هم</button><button class="mode" type="button" data-mode="ai">بازی با هوش مصنوعی</button></div></div><button class="action" id="start" type="button">شروع ماجراجویی</button></div></div>
+<div class="modal hidden" id="winner"><div class="dialog"><div class="eyebrow">JUNGLE CHAMPION</div><div class="win" id="winnerName">برنده شدی!</div><p>از دل جنگل گذشتی و به مقصد رسیدی. چه ماجراجویی‌ای!</p><button class="action" id="again" type="button">یک دور دیگه</button><button class="action secondary" id="close" type="button" style="margin-top:10px">دیدن صفحه بازی</button></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),board=$('board'),svg=$('decor'),tokens=$('tokens');
+const colors=['#d45a43','#4e8bc1','#d6b34d','#8d68b8'];
+const names=['بازیکن ۱','بازیکن ۲','بازیکن ۳','بازیکن ۴'];
+const ladders=[[3,22],[8,30],[20,41],[28,55],[36,57],[51,72],[71,92],[80,99]];
+const snakes=[[17,7],[26,10],[43,18],[54,34],[64,60],[87,24],[95,75],[98,79]];
+let ps=[],turn=0,mode='local',busy=false,done=false,sound=true,ctx=null;
+const pos=n=>{const rowFromBottom=Math.floor((n-1)/10),colInRow=(n-1)%10;return{r:9-rowFromBottom,c:rowFromBottom%2===0?colInRow:9-colInRow}};
+const point=n=>{const p=pos(n);return{x:p.c*100+50,y:p.r*100+50}};
+function svgEl(tag,attrs,parent=svg){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));parent.append(node);return node}
+function drawBoard(){
+ board.innerHTML='';
+ for(let n=1;n<=100;n++){
+  const p=pos(n),cell=document.createElement('div');
+  cell.className='cell'+(n===1?' start':n===100?' goal':'');
+  cell.dataset.cell=String(n);cell.style.gridRow=String(p.r+1);cell.style.gridColumn=String(p.c+1);
+  const number=document.createElement('span');number.className='num';number.textContent=n.toLocaleString('fa-IR');cell.append(number);board.append(cell);
+ }
+ svg.innerHTML='';
+ ladders.forEach(([a,b])=>{
+  const p=point(a),q=point(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),ux=-dy/len*16,uy=dx/len*16,g=svgEl('g',{});
+  [-1,1].forEach(side=>{
+   svgEl('line',{x1:p.x+ux*side,y1:p.y+uy*side,x2:q.x+ux*side,y2:q.y+uy*side,stroke:'#704526','stroke-width':7,'stroke-linecap':'round'},g);
+   svgEl('line',{x1:p.x+ux*side-1,y1:p.y+uy*side-1,x2:q.x+ux*side-1,y2:q.y+uy*side-1,stroke:'#c28b51','stroke-width':2},g);
+  });
+  const steps=Math.max(4,Math.floor(len/40));
+  for(let i=1;i<steps;i++){const t=i/steps,x=p.x+dx*t,y=p.y+dy*t;svgEl('line',{x1:x+ux,y1:y+uy,x2:x-ux,y2:y-uy,stroke:'#b47d48','stroke-width':5,'stroke-linecap':'round'},g)}
+ });
+ snakes.forEach(([a,b],i)=>{
+  const p=point(a),q=point(b),mx=(p.x+q.x)/2+(i%2?35:-35),my=(p.y+q.y)/2+(i%2?-22:22);
+  const d='M'+p.x+' '+p.y+' C'+(p.x+(mx-p.x)*.7+25)+' '+(p.y+(my-p.y)*.4)+','+(mx+25)+' '+(my-25)+','+mx+' '+my+' S'+(q.x+(mx-q.x)*.5)+' '+(q.y+(my-q.y)*.5)+','+q.x+' '+q.y;
+  svgEl('path',{d,fill:'none',stroke:'#294e32','stroke-width':14,'stroke-linecap':'round','stroke-linejoin':'round'});
+  svgEl('path',{d,fill:'none',stroke:'#89a85e','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const head=svgEl('g',{transform:'translate('+p.x+' '+p.y+')'});
+  svgEl('ellipse',{cx:0,cy:0,rx:13,ry:10,fill:'#426f3b',stroke:'#203d28','stroke-width':2},head);
+  svgEl('circle',{cx:4,cy:-4,r:3,fill:'#f4e8c8'},head);svgEl('circle',{cx:5,cy:-4,r:1.4,fill:'#1d281e'},head);
+  svgEl('path',{d:'M11 3q7 4 10 -1',stroke:'#bd5d4b','stroke-width':2,fill:'none'},head);
+ });
+}
+function buildTokens(){
+ tokens.innerHTML='';
+ ps.forEach((player,i)=>{const token=document.createElement('i');token.className='token p'+i;token.id='token-'+i;tokens.append(token)});
+ placeTokens();
+}
+function placeTokens(){
+ ps.forEach((player,i)=>{
+  const token=$('token-'+i);if(!token)return;
+  const p=point(player.pos),offset=ps.length>1?(i-(ps.length-1)/2)*12:0;
+  token.style.left=((p.x+offset)/10)+'%';token.style.top=(p.y/10)+'%';
+ });
+}
+function update(){
+ $('turnName').textContent=ps[turn]?.name||'—';
+ $('turnPos').textContent='خانه '+(ps[turn]?.pos||1)+' · '+(ps[turn]?.pos===100?'به مقصد رسیدی!':'در مسیر جنگل');
+ $('players').innerHTML='';
+ ps.forEach((player,i)=>{
+  const row=document.createElement('div');row.className='player'+(i===turn&&!done?' active':'');
+  const label=document.createElement('span'),dot=document.createElement('em'),score=document.createElement('b');
+  dot.style.background=colors[i];label.append(dot,document.createTextNode(player.name+(player.ai?' · هوش مصنوعی':'')));
+  score.textContent='خانه '+player.pos;row.append(label,score);$('players').append(row);
+ });
+ $('roll').disabled=busy||done||(mode==='ai'&&ps[turn]?.ai);
+ $('dice').disabled=$('roll').disabled;
+}
+function addLog(message){const p=document.createElement('p');p.textContent=message;$('log').prepend(p)}
+function playTone(freq=400,duration=.1,type='sine'){
+ if(!sound)return;
+ try{ctx=ctx||(new(window.AudioContext||window.webkitAudioContext)());const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.05,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration)}catch(_){}
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function showDie(value){
+ $('dice').innerHTML='';
+ const patterns={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+ for(let i=0;i<9;i++){const dot=document.createElement('i');if(patterns[value].includes(i))dot.className='dot';$('dice').append(dot)}
+}
+function chooseWinner(player){
+ done=true;busy=false;update();$('winnerName').textContent=player.name+' برنده شد!';
+ $('winner').classList.remove('hidden');
+}
+async function takeTurn(isAI=false){
+ if(busy||done||(!isAI&&mode==='ai'&&ps[turn]?.ai))return;
+ busy=true;update();$('status').textContent='تاس در حال چرخش...';$('hint').textContent='ببینیم شانس با کیه';
+ $('dice').classList.add('rolling');
+ for(let i=0;i<8;i++){showDie(1+Math.floor(Math.random()*6));await wait(65)}
+ const rolled=1+Math.floor(Math.random()*6);showDie(rolled);$('dice').classList.remove('rolling');playTone(400+rolled*50,.15);
+ const player=ps[turn],target=player.pos+rolled;
+ $('status').textContent='عدد '+rolled;
+ if(target<=100){
+  for(let step=player.pos+1;step<=target;step++){player.pos=step;placeTokens();playTone(270+(step%5)*30,.04);await wait(75)}
+ }else{
+  addLog(player.name+' برای رسیدن به خانه ۱۰۰ به عدد دقیق نیاز دارد.');
+ }
+ const ladder=ladders.find(pair=>pair[0]===player.pos),snake=snakes.find(pair=>pair[0]===player.pos);
+ if(ladder){addLog(player.name+' نردبان چوبی پیدا کرد و به خانه '+ladder[1]+' رفت!');playTone(650,.18);await wait(220);player.pos=ladder[1];placeTokens();await wait(250)}
+ if(snake){addLog(player.name+' با مار روبه‌رو شد و به خانه '+snake[1]+' برگشت.');playTone(160,.25,'sawtooth');await wait(220);player.pos=snake[1];placeTokens();await wait(250)}
+ if(player.pos===100){chooseWinner(player);return}
+ turn=(turn+1)%ps.length;busy=false;update();
+ $('status').textContent='نوبت توست!';$('hint').textContent='برای پرتاب تاس لمس کن';
+ if(mode==='ai'&&ps[turn].ai)setTimeout(()=>takeTurn(true),700);
+}
+function startGame(){
+ const count=Number($('count').value);
+ ps=Array.from({length:count},(_,i)=>({name:names[i],pos:1,ai:mode==='ai'&&i===1}));
+ turn=0;busy=false;done=false;
+ $('log').innerHTML='<p>ماجراجویی تازه‌ای در جنگل آغاز شد.</p>';
+ showDie(1);buildTokens();update();
+ $('setup').classList.add('hidden');$('winner').classList.add('hidden');
+ $('status').textContent='نوبت توست!';$('hint').textContent='برای پرتاب تاس لمس کن';
+}
+document.querySelectorAll('.mode').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.mode').forEach(item=>item.classList.remove('selected'));
+ button.classList.add('selected');mode=button.dataset.mode;
+}));
+$('start').addEventListener('click',startGame);
+$('roll').addEventListener('click',()=>takeTurn(false));
+$('dice').addEventListener('click',()=>takeTurn(false));
+$('new').addEventListener('click',()=>$('setup').classList.remove('hidden'));
+$('again').addEventListener('click',startGame);
+$('close').addEventListener('click',()=>$('winner').classList.add('hidden'));
+$('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent='صدا: '+(sound?'روشن':'خاموش');if(sound)playTone(520)});
+drawBoard();showDie(1);startGame();$('setup').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
