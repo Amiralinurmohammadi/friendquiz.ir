@@ -114,7 +114,7 @@ end;
 $$;
 
 create or replace function public.get_fq_coin_leaderboard()
-returns table(position bigint, player_name text, total_coins bigint, is_you boolean)
+returns table("position" bigint, player_name text, total_coins bigint, is_you boolean)
 language sql
 stable
 security definer
