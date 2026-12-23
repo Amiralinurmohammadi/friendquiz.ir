@@ -1,6 +1,13 @@
 name: FQ Helper health checks
 
 on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/fq-helper/**"
+      - ".github/workflows/fq-helper-smoke.yml"
   pull_request:
     branches:
       - main
