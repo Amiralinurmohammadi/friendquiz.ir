@@ -123,6 +123,8 @@
   let accountUser = null;
   let serverReady = false;
   let coinRequestPending = false;
+  let authRequestVersion = 0;
+  let balanceRequestSequence = 0;
   let noteOverride = "";
 
   function safeGet(key) {
@@ -224,25 +226,39 @@
       setLeaderboardStatus(t("rankError"), "error");
       return;
     }
+    const requestVersion = authRequestVersion;
+    const requestUserId = accountUser ? accountUser.id : null;
     setLeaderboardStatus(t("rankLoading"), "loading");
     try {
       const { data, error } = await client.rpc("get_fq_coin_leaderboard");
       if (error) throw error;
+      if (requestVersion !== authRequestVersion ||
+          (accountUser ? accountUser.id : null) !== requestUserId) return;
       renderLeaderboard(data || []);
     } catch (error) {
       console.warn("FQ leaderboard could not be loaded:", error);
-      setLeaderboardStatus(t("rankError"), "error");
+      if (requestVersion === authRequestVersion &&
+          (accountUser ? accountUser.id : null) === requestUserId) {
+        setLeaderboardStatus(t("rankError"), "error");
+      }
     }
   }
 
-  async function loadAccountBalance() {
-    if (!client || !accountUser) return;
+  async function loadAccountBalance(requestVersion, userId) {
+    if (!client || !accountUser || accountUser.id !== userId) return;
+    const requestId = ++balanceRequestSequence;
+    const isCurrentRequest = () =>
+      requestVersion === authRequestVersion &&
+      requestId === balanceRequestSequence &&
+      accountUser && accountUser.id === userId;
+
     serverReady = false;
     noteOverride = "";
     updateBalance();
     try {
       const { data, error } = await client.rpc("get_my_fq_coin_balance");
       if (error) throw error;
+      if (!isCurrentRequest()) return;
       const value = Number(data);
       balance = Number.isSafeInteger(value) && value >= 0 ? value : 0;
       serverReady = true;
@@ -250,6 +266,7 @@
       updateBalance();
     } catch (error) {
       console.warn("FQ account balance could not be loaded:", error);
+      if (!isCurrentRequest()) return;
       noteOverride = t("serverError");
       updateBalance();
     }
@@ -259,12 +276,17 @@
     const nextUser = session && session.user ? session.user : null;
     const changed = (accountUser && accountUser.id) !== (nextUser && nextUser.id);
     accountUser = nextUser;
+    if (changed) {
+      authRequestVersion += 1;
+      // Never show the previous account's balance while the new account loads.
+      balance = nextUser ? 0 : readBalance();
+    }
     serverReady = false;
     noteOverride = "";
     $("leaderboardLogin").hidden = !!accountUser;
     updateBalance();
     if (accountUser) {
-      await loadAccountBalance();
+      await loadAccountBalance(authRequestVersion, accountUser.id);
     } else {
       balance = readBalance();
       updateBalance();
@@ -348,12 +370,19 @@
         updateBalance();
         return;
       }
+      const requestVersion = authRequestVersion;
+      const requestUserId = accountUser.id;
+      const isCurrentUser = () =>
+        requestVersion === authRequestVersion &&
+        accountUser && accountUser.id === requestUserId;
+
       coinRequestPending = true;
       noteOverride = t("coinSyncing");
       updateBalance();
       try {
         const { data, error } = await client.rpc("collect_fq_coin");
         if (error) throw error;
+        if (!isCurrentUser()) return;
         const result = Array.isArray(data) ? data[0] : data;
         if (!result) throw new Error("Empty coin response");
         const nextBalance = Number(result.total_coins);
@@ -368,7 +397,7 @@
         }
       } catch (error) {
         console.warn("FQ coin could not be collected:", error);
-        noteOverride = t("serverError");
+        if (isCurrentUser()) noteOverride = t("serverError");
       } finally {
         coinRequestPending = false;
         updateBalance();
