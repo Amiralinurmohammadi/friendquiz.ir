@@ -1,8 +1,11 @@
 /* FQ Helper — browser chat UI. History is kept only in local browser storage. */
 (() => {
 "use strict";
+const CONFIG=window.FRIENDQUIZ_REVIEW_CONFIG||{};
+// The widget stays disabled until the server function and its secrets are configured and tested.
+if(CONFIG.fqHelperEnabled !== true) return;
 if(window.__FQ_HELPER_INITIALIZED__)return;window.__FQ_HELPER_INITIALIZED__=true;
-const CONFIG=window.FRIENDQUIZ_REVIEW_CONFIG||{},HISTORY_KEY="fqHelperChatHistoryV1";
+const HISTORY_KEY="fqHelperChatHistoryV1";
 const C={
 fa:{launcher:"باز کردن FQ Helper",title:"FQ Helper",subtitle:"Your Friendly AI Assistant",status:"آماده راهنمایی",welcome:"سلام! 👋 من FQ Helper هستم. برای استفاده از امکانات FriendQuiz یا حل مشکلات سایت چه کمکی از دستم برمیاد؟",suggestions:["چطور در FriendQuiz ثبت‌نام کنم؟","چطور FQ Coin بگیرم؟","آزمون دوستی چطور کار می‌کند؟","فال دوستی چیست؟","برای مشکل حسابم چه کار کنم؟"],placeholder:"پیامت را بنویس…",send:"ارسال پیام",clear:"پاک‌کردن گفت‌وگو",close:"بستن پنجره",privacy:"رمز عبور، کد تأیید یا اطلاعات پرداختت را اینجا نفرست.",confirm:"گفت‌وگو پاک شود؟",empty:"برای شروع یکی از سؤال‌ها را انتخاب کن یا پیام خودت را بنویس.",missing:"اتصال راهنمای هوشمند هنوز کامل راه‌اندازی نشده است. لطفاً بعداً دوباره امتحان کن.",error:"فعلاً نتوانستم پاسخ بگیرم. اتصال را بررسی کن و کمی بعد دوباره تلاش کن.",long:"پیامت طولانی است؛ لطفاً کوتاه‌تر بنویس.",limit:"تعداد پیام‌ها در مدت کوتاه زیاد شده است. یک دقیقه دیگر دوباره امتحان کن.",sending:"در حال نوشتن پاسخ…"},
 en:{launcher:"Open FQ Helper",title:"FQ Helper",subtitle:"Your Friendly AI Assistant",status:"Ready to help",welcome:"Hi! 👋 I'm FQ Helper. How can I help you use FriendQuiz or solve a website issue?",suggestions:["How do I sign up?","How do I earn FQ Coins?","How does the friendship quiz work?","What is Friendship Fortune?","I have an account issue."],placeholder:"Type your message…",send:"Send message",clear:"Clear conversation",close:"Close chat",privacy:"Never share your password, verification code, or payment details here.",confirm:"Clear this conversation?",empty:"Choose a question to get started, or type your own message.",missing:"The smart-help service has not been fully configured yet. Please try again later.",error:"I couldn't get a reply right now. Check your connection and try again.",long:"Your message is too long. Please shorten it.",limit:"Too many messages in a short time. Please try again in a minute.",sending:"Writing a reply…"},
