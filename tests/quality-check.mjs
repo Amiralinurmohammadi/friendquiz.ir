@@ -248,33 +248,33 @@ try {
   }
 
   // Site-wide SEO integrity: every indexable HTML page must have core metadata and appear in the sitemap.
-  const normalizeSeoUrl = (value) => String(value || "").replace(/\\/+$/, "");
-  const sitemapLocations = [...sitemap.matchAll(/<loc>(https:\\/\\/friendquiz\\.ir[^<]*)<\\/loc>/gi)]
+  const normalizeSeoUrl = (value) => String(value || "").replace(/\/+$/, "");
+  const sitemapLocations = [...sitemap.matchAll(/<loc>(https:\/\/friendquiz\.ir[^<]*)<\/loc>/gi)]
     .map((match) => match[1].trim());
   const sitemapSet = new Set(sitemapLocations.map(normalizeSeoUrl));
   if (sitemapSet.size !== sitemapLocations.length) errors.push("Sitemap contains duplicate URLs.");
-  if (!/Sitemap:\\s*https:\\/\\/friendquiz\\.ir\\/sitemap\\.xml/i.test(await readFile(path.join(root, "robots.txt"), "utf8"))) {
+  if (!/Sitemap:\s*https:\/\/friendquiz\.ir\/sitemap\.xml/i.test(await readFile(path.join(root, "robots.txt"), "utf8"))) {
     errors.push("robots.txt must declare the public sitemap URL.");
   }
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
     const page = rel(file);
-    const title = html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
-    const lang = html.match(/<html\\b[^>]*\\blang=["']([^"']+)["']/i)?.[1] || "";
-    const descriptionTag = html.match(/<meta\\b(?=[^>]*\\bname=["']description["'])[^>]*>/i)?.[0] || "";
-    const description = descriptionTag.match(/\\bcontent=["']([^"']*)["']/i)?.[1]?.trim() || "";
-    const canonicalTag = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
-    const canonical = canonicalTag.match(/\\bhref=["']([^"']+)["']/i)?.[1] || "";
-    const robotsTag = html.match(/<meta\\b(?=[^>]*\\bname=["']robots["'])[^>]*>/i)?.[0] || "";
-    const isNoindex = /\\bnoindex\\b/i.test(robotsTag);
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
+    const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
+    const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] || "";
+    const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i)?.[1]?.trim() || "";
+    const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
+    const canonical = canonicalTag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
+    const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
+    const isNoindex = /\bnoindex\b/i.test(robotsTag);
     if (!title) errors.push(page + ": missing or empty title.");
     if (!description) errors.push(page + ": missing or empty meta description.");
     if (!["fa", "en", "de", "es"].includes(lang)) errors.push(page + ": missing or unsupported html lang attribute.");
-    if (!canonical || !/^https:\\/\\/friendquiz\\.ir\\//i.test(canonical)) errors.push(page + ": missing or invalid FriendQuiz canonical URL.");
+    if (!canonical || !/^https:\/\/friendquiz\.ir\//i.test(canonical)) errors.push(page + ": missing or invalid FriendQuiz canonical URL.");
     else if (isNoindex && sitemapSet.has(normalizeSeoUrl(canonical))) errors.push(page + ": noindex page must not be listed in sitemap.xml.");
     else if (!isNoindex && !sitemapSet.has(normalizeSeoUrl(canonical))) errors.push(page + ": indexable page canonical is missing from sitemap.xml.");
-    for (const schemaMatch of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
-      if (!/type=["']application\\/ld\\+json["']/i.test(schemaMatch[1] || "")) continue;
+    for (const schemaMatch of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      if (!/type=["']application\/ld\+json["']/i.test(schemaMatch[1] || "")) continue;
       try { JSON.parse(schemaMatch[2]); }
       catch { errors.push(page + ": invalid JSON-LD structured data."); }
     }
