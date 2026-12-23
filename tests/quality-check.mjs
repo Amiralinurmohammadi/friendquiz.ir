@@ -152,6 +152,9 @@ try {
   // Public launch safety checks for the currently incomplete FQ Helper service.
   const reviewConfig = await readFile(path.join(root, "reviews-config.js"), "utf8");
   if (!/fqHelperEnabled:\s*true/.test(reviewConfig)) {
+  if (!/fqHelperAiEnabled:\\s*false/.test(reviewConfig)) {
+    errors.push("Metered AI calls must remain off until explicitly enabled by the owner.");
+  }
     errors.push("FQ Helper must be visible and provide a safe multilingual fallback.");
   }
   const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
@@ -165,6 +168,9 @@ try {
       !helperClient.includes("const de={") ||
       !helperClient.includes("const es={")) {
     errors.push("FQ Helper must retain its multilingual offline FAQ fallback.");
+  }
+  if (!helperClient.includes("if(CONFIG.fqHelperAiEnabled !== true)")) {
+    errors.push("FQ Helper must not call the paid AI API while the AI flag is disabled.");
   }
 
   // Verify that all home-page language descriptions match the four shipped locales.
