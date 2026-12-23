@@ -1,6 +1,12 @@
 name: FriendQuiz live FQ Helper browser test
 
 on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/fq-helper-browser-smoke.yml
   workflow_run:
     workflows:
       - pages build and deployment
