@@ -1,4 +1,4 @@
-name: FQ Helper staging smoke test
+name: FQ Helper health checks
 
 on:
   pull_request:
@@ -9,25 +9,30 @@ permissions:
   contents: read
 
 jobs:
-  staging-health:
+  edge-health:
     runs-on: ubuntu-latest
     steps:
-      - name: Check staging Edge Function health
+      - name: Check staging and production Edge Function health
         run: |
           node --input-type=module <<'JS'
-          const url = "https://vipafvppffcdrpooejbm.supabase.co/functions/v1/fq-helper";
-          const response = await fetch(url, {
-            method: "GET",
-            headers: { "Origin": "https://friendquiz.ir" },
-            signal: AbortSignal.timeout(15000)
-          });
-          if (!response.ok) {
-            throw new Error("FQ Helper health endpoint returned HTTP " + response.status);
+          const targets = [
+            ["staging", "https://vipafvppffcdrpooejbm.supabase.co/functions/v1/fq-helper"],
+            ["production", "https://klmbahwnrrnraxftfkhk.supabase.co/functions/v1/fq-helper"]
+          ];
+          for (const [name, url] of targets) {
+            const response = await fetch(url, {
+              method: "GET",
+              headers: { "Origin": "https://friendquiz.ir" },
+              signal: AbortSignal.timeout(15000)
+            });
+            if (!response.ok) {
+              throw new Error(name + " FQ Helper health endpoint returned HTTP " + response.status);
+            }
+            const data = await response.json();
+            if (!data || !["ready", "not_ready"].includes(data.status)) {
+              throw new Error(name + " returned an unexpected health response.");
+            }
+            console.log(name + " FQ Helper endpoint is reachable.");
+            console.log(name + " AI secrets configured:", data.status === "ready" ? "yes" : "no");
           }
-          const data = await response.json();
-          if (!data || !["ready", "not_ready"].includes(data.status)) {
-            throw new Error("Unexpected health response shape.");
-          }
-          console.log("Staging FQ Helper endpoint is reachable.");
-          console.log("AI secrets configured:", data.status === "ready" ? "yes" : "no");
           JS
