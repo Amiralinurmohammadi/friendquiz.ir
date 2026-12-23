@@ -70,6 +70,11 @@ jobs:
               throw new Error("FQ Helper must be visible while paid AI remains disabled.");
             }
 
+            const deployedHelperScript = await page.locator('script[src*="/assets/js/fq-helper.js"]').getAttribute("src");
+            if (!deployedHelperScript || !deployedHelperScript.includes("v=20261223-4")) {
+              throw new Error("The deployed homepage is not yet using the latest FQ Helper script version.");
+            }
+
             const launcher = page.locator("#fq-helper-launcher");
             await launcher.waitFor({ state: "visible", timeout: 25000 });
             const label = await launcher.getAttribute("aria-label");
