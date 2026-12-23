@@ -19,7 +19,7 @@ button,select{font:inherit}
 .brand{display:flex;align-items:center;gap:10px;color:#fff1d5;text-decoration:none;font-weight:900}
 .mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#e4d09a,#9a7547);color:#23422d;display:grid;place-items:center;font:bold 20px Georgia;box-shadow:inset 0 2px 3px #fff9,0 7px 16px #07180f}
 .brand small{display:block;color:#c2cfb6;font-size:9px;letter-spacing:1.5px;margin-top:3px}
-.back{border:1px solid #ffffff30;border-radius:30px;padding:10px 14px;color:#eee5d1;text-decoration:none;font-size:12px}
+.game-language select{border:1px solid #ffffff30;border-radius:20px;padding:9px 12px;background:#102d22;color:#eee5d1;font-size:12px}.sr-only{position:absolute;width:1px;height:1px;position:absolute;clip:rect(0,0,0,0);white-space:nowrap}.back{border:1px solid #ffffff30;border-radius:30px;padding:10px 14px;color:#eee5d1;text-decoration:none;font-size:12px}
 .hero{text-align:center;padding:12px 0 22px}
 .eyebrow{font-size:10px;letter-spacing:3px;color:#dfc98e;font-weight:bold}
 .hero h1{font:clamp(34px,5vw,58px)/1.1 Georgia,serif;margin:12px 0;color:#fff4dc;text-shadow:0 5px 25px #06170f}
@@ -101,7 +101,7 @@ button,select{font:inherit}
 <div class="jungle">
 <header class="top">
 <a class="brand" href="/"><span class="mark">FQ</span><span>FriendQuiz<small>PLAY • CONNECT • EXPLORE</small></span></a>
-<a class="back" href="/">بازگشت به فرندکوییز ←</a>
+<a class="back" href="/" data-l10n="back">بازگشت به فرندکوییز ←</a><label class="game-language"><span class="sr-only">زبان بازی</span><select id="language" aria-label="زبان بازی"><option value="fa">فارسی</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select></label>
 </header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">A LITTLE ADVENTURE IN THE WILD</div><h1>Jungle Snakes &amp; Ladders</h1><p>نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید</p></section>
@@ -134,7 +134,6 @@ button,select{font:inherit}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),board=$('board'),svg=$('decor'),tokens=$('tokens');
 const colors=['#d45a43','#4e8bc1','#d6b34d','#8d68b8'];
-const names=['بازیکن ۱','بازیکن ۲','بازیکن ۳','بازیکن ۴'];
 const ladders=[[3,22],[8,30],[20,41],[28,55],[36,57],[51,72],[71,92],[80,99]];
 const snakes=[[17,7],[26,10],[43,18],[54,34],[64,60],[87,24],[95,75],[98,79]];
 let ps=[],turn=0,mode='local',busy=false,done=false,sound=true,ctx=null,challenges={};
@@ -147,7 +146,7 @@ function drawBoard(){
   const p=pos(n),cell=document.createElement('div');
   cell.className='cell'+(n===1?' start':n===100?' goal':'');
   cell.dataset.cell=String(n);cell.style.gridRow=String(p.r+1);cell.style.gridColumn=String(p.c+1);
-  const number=document.createElement('span');number.className='num';number.textContent=n.toLocaleString('fa-IR');cell.append(number);board.append(cell);
+  const number=document.createElement('span');number.className='num';number.textContent=window.Intl.NumberFormat(language==='fa'?'fa-IR':language).format(n);cell.append(number);board.append(cell);
  }
  svg.innerHTML='';
  ladders.forEach(([a,b])=>{
@@ -183,19 +182,19 @@ function placeTokens(){
  });
 }
 function update(){
- $('turnName').textContent=ps[turn]?.name||'—';
- $('turnPos').textContent='خانه '+(ps[turn]?.pos||1)+' · '+(ps[turn]?.pos===100?'به مقصد رسیدی!':'در مسیر جنگل');
+ $('turnName').textContent=ps[turn]?playerName(ps[turn]):'—';
+ $('turnPos').textContent=t('turnPosition',{n:number(ps[turn]?.pos||1),state:ps[turn]?.pos===100?t('atGoal'):t('inForest')});
  $('players').innerHTML='';
  ps.forEach((player,i)=>{
   const row=document.createElement('div');row.className='player'+(i===turn&&!done?' active':'');
   const label=document.createElement('span'),dot=document.createElement('em'),score=document.createElement('b');
-  dot.style.background=colors[i];label.append(dot,document.createTextNode(player.name+(player.ai?' · هوش مصنوعی':'')));
-  score.textContent='خانه '+player.pos;row.append(label,score);$('players').append(row);
+  dot.style.background=colors[i];label.append(dot,document.createTextNode(playerName(player)+(player.ai?' · '+t('ai'):'')));
+  score.textContent=t('square',{n:number(player.pos)});row.append(label,score);$('players').append(row);
  });
  $('roll').disabled=busy||done||(mode==='ai'&&ps[turn]?.ai);
  $('dice').disabled=$('roll').disabled;
 }
-function addLog(message){const p=document.createElement('p');p.textContent=message;$('log').prepend(p)}
+function addLog(key,values={}){const p=document.createElement('p');p.textContent=t(key,values);$('log').prepend(p)}
 function playTone(freq=400,duration=.1,type='sine'){
  if(!sound)return;
  try{ctx=ctx||(new(window.AudioContext||window.webkitAudioContext)());const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.05,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration)}catch(_){}
@@ -207,20 +206,20 @@ function showDie(value){
  for(let i=0;i<9;i++){const dot=document.createElement('i');if(patterns[value].includes(i))dot.className='dot';$('dice').append(dot)}
 }
 function chooseWinner(player){
- done=true;busy=false;update();$('winnerName').textContent=player.name+' برنده شد!';
+ done=true;busy=false;update();$('winnerName').textContent=t('winnerDefault')+' '+playerName(player);
  $('winner').classList.remove('hidden');
 }
 function populateChallengeSquares(){
  const select=$('challengeSquare');select.innerHTML='';
- for(let n=2;n<100;n++){const option=document.createElement('option');option.value=String(n);option.textContent='خانه '+n.toLocaleString('fa-IR');select.append(option)}
+ for(let n=2;n<100;n++){const option=document.createElement('option');option.value=String(n);option.textContent=t('square',{n:number(n)});select.append(option)}
 }
 function renderChallengeList(){
  const list=$('challengeList');list.innerHTML='';
  const entries=Object.entries(challenges).sort((a,b)=>Number(a[0])-Number(b[0]));
  entries.forEach(([square,task])=>{
   const item=document.createElement('li');item.className='challenge-item';
-  const label=document.createElement('span');label.textContent='خانه '+Number(square).toLocaleString('fa-IR')+' : '+task;
-  const remove=document.createElement('button');remove.type='button';remove.className='challenge-remove';remove.textContent='حذف';remove.setAttribute('aria-label','حذف چالش خانه '+square);
+  const label=document.createElement('span');label.textContent=t('square',{n:number(Number(square))})+' : '+task;
+  const remove=document.createElement('button');remove.type='button';remove.className='challenge-remove';remove.textContent=t('delete');remove.setAttribute('aria-label',t('deleteChallenge',{n:number(square)}));
   remove.addEventListener('click',()=>{delete challenges[square];renderChallengeList()});
   item.append(label,remove);list.append(item);
  });
@@ -228,14 +227,14 @@ function renderChallengeList(){
 }
 function addChallenge(){
  const square=Number($('challengeSquare').value),task=$('challengeText').value.trim();
- if(!Number.isInteger(square)||square<2||square>99){alert('شمارهٔ خانه باید بین ۲ تا ۹۹ باشد.');return}
- if(!task){alert('متن چالش را بنویس.');$('challengeText').focus();return}
+ if(!Number.isInteger(square)||square<2||square>99){alert(t('badSquare'));return}
+ if(!task){alert(t('emptyTask'));$('challengeText').focus();return}
  challenges[square]=task.slice(0,140);
  $('challengeText').value='';renderChallengeList();
 }
 function askChallenge(player,square,task){
  return new Promise(resolve=>{
-  $('challengeTitle').textContent=player.name+' · چالش خانه '+Number(square).toLocaleString('fa-IR');
+  $('challengeTitle').textContent=t('challengeHeader',{player:playerName(player),n:number(Number(square))});
   $('challengeTask').textContent=task;
   const modal=$('challengeModal'),doneButton=$('challengeDone'),skipButton=$('challengeSkip');
   const finish=accepted=>{
@@ -250,36 +249,36 @@ function askChallenge(player,square,task){
 }
 async function takeTurn(isAI=false){
  if(busy||done||(!isAI&&mode==='ai'&&ps[turn]?.ai))return;
- busy=true;update();$('status').textContent='تاس در حال چرخش...';$('hint').textContent='ببینیم شانس با کیه';
+ busy=true;update();$('status').textContent=t('rolling');$('hint').textContent=t('luck');
  $('dice').classList.add('rolling');
  for(let i=0;i<8;i++){showDie(1+Math.floor(Math.random()*6));await wait(65)}
  const rolled=1+Math.floor(Math.random()*6);showDie(rolled);$('dice').classList.remove('rolling');playTone(400+rolled*50,.15);
  const player=ps[turn],target=player.pos+rolled;
- $('status').textContent='عدد '+rolled;
+ $('status').textContent=t('diceResult',{n:number(rolled)});
  if(target<=100){
   for(let step=player.pos+1;step<=target;step++){player.pos=step;placeTokens();playTone(270+(step%5)*30,.04);await wait(75)}
  }else{
-  addLog(player.name+' برای رسیدن به خانه ۱۰۰ به عدد دقیق نیاز دارد.');
+  addLog('exact100',{player:playerName(player)});
  }
  const ladder=ladders.find(pair=>pair[0]===player.pos),snake=snakes.find(pair=>pair[0]===player.pos);
- if(ladder){addLog(player.name+' نردبان چوبی پیدا کرد و به خانه '+ladder[1]+' رفت!');playTone(650,.18);await wait(220);player.pos=ladder[1];placeTokens();await wait(250)}
- if(snake){addLog(player.name+' با مار روبه‌رو شد و به خانه '+snake[1]+' برگشت.');playTone(160,.25,'sawtooth');await wait(220);player.pos=snake[1];placeTokens();await wait(250)}
+ if(ladder){addLog('ladderLog',{player:playerName(player),n:number(ladder[1])});playTone(650,.18);await wait(220);player.pos=ladder[1];placeTokens();await wait(250)}
+ if(snake){addLog('snakeLog',{player:playerName(player),n:number(snake[1])});playTone(160,.25,'sawtooth');await wait(220);player.pos=snake[1];placeTokens();await wait(250)}
  if(player.pos===100){chooseWinner(player);return}
  const task=challenges[player.pos];
  if(task&&!player.ai){
-  addLog(player.name+' به خانهٔ '+player.pos+' رسید؛ چالش مخصوص این خانه نمایش داده شد.');
+  addLog('challengeLog',{player:playerName(player),n:number(player.pos)});
   const completed=await askChallenge(player,player.pos,task);
-  addLog(completed?player.name+' چالش خانهٔ '+player.pos+' را انجام داد.':player.name+' چالش خانهٔ '+player.pos+' را رد کرد؛ ادامهٔ بازی آزادانه است.');
+  addLog(completed?'doneLog':'skipLog',{player:playerName(player),n:number(player.pos)});
  }
  turn=(turn+1)%ps.length;busy=false;update();
- $('status').textContent='نوبت توست!';$('hint').textContent='برای پرتاب تاس لمس کن';
+ $('status').textContent=t('turnReady');$('hint').textContent=t('throwHint');
  if(mode==='ai'&&ps[turn].ai)setTimeout(()=>takeTurn(true),700);
 }
 function startGame(){
  const count=Number($('count').value);
- ps=Array.from({length:count},(_,i)=>({name:names[i],pos:1,ai:mode==='ai'&&i===1}));
+ ps=Array.from({length:count},(_,i)=>({index:i,pos:1,ai:mode==='ai'&&i===1}));
  turn=0;busy=false;done=false;
- $('log').innerHTML='<p>ماجراجویی تازه‌ای در جنگل آغاز شد.</p>';
+ $('log').replaceChildren();addLog('newLog');
  showDie(1);buildTokens();update();
  $('setup').classList.add('hidden');$('winner').classList.add('hidden');
  $('status').textContent='نوبت توست!';$('hint').textContent='برای پرتاب تاس لمس کن';
@@ -296,8 +295,27 @@ $('dice').addEventListener('click',()=>takeTurn(false));
 $('new').addEventListener('click',()=>$('setup').classList.remove('hidden'));
 $('again').addEventListener('click',startGame);
 $('close').addEventListener('click',()=>$('winner').classList.add('hidden'));
-$('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent='صدا: '+(sound?'روشن':'خاموش');if(sound)playTone(520)});
+$('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=t(sound?'soundOn':'soundOff');if(sound)playTone(520)});
+
+const COPY={"fa":{"lang":"زبان بازی","back":"بازگشت به فرندکوییز ←","eyebrow":"ماجراجویی در دل جنگل","title":"مار و پله جنگلی","hero":"نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید","boardTitle":"مسیر ماجراجویی · ۱ تا ۱۰۰","boardWin":"اولین نفر در خانه ۱۰۰ برنده است","turn":"نوبت بازی","turnStatus":"نوبت توست!","rollHint":"برای پرتاب تاس لمس کن","roll":"پرتاب تاس","players":"بازیکنان","logTitle":"گزارش مسیر","gameStart":"ماجراجویی تازه‌ای در جنگل آغاز می‌شود.","newGame":"شروع بازی جدید","rulesTitle":"راهنمای بازی","rule1":"هر بازیکن به نوبت تاس می‌اندازد.","rule2":"نردبان تو را به خانه بالاتر می‌برد.","rule3":"مار تو را به خانه پایین‌تر می‌فرستد.","rule4":"برای برد باید دقیقاً به خانه ۱۰۰ برسی.","soundOn":"صدا: روشن","soundOff":"صدا: خاموش","footer":"ساخته‌شده برای لحظه‌های خوب کنار دوستان · FriendQuiz","setupEyebrow":"بازی اختصاصی FRIENDQUIZ","welcome":"به جنگل خوش اومدی","setupText":"بازیکن‌ها رو انتخاب کن و برای یک رقابت دوستانه آماده شو.","count":"تعداد بازیکنان","players2":"۲ بازیکن","players3":"۳ بازیکن","players4":"۴ بازیکن","mode":"حالت بازی","local":"دوستان کنار هم","aiMode":"بازی با هوش مصنوعی","challengeTitle":"چالش‌ها و مجازات‌های دوستانهٔ خانه‌ها","challengeHelp":"شمارهٔ خانه را انتخاب کن و کاری را که دوست داری برای آن خانه بنویس. اگر مهرهٔ بازیکنی روی آن خانه متوقف شود، چالش نمایش داده می‌شود.","squareAria":"شماره خانه","challengePlaceholder":"مثلاً یک خاطره خنده‌دار تعریف کن","addChallenge":"افزودن چالش به این خانه","noChallenge":"هنوز چالشی تعیین نکرده‌ای؛ می‌توانی بدون چالش هم بازی کنی.","start":"شروع ماجراجویی","winnerEyebrow":"قهرمان جنگل","winnerDefault":"برنده شدی!","winnerText":"از دل جنگل گذشتی و به مقصد رسیدی. چه ماجراجویی‌ای!","again":"یک دور دیگه","close":"دیدن صفحه بازی","challengeEyebrow":"FRIENDQUIZ · چالش خانه","challengeTitleModal":"چالش خانه","challengeIntro":"بازیکن روی خانه‌ای ایستاد که برایش چالش تعیین کرده‌اید:","challengeChoice":"می‌توانی این چالش را انجام بدهی یا بدون نگرانی ردش کنی.","done":"انجام شد!","skip":"رد کردن","player":"بازیکن {n}","ai":"هوش مصنوعی","square":"خانه {n}","turnPosition":"خانه {n} · {state}","atGoal":"به مقصد رسیدی!","inForest":"در مسیر جنگل","rolling":"تاس در حال چرخش...","luck":"ببینیم شانس با کیه","diceResult":"عدد {n}","exact100":"{player} برای رسیدن به خانه ۱۰۰ به عدد دقیق نیاز دارد.","ladderLog":"{player} نردبان چوبی پیدا کرد و به خانه {n} رفت!","snakeLog":"{player} با مار روبه‌رو شد و به خانه {n} برگشت.","challengeLog":"{player} به خانهٔ {n} رسید؛ چالش مخصوص این خانه نمایش داده شد.","doneLog":"{player} چالش خانهٔ {n} را انجام داد.","skipLog":"{player} چالش خانهٔ {n} را رد کرد؛ ادامهٔ بازی آزادانه است.","newLog":"ماجراجویی تازه‌ای در جنگل آغاز شد.","badSquare":"شمارهٔ خانه باید بین ۲ تا ۹۹ باشد.","emptyTask":"متن چالش را بنویس.","delete":"حذف","deleteChallenge":"حذف چالش خانه {n}","challengeHeader":"{player} · چالش خانه {n}","turnReady":"نوبت توست!","throwHint":"برای پرتاب تاس لمس کن"},"en":{"lang":"Game language","back":"Back to FriendQuiz →","eyebrow":"A LITTLE ADVENTURE IN THE WILD","title":"Jungle Snakes & Ladders","hero":"Note: You can set a friendly challenge for any square. Decide in advance what should happen when a player lands there. Write your own task, play and enjoy!","boardTitle":"Adventure trail · 1 to 100","boardWin":"The first player to reach square 100 wins.","turn":"Current turn","turnStatus":"Your turn!","rollHint":"Tap to roll the dice","roll":"Roll dice","players":"Players","logTitle":"Game log","gameStart":"A new adventure begins in the jungle.","newGame":"Start a new game","rulesTitle":"How to play","rule1":"Players take turns rolling the die.","rule2":"A ladder moves you up to a higher square.","rule3":"A snake sends you back to a lower square.","rule4":"You must roll the exact number to reach square 100.","soundOn":"Sound: on","soundOff":"Sound: off","footer":"Made for good moments with friends · FriendQuiz","setupEyebrow":"FRIENDQUIZ ORIGINAL GAME","welcome":"Welcome to the jungle","setupText":"Choose the players and get ready for a friendly competition.","count":"Number of players","players2":"2 players","players3":"3 players","players4":"4 players","mode":"Game mode","local":"Friends together","aiMode":"Play against AI","challengeTitle":"Friendly square challenges","challengeHelp":"Choose a square and write a task for it. If a player's token stops there, the challenge will appear.","squareAria":"Square number","challengePlaceholder":"For example, tell a funny memory","addChallenge":"Add challenge to this square","noChallenge":"No challenges yet. You can play without challenges.","start":"Start adventure","winnerEyebrow":"JUNGLE CHAMPION","winnerDefault":"You won!","winnerText":"You made it through the jungle and reached the finish. What an adventure!","again":"Play another round","close":"View game board","challengeEyebrow":"FRIENDQUIZ · HOUSE CHALLENGE","challengeTitleModal":"Square challenge","challengeIntro":"The player landed on a square with a challenge:","challengeChoice":"You can complete this challenge or skip it without worry.","done":"Done!","skip":"Skip","player":"Player {n}","ai":"AI","square":"Square {n}","turnPosition":"Square {n} · {state}","atGoal":"at the finish!","inForest":"on the jungle trail","rolling":"Rolling the dice...","luck":"Let's see what luck brings","diceResult":"Rolled {n}","exact100":"{player} needs the exact number to reach square 100.","ladderLog":"{player} found a ladder and climbed to square {n}!","snakeLog":"{player} met a snake and slid back to square {n}.","challengeLog":"{player} reached square {n}; their custom challenge is displayed.","doneLog":"{player} completed the challenge on square {n}.","skipLog":"{player} skipped the challenge on square {n}; the game continues freely.","newLog":"A new jungle adventure has begun.","badSquare":"Choose a square between 2 and 99.","emptyTask":"Write a challenge first.","delete":"Remove","deleteChallenge":"Remove the challenge for square {n}","challengeHeader":"{player} · Square {n} challenge","turnReady":"Your turn!","throwHint":"Tap to roll the dice"},"de":{"lang":"Spielsprache","back":"Zurück zu FriendQuiz →","eyebrow":"EIN KLEINES ABENTEUER IM DSCHUNGEL","title":"Dschungel: Schlangen und Leitern","hero":"Hinweis: Du kannst für beliebige Felder eine freiwillige Aufgabe festlegen. Bestimme vorher, was passiert, wenn jemand dort landet. Schreibe deine eigene Aufgabe und habt Spaß!","boardTitle":"Abenteuerpfad · 1 bis 100","boardWin":"Wer zuerst Feld 100 erreicht, gewinnt.","turn":"Am Zug","turnStatus":"Du bist dran!","rollHint":"Tippe, um zu würfeln","roll":"Würfeln","players":"Spieler","logTitle":"Spielverlauf","gameStart":"Ein neues Dschungelabenteuer beginnt.","newGame":"Neues Spiel starten","rulesTitle":"Spielanleitung","rule1":"Die Spieler würfeln abwechselnd.","rule2":"Eine Leiter bringt dich auf ein höheres Feld.","rule3":"Eine Schlange schickt dich auf ein niedrigeres Feld zurück.","rule4":"Du musst genau Feld 100 erreichen, um zu gewinnen.","soundOn":"Ton: an","soundOff":"Ton: aus","footer":"Für schöne Momente mit Freunden · FriendQuiz","setupEyebrow":"FRIENDQUIZ ORIGINALSPIEL","welcome":"Willkommen im Dschungel","setupText":"Wähle die Spieler aus und mach dich für einen freundschaftlichen Wettbewerb bereit.","count":"Anzahl der Spieler","players2":"2 Spieler","players3":"3 Spieler","players4":"4 Spieler","mode":"Spielmodus","local":"Freunde zusammen","aiMode":"Gegen KI spielen","challengeTitle":"Freiwillige Feldaufgaben","challengeHelp":"Wähle ein Feld und schreibe eine Aufgabe dafür. Wenn eine Spielfigur dort stehen bleibt, wird die Aufgabe angezeigt.","squareAria":"Feldnummer","challengePlaceholder":"Zum Beispiel: Erzähle eine lustige Erinnerung","addChallenge":"Aufgabe für dieses Feld hinzufügen","noChallenge":"Noch keine Aufgaben festgelegt. Du kannst auch ohne Aufgaben spielen.","start":"Abenteuer starten","winnerEyebrow":"DSCHUNGEL-CHAMPION","winnerDefault":"Du hast gewonnen!","winnerText":"Du hast den Dschungel durchquert und das Ziel erreicht. Was für ein Abenteuer!","again":"Noch eine Runde","close":"Spielbrett ansehen","challengeEyebrow":"FRIENDQUIZ · FELDAUFGABE","challengeTitleModal":"Feldaufgabe","challengeIntro":"Der Spieler ist auf einem Feld mit einer Aufgabe gelandet:","challengeChoice":"Du kannst die Aufgabe erfüllen oder sie ganz ohne Sorge überspringen.","done":"Erledigt!","skip":"Überspringen","player":"Spieler {n}","ai":"KI","square":"Feld {n}","turnPosition":"Feld {n} · {state}","atGoal":"am Ziel!","inForest":"auf dem Dschungelpfad","rolling":"Der Würfel rollt...","luck":"Mal sehen, was das Glück bringt","diceResult":"Gewürfelt: {n}","exact100":"{player} braucht die genaue Augenzahl, um Feld 100 zu erreichen.","ladderLog":"{player} hat eine Leiter gefunden und steigt auf Feld {n}!","snakeLog":"{player} trifft auf eine Schlange und rutscht zurück auf Feld {n}.","challengeLog":"{player} hat Feld {n} erreicht; die festgelegte Aufgabe wird angezeigt.","doneLog":"{player} hat die Aufgabe auf Feld {n} erledigt.","skipLog":"{player} hat die Aufgabe auf Feld {n} übersprungen; das Spiel geht freiwillig weiter.","newLog":"Ein neues Dschungelabenteuer beginnt.","badSquare":"Wähle ein Feld zwischen 2 und 99.","emptyTask":"Schreibe zuerst eine Aufgabe.","delete":"Entfernen","deleteChallenge":"Aufgabe für Feld {n} entfernen","challengeHeader":"{player} · Aufgabe auf Feld {n}","turnReady":"Du bist dran!","throwHint":"Tippe, um zu würfeln"},"es":{"lang":"Idioma del juego","back":"Volver a FriendQuiz →","eyebrow":"UNA PEQUEÑA AVENTURA EN LA SELVA","title":"Serpientes y escaleras de la jungla","hero":"Nota: Puedes establecer un reto amistoso y voluntario para cualquier casilla. Decide de antemano qué ocurrirá cuando alguien caiga allí. Escribe tu propia tarea, juega y disfruta.","boardTitle":"Camino de aventura · del 1 al 100","boardWin":"Gana quien llegue primero a la casilla 100.","turn":"Turno actual","turnStatus":"¡Te toca!","rollHint":"Toca para tirar el dado","roll":"Tirar el dado","players":"Jugadores","logTitle":"Registro de la partida","gameStart":"Comienza una nueva aventura en la jungla.","newGame":"Empezar una partida nueva","rulesTitle":"Cómo jugar","rule1":"Los jugadores tiran el dado por turnos.","rule2":"Una escalera te lleva a una casilla superior.","rule3":"Una serpiente te devuelve a una casilla inferior.","rule4":"Para ganar debes llegar exactamente a la casilla 100.","soundOn":"Sonido: activado","soundOff":"Sonido: desactivado","footer":"Creado para compartir buenos momentos con amigos · FriendQuiz","setupEyebrow":"JUEGO ORIGINAL DE FRIENDQUIZ","welcome":"¡Bienvenido a la jungla!","setupText":"Elige a los jugadores y prepárate para una competición amistosa.","count":"Número de jugadores","players2":"2 jugadores","players3":"3 jugadores","players4":"4 jugadores","mode":"Modo de juego","local":"Amigos juntos","aiMode":"Jugar contra la IA","challengeTitle":"Retos amistosos y voluntarios","challengeHelp":"Elige una casilla y escribe una tarea. Si la ficha de alguien se detiene allí, aparecerá el reto.","squareAria":"Número de casilla","challengePlaceholder":"Por ejemplo, cuenta un recuerdo divertido","addChallenge":"Añadir reto a esta casilla","noChallenge":"Aún no has añadido retos. También puedes jugar sin ellos.","start":"Comenzar aventura","winnerEyebrow":"CAMPEÓN DE LA JUNGLA","winnerDefault":"¡Has ganado!","winnerText":"Has cruzado la jungla y llegado a la meta. ¡Qué aventura!","again":"Otra ronda","close":"Ver el tablero","challengeEyebrow":"FRIENDQUIZ · RETO DE CASILLA","challengeTitleModal":"Reto de casilla","challengeIntro":"El jugador ha caído en una casilla con un reto:","challengeChoice":"Puedes completar este reto o saltártelo sin problema.","done":"¡Hecho!","skip":"Saltar","player":"Jugador {n}","ai":"IA","square":"Casilla {n}","turnPosition":"Casilla {n} · {state}","atGoal":"en la meta","inForest":"en el camino de la jungla","rolling":"Tirando el dado...","luck":"Veamos qué trae la suerte","diceResult":"Salió el {n}","exact100":"{player} necesita el número exacto para llegar a la casilla 100.","ladderLog":"¡{player} encontró una escalera y subió a la casilla {n}!","snakeLog":"{player} encontró una serpiente y bajó a la casilla {n}.","challengeLog":"{player} llegó a la casilla {n}; aparece su reto personalizado.","doneLog":"{player} completó el reto de la casilla {n}.","skipLog":"{player} se saltó el reto de la casilla {n}; la partida continúa libremente.","newLog":"Ha comenzado una nueva aventura en la jungla.","badSquare":"Elige una casilla entre 2 y 99.","emptyTask":"Escribe primero un reto.","delete":"Eliminar","deleteChallenge":"Eliminar el reto de la casilla {n}","challengeHeader":"{player} · Reto de la casilla {n}","turnReady":"¡Te toca!","throwHint":"Toca para tirar el dado"}};
+let language='fa';
+const t=(key,values={})=>Object.entries(values).reduce((s,[k,v])=>s.replaceAll('{'+k+'}',String(v)),COPY[language]?.[key]??COPY.fa[key]??key);
+const number=value=>new Intl.NumberFormat(language==='fa'?'fa-IR':language).format(value);
+const playerName=player=>t('player',{n:number(player.index+1)});
+function applyLanguage(next,persist=true){
+ language=Object.prototype.hasOwnProperty.call(COPY,next)?next:'fa';
+ document.documentElement.lang=language;document.documentElement.dir=language==='fa'?'rtl':'ltr';$('language').value=language;
+ const selectors={'.back':'back','.hero .eyebrow':'eyebrow','.hero h1':'title','.hero p':'hero','.board-title b':'boardTitle','.board-title span':'boardWin','.side .panel:nth-child(1) h3':'turn','.side .panel:nth-child(2) h3':'players','.side .panel:nth-child(3) h3':'logTitle','.side .panel:nth-child(3) #new':'newGame','.side .panel:nth-child(4) h3':'rulesTitle','.side .panel:nth-child(4) .rules li:nth-child(1)':'rule1','.side .panel:nth-child(4) .rules li:nth-child(2)':'rule2','.side .panel:nth-child(4) .rules li:nth-child(3)':'rule3','.side .panel:nth-child(4) .rules li:nth-child(4)':'rule4','.footer':'footer','#setup .eyebrow':'setupEyebrow','#setup h2':'welcome','#setup .dialog>p':'setupText','#setup label[for=count]':'count','#setup #count option[value="2"]':'players2','#setup #count option[value="3"]':'players3','#setup #count option[value="4"]':'players4','#setup .field:nth-of-type(2) label':'mode','#setup .mode[data-mode=local]':'local','#setup .mode[data-mode=ai]':'aiMode','.challenge-builder h3':'challengeTitle','.challenge-help':'challengeHelp','#addChallenge':'addChallenge','#challengeEmpty':'noChallenge','#start':'start','#winner .eyebrow':'winnerEyebrow','#winner .dialog p':'winnerText','#again':'again','#close':'close','#challengeModal .eyebrow':'challengeEyebrow','#challengeModal .dialog p:nth-of-type(1)':'challengeIntro','#challengeModal .dialog p:nth-of-type(2)':'challengeChoice','#challengeDone':'done','#challengeSkip':'skip'};
+ Object.entries(selectors).forEach(([sel,key])=>{const node=document.querySelector(sel);if(node)node.textContent=t(key)});
+ $('status').textContent=t('turnStatus');$('hint').textContent=t('rollHint');$('roll').textContent=t('roll');$('sound').textContent=t(sound?'soundOn':'soundOff');
+ $('dice').setAttribute('aria-label',t('roll'));$('board').setAttribute('aria-label',t('boardAria'));$('challengeSquare').setAttribute('aria-label',t('squareAria'));$('challengeText').placeholder=t('challengePlaceholder');
+ document.title=t('title')+' | FriendQuiz';const meta=document.querySelector('meta[name=description]');if(meta)meta.content=t('hero');
+ if(persist){try{localStorage.setItem('friendQuizLang',language)}catch(_){}}
+ drawBoard();populateChallengeSquares();renderChallengeList();update();$('sound').textContent=t(sound?'soundOn':'soundOff');
+}
+$('language').addEventListener('change',e=>applyLanguage(e.target.value,true));
 drawBoard();populateChallengeSquares();renderChallengeList();showDie(1);startGame();$('setup').classList.remove('hidden');
+try{applyLanguage(localStorage.getItem('friendQuizLang')||'fa',false)}catch(_){applyLanguage('fa',false)}
 })();
 </script>
 </body>
