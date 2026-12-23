@@ -1,0 +1,4 @@
+project_id = "klmbahwnrrnraxftfkhk"
+
+[functions.fq-helper]
+verify_jwt = false
