@@ -268,6 +268,11 @@ try {
     const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
     const isNoindex = /\bnoindex\b/i.test(robotsTag);
     if (!title) errors.push(page + ": missing or empty title.");
+    if (page === "404.html") {
+      if (!isNoindex) errors.push("404.html must remain noindex.");
+      if (sitemapSet.has("https://friendquiz.ir/404.html")) errors.push("404.html must not be listed in sitemap.xml.");
+      continue;
+    }
     if (!description) errors.push(page + ": missing or empty meta description.");
     if (!["fa", "en", "de", "es"].includes(lang)) errors.push(page + ": missing or unsupported html lang attribute.");
     if (!canonical || !/^https:\/\/friendquiz\.ir\//i.test(canonical)) errors.push(page + ": missing or invalid FriendQuiz canonical URL.");
