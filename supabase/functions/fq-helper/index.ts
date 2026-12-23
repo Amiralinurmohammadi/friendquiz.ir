@@ -16,7 +16,7 @@ function secret(name){const raw=Deno.env.get(name);if(!raw)return"";try{return J
 function publicKey(){return secret("SUPABASE_PUBLISHABLE_KEYS")||Deno.env.get("SUPABASE_ANON_KEY")||""}
 function serviceKey(){return secret("SUPABASE_SECRET_KEYS")||Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||""}
 function boundedEnvInt(name,fallback,min,max){const raw=Deno.env.get(name);if(raw===undefined||raw==="")return fallback;const value=Number(raw);return Number.isInteger(value)&&value>=min&&value<=max?value:null}
-async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function hash(s,key){const cryptoKey=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const b=await crypto.subtle.sign("HMAC",cryptoKey,new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
 function answerText(x){if(typeof x.output_text==="string")return x.output_text.trim();return(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim()}
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin")||"";
@@ -30,13 +30,13 @@ Deno.serve(async(req:Request)=>{
  if(!messages.length||messages[messages.length-1].role!=="user")return reply({error:"Send a message first."},400,origin);
  const ip=(req.headers.get("cf-connecting-ip")||"").trim()||(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||(req.headers.get("x-real-ip")||"").trim();
  if(!ip)return reply({error:"Support service is unavailable for this network."},503,origin);
- const visitor=await hash("ip:"+ip);
+ const url=Deno.env.get("SUPABASE_URL")||"",service=serviceKey();
+ if(!url||!service)return reply({error:"Support service is not configured."},503,origin);
+ const visitor=await hash("ip:"+ip,service);
  const perMinute=boundedEnvInt("FQ_HELPER_RATE_PER_MINUTE",10,1,100);
  const perDay=boundedEnvInt("FQ_HELPER_DAILY_LIMIT",50,1,500);
  const windowSeconds=boundedEnvInt("FQ_HELPER_WINDOW_SECONDS",60,10,3600);
  if(perMinute===null||perDay===null||windowSeconds===null)return reply({error:"Support service is not configured."},503,origin);
- const url=Deno.env.get("SUPABASE_URL")||"",service=serviceKey();
- if(!url||!service)return reply({error:"Support service is not configured."},503,origin);
  try{
   const quota=await fetch(url.replace(/\/+$/,"")+"/rest/v1/rpc/consume_fq_helper_rate_limit",{method:"POST",headers:{"apikey":service,"Authorization":"Bearer "+service,"Content-Type":"application/json"},body:JSON.stringify({p_visitor_hash:visitor,p_limit:perMinute,p_window_seconds:windowSeconds,p_daily_limit:perDay})});
   if(!quota.ok){console.error("Rate limit RPC failed",quota.status);return reply({error:"Support service is not configured."},503,origin)}
