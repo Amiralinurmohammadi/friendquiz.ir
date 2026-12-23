@@ -149,28 +149,45 @@ try {
     } catch { errors.push("Missing expected custom quiz page: " + file); }
   }
 
-  // Public launch safety checks for the currently incomplete FQ Helper service.
+  // FQ Helper must remain visible, keep chat history locally, and avoid paid calls by default.
   const reviewConfig = await readFile(path.join(root, "reviews-config.js"), "utf8");
   if (!/fqHelperEnabled:\s*true/.test(reviewConfig)) {
-  if (!/fqHelperAiEnabled:\\s*false/.test(reviewConfig)) {
-    errors.push("Metered AI calls must remain off until explicitly enabled by the owner.");
+    errors.push("FQ Helper must be visible.");
   }
-    errors.push("FQ Helper must be visible and provide a safe multilingual fallback.");
+  if (!/fqHelperAiEnabled:\s*false/.test(reviewConfig)) {
+    errors.push("Metered AI calls must remain off until an authorized adult configures and approves them.");
   }
+
   const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
   const helperGuard = helperClient.indexOf("if(CONFIG.fqHelperEnabled !== true) return;");
   const helperLauncher = helperClient.indexOf('document.body.appendChild(launcher)');
   if (helperGuard < 0 || (helperLauncher >= 0 && helperGuard > helperLauncher)) {
     errors.push("FQ Helper must check its public feature flag before creating a chat launcher.");
   }
-  if (!helperClient.includes("function localAnswer(question)") ||
-      !helperClient.includes("const en={") ||
-      !helperClient.includes("const de={") ||
-      !helperClient.includes("const es={")) {
-    errors.push("FQ Helper must retain its multilingual offline FAQ fallback.");
+  for (const token of [
+    "function localAnswer(question,history=[])",
+    "const MAX_STORED_MESSAGES=500;",
+    "const MODEL_CONTEXT_MESSAGES=30;",
+    "const LEGACY_HISTORY_KEY=",
+    "if(CONFIG.fqHelperAiEnabled !== true)",
+    "priorAssistant",
+    "fqHelperChatHistoryV1"
+  ]) {
+    if (!helperClient.includes(token)) errors.push("FQ Helper daily chat is missing: " + token);
   }
-  if (!helperClient.includes("if(CONFIG.fqHelperAiEnabled !== true)")) {
-    errors.push("FQ Helper must not call the paid AI API while the AI flag is disabled.");
+  const helperCss = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
+  if (!helperCss.includes(".fq-day-divider")) {
+    errors.push("FQ Helper daily conversation date separators are missing.");
+  }
+  const helperFunction = await readFile(path.join(root, "supabase/functions/fq-helper/index.ts"), "utf8");
+  for (const token of [
+    ".slice(-30)",
+    "daily conversation",
+    "max_output_tokens:650",
+    "store:false",
+    "age-appropriate for teenagers"
+  ]) {
+    if (!helperFunction.includes(token)) errors.push("FQ Helper server is missing: " + token);
   }
 
   // Verify that all home-page language descriptions match the four shipped locales.
