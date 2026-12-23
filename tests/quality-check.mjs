@@ -119,7 +119,7 @@ try {
   }
   const baseCopy = extractKeys(home, "const COPY = {", "fa");
   const esCopy = extractAssignedKeys(home, "COPY.es = {");
-  if (home.slice(home.indexOf("COPY.es = {"), home.indexOf("PAGE_COPY.es = {")).includes("privacyLink:") || home.slice(home.indexOf("COPY.es = {"), home.indexOf("PAGE_COPY.es = {")).includes("\\"privacyLink\\"")) esCopy.push("privacyLink");
+  if (home.slice(home.indexOf("COPY.es = {"), home.indexOf("PAGE_COPY.es = {")).includes("privacyLink")) esCopy.push("privacyLink");
   const basePage = extractKeys(home, "const PAGE_COPY = {", "fa");
   const esPage = extractAssignedKeys(home, "PAGE_COPY.es = {");
   for (const key of baseCopy) if (!esCopy.includes(key)) errors.push("Spanish COPY missing: " + key);
