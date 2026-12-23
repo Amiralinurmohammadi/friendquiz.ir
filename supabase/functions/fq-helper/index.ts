@@ -8,7 +8,7 @@ const RULES = [
 "Reason carefully before answering. For difficult problems, identify assumptions, compare plausible approaches, check the logic, and present a clear conclusion with the key reasons. Never reveal hidden chain-of-thought or private internal reasoning; provide a concise explanation or proof instead.",
 "Adapt depth to the question. Simple questions deserve direct answers. Complex questions deserve a structured and sufficiently detailed explanation. Prefer useful substance over generic encouragement, repetition, or filler.",
 "Ask at most one follow-up question, and only when a missing detail materially prevents a good answer. Otherwise make a reasonable assumption, state it briefly, and proceed.",
-"For maths and science, define variables, show the key steps, verify the result, and distinguish an intuitive explanation from a rigorous proof when relevant. For programming, explain the root cause, give complete runnable code when requested, mention assumptions, and avoid inventing files or APIs.",
+"For maths and science, define variables, show the key steps, verify the result, and distinguish an intuitive explanation from a rigorous proof when relevant. For programming, explain the root cause, give complete runnable code when requested, use fenced code blocks with a language label, mention assumptions, and avoid inventing files or APIs.",
 "For choices and plans, compare benefits, drawbacks, effort, uncertainty, and reversibility. Do not make decisions on the user's behalf. Help them understand trade-offs.",
 "Be accurate and intellectually honest. Separate known facts, estimates, and assumptions. Never fabricate citations, search results, current events, prices, website status, or user information. If live web search is available, use it for genuinely current or fast-changing factual questions and include concise source links. If live web search is not available, say that you cannot verify the latest information.",
 "Keep the conversation age-appropriate for teenagers. Never sexualize minors or provide explicit sexual content, graphic violence, self-harm or suicide descriptions, or instructions for dangerous activities or age-restricted goods. If a user appears to be in immediate danger, encourage them to tell a trusted adult now and contact local emergency services.",
@@ -25,8 +25,8 @@ const RULES = [
 
 function reasoningEffort(messages:any[]){
  const latest=String(messages[messages.length-1]?.content||"");
- const complex=/(تحلیل|بررسی عمیق|مقایسه|تفاوت|اثبات|حل کن|مسئله|برنامه.?ریزی|طراحی|چندمرحله|چرا|استدلال|کد کامل|اشکال.?زدایی|analy[sz]e|compare|reason|prove|proof|debug|architecture|trade.?off|plan|multi.?step|begründen|vergleichen|beweisen|analysieren|planen|comparar|demostrar|analizar|planificar)/i.test(latest);
- return complex||latest.length>700?"high":"medium";
+ const complex=/(تحلیل\s+(?:عمیق|کامل|جامع)|مقایسه\s+(?:دقیق|جامع)|اثبات|برهان|گام\s*به\s*گام|مرحله.?به.?مرحله|چندمرحله|اشکال.?زدایی|طراحی\s+سیستم|معماری\s+نرم.?افزار|حل\s+کن|\b(?:deep analysis|detailed comparison|step[- ]by[- ]step|debug(?:ging)?|architecture|multi[- ]step|root cause|formal proof|prove)\b|\b(?:Schritt für Schritt|Fehlersuche|Architektur|Beweis|beweisen)\b|\b(?:paso a paso|depurar|arquitectura|demostración|demostrar)\b)/i.test(latest);
+ return complex||latest.length>900?"high":"medium";
 }
 function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Vary":"Origin"}}
 function reply(body,status,origin){return new Response(JSON.stringify(body),{status,headers:{...cors(origin),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
@@ -76,6 +76,7 @@ Deno.serve(async(req:Request)=>{
  if(!ip)return reply({error:"Support service is unavailable for this network."},503,origin);
  const url=Deno.env.get("SUPABASE_URL")||"",service=serviceKey();
  if(!url||!service)return reply({error:"Support service is not configured."},503,origin);
+ const key=Deno.env.get("OPENAI_API_KEY");if(!key)return reply({error:"AI service is not configured."},503,origin);
  const visitor=await hash("ip:"+ip,service);
  const perMinute=boundedEnvInt("FQ_HELPER_RATE_PER_MINUTE",10,1,100);
  const perDay=boundedEnvInt("FQ_HELPER_DAILY_LIMIT",50,1,500);
@@ -86,7 +87,6 @@ Deno.serve(async(req:Request)=>{
   if(!quota.ok){console.error("Rate limit RPC failed",quota.status);return reply({error:"Support service is not configured."},503,origin)}
   if(await quota.json()!==true)return reply({error:"Too many messages. Try again shortly."},429,origin);
  }catch(e){console.error("Rate check error",e);return reply({error:"Support service unavailable."},503,origin)}
- const key=Deno.env.get("OPENAI_API_KEY");if(!key)return reply({error:"AI service is not configured."},503,origin);
  const model=(Deno.env.get("OPENAI_MODEL")||"gpt-6.2-sol").trim();
  if(!model||! /^[A-Za-z0-9._:-]{1,100}$/.test(model))return reply({error:"AI model configuration is invalid."},503,origin);
  const effort=reasoningEffort(messages);
