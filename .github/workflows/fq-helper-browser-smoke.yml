@@ -1,0 +1,104 @@
+name: FriendQuiz live FQ Helper browser test
+
+on:
+  workflow_run:
+    workflows:
+      - pages build and deployment
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployed source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Open the live site and test FQ Helper
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from "playwright";
+
+          const browser = await chromium.launch({ headless: true });
+          const errors = [];
+          let helperPostRequests = 0;
+
+          try {
+            const page = await browser.newPage({ locale: "fa-IR" });
+            page.on("pageerror", (error) => errors.push(error.message));
+            page.on("request", (request) => {
+              if (request.url().includes("/functions/v1/fq-helper") && request.method() === "POST") {
+                helperPostRequests += 1;
+              }
+            });
+
+            const response = await page.goto("https://friendquiz.ir/?fq-browser-check=" + Date.now(), {
+              waitUntil: "domcontentloaded",
+              timeout: 60000
+            });
+            if (!response || !response.ok()) {
+              throw new Error("FriendQuiz homepage did not return HTTP success.");
+            }
+
+            const launcher = page.locator("#fq-helper-launcher");
+            await launcher.waitFor({ state: "visible", timeout: 25000 });
+            const label = await launcher.getAttribute("aria-label");
+            if (!label || !label.includes("FQ Helper")) {
+              throw new Error("FQ Helper launcher is visible but has no accessible label.");
+            }
+
+            await launcher.click();
+            await page.locator("#fq-helper-panel.fq-open").waitFor({ state: "visible", timeout: 10000 });
+
+            const suggestion = page.locator("#fq-helper-panel .fq-suggestion").first();
+            await suggestion.waitFor({ state: "visible", timeout: 10000 });
+            const question = await suggestion.innerText();
+            await suggestion.click();
+
+            await page.waitForFunction(() => {
+              const answers = [...document.querySelectorAll("#fq-helper-panel .fq-message.fq-assistant:not(.fq-welcome):not(.fq-typing)")];
+              return answers.some((node) => (node.textContent || "").trim().length > 20);
+            }, null, { timeout: 10000 });
+
+            const answer = await page.locator("#fq-helper-panel .fq-message.fq-assistant:not(.fq-welcome):not(.fq-typing)").last().innerText();
+            if (answer.trim().length < 20) {
+              throw new Error("FQ Helper opened but did not return a useful FAQ answer.");
+            }
+            if (helperPostRequests !== 0) {
+              throw new Error("Paid AI endpoint was called while FQ Helper AI is disabled.");
+            }
+
+            console.log("Live homepage: HTTP " + response.status());
+            console.log("FQ Helper launcher: visible and accessible.");
+            console.log("Chat panel: opened successfully.");
+            console.log("FAQ question: " + question);
+            console.log("FAQ response: received (" + answer.length + " characters).");
+            console.log("Metered AI requests: " + helperPostRequests);
+            if (errors.length) {
+              const helperErrors = errors.filter((message) => /fq-helper/i.test(message));
+              if (helperErrors.length) throw new Error("FQ Helper browser errors: " + helperErrors.join("; "));
+              console.log("Other page JavaScript errors observed: " + errors.length);
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
