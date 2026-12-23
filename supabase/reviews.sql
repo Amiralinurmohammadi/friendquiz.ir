@@ -41,7 +41,7 @@ create policy "Authenticated users can submit one pending FriendQuiz review"
   on public.friendquiz_reviews
   for insert
   to authenticated
-  with check (status = 'pending' and user_id = auth.uid());
+  with check (status = 'pending' and user_id = (select auth.uid()));
 
 revoke all on table public.friendquiz_reviews from anon, authenticated;
 grant select (id, name, rating, comment, created_at, status)

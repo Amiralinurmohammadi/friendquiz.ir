@@ -11,5 +11,7 @@
  */
 window.FRIENDQUIZ_REVIEW_CONFIG = {
   supabaseUrl: "https://klmbahwnrrnraxftfkhk.supabase.co",
-  supabaseAnonKey: "sb_publishable_JwrJ1RbRRXQWXof_bfEimA_QTGcR_HJ"
+  supabaseAnonKey: "sb_publishable_JwrJ1RbRRXQWXof_bfEimA_QTGcR_HJ",
+  // Keep the chat widget hidden until the Edge Function and server-only secrets are verified.
+  fqHelperEnabled: false
 };
