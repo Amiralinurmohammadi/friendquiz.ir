@@ -49,14 +49,14 @@ jobs:
               if "reviews-config.js" not in updated:
                   scripts += '  <script src="/reviews-config.js?v=20261223-3"></script>\n'
               if "assets/js/fq-helper.js" not in updated:
-                  scripts += '  <script src="/assets/js/fq-helper.js?v=20261223-3"></script>\n'
+                  scripts += '  <script src="/assets/js/fq-helper.js?v=20261223-4"></script>\n'
               if scripts:
                   updated = re.sub(r"</body>", scripts + "</body>", updated, count=1, flags=re.I)
 
               # Force a new URL so browser/CDN caches cannot keep the old disabled config or script.
               updated = re.sub(r'(/assets/css/fq-helper\.css)(?:\?[^"\'\s>]*)?', r'\1?v=3', updated)
               updated = re.sub(r'(/reviews-config\.js)(?:\?[^"\'\s>]*)?', r'\1?v=20261223-3', updated)
-              updated = re.sub(r'(/assets/js/fq-helper\.js)(?:\?[^"\'\s>]*)?', r'\1?v=20261223-3', updated)
+              updated = re.sub(r'(/assets/js/fq-helper\.js)(?:\?[^"\'\s>]*)?', r'\1?v=20261223-4', updated)
 
               if updated != source:
                   path.write_text(updated, encoding="utf-8")
