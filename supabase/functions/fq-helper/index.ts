@@ -20,6 +20,10 @@ async function hash(s,key){const cryptoKey=await crypto.subtle.importKey("raw",n
 function answerText(x){if(typeof x.output_text==="string")return x.output_text.trim();return(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim()}
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin")||"";
+ if(req.method==="GET"){
+  const ready=!!(publicKey()&&serviceKey()&&Deno.env.get("SUPABASE_URL")&&Deno.env.get("OPENAI_API_KEY")&&(Deno.env.get("OPENAI_MODEL")||"").trim());
+  return reply({status:ready?"ready":"not_ready"},200,origin);
+ }
  if(req.method==="OPTIONS"){if(origin&&!ORIGINS.has(origin))return new Response(null,{status:403});return new Response(null,{status:204,headers:cors(origin)});}
  if(req.method!=="POST")return reply({error:"Method not allowed."},405,origin);
  if(origin&&!ORIGINS.has(origin))return reply({error:"Origin not allowed."},403,origin);
