@@ -227,11 +227,13 @@
     return t("genericError");
   }
   function parseIdentifier(raw) {
-    let value = String(raw || "").trim().replace(/[\s().-]/g, "");
-    if (value.includes("@")) {
-      // Let Supabase perform the authoritative email validation.
-      return { kind: "email", value };
+    const input = String(raw || "").trim();
+    // Preserve email punctuation (especially the dot in domains such as gmail.com).
+    // Normalize separators only for phone numbers.
+    if (input.includes("@")) {
+      return { kind: "email", value: input.toLowerCase() };
     }
+    let value = input.replace(/[\s().-]/g, "");
     if (value.startsWith("00")) value = "+" + value.slice(2);
     if (/^09\d{9}$/.test(value)) value = "+98" + value.slice(1);
     if (!/^\+[1-9]\d{7,14}$/.test(value)) throw new Error("identifier");
