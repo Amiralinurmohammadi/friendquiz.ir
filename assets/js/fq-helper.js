@@ -70,7 +70,7 @@ const lang=()=>{const v=(document.documentElement.lang||"fa").toLowerCase().spli
 const dark=()=>{try{return document.documentElement.dataset.theme==="dark"||localStorage.getItem("friendQuizTheme")==="dark"}catch(_){return document.documentElement.dataset.theme==="dark"}};
 function load(){try{const a=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");return Array.isArray(a)?a.filter(x=>x&&(x.role==="user"||x.role==="assistant")&&typeof x.content==="string").slice(-12).map(x=>({role:x.role,content:x.content.slice(0,1200)})):[]}catch(_){return[]}}
 let messages=load(),busy=false,opened=false;
-const launcher=document.createElement("button");launcher.id="fq-helper-launcher";launcher.type="button";launcher.setAttribute("aria-haspopup","dialog");launcher.setAttribute("aria-expanded","false");launcher.innerHTML='<span class="fq-helper-mark" aria-hidden="true">FQ</span><span class="fq-helper-ai" aria-hidden="true">AI</span>';document.body.appendChild(launcher);
+const launcher=document.createElement("button");launcher.id="fq-helper-launcher";launcher.type="button";launcher.setAttribute("aria-haspopup","dialog");launcher.setAttribute("aria-expanded","false");launcher.innerHTML='<span class="fq-helper-mark" aria-hidden="true">FQ</span><span class="fq-helper-ai" aria-hidden="true">FAQ</span>';document.body.appendChild(launcher);
 const panel=document.createElement("section");panel.id="fq-helper-panel";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","false");panel.setAttribute("aria-label","FQ Helper");
 panel.innerHTML='<header class="fq-head"><div class="fq-avatar">FQ</div><div class="fq-head-copy"><h2 class="fq-title">FQ Helper</h2><p class="fq-subtitle">Your Friendly AI Assistant</p><span class="fq-status"></span></div><div class="fq-head-actions"><button class="fq-icon-btn fq-clear" type="button">⌫</button><button class="fq-icon-btn fq-close" type="button">×</button></div></header><div class="fq-chat" role="log" aria-live="polite"><div class="fq-message fq-assistant fq-welcome"></div><p class="fq-empty-note"></p><div class="fq-suggestions"></div><div class="fq-message fq-typing"><i></i><i></i><i></i></div></div><form class="fq-compose"><div class="fq-compose-row"><input class="fq-input" type="text" maxlength="1200" autocomplete="off"/><button class="fq-send" type="submit">➤</button></div><p class="fq-privacy"></p></form>';document.body.appendChild(panel);
 const $=s=>panel.querySelector(s),chat=$(".fq-chat"),input=$(".fq-input"),send=$(".fq-send"),typing=$(".fq-typing");
@@ -93,6 +93,7 @@ async function sendMessage(raw){
   messages=messages.slice(-12);saveMessages();render();
  };
  const local=()=>localAnswer(content);
+ if(CONFIG.fqHelperAiEnabled !== true){rememberAnswer(local());busyState(false);return}
  const base=String(CONFIG.supabaseUrl||"").replace(/\/+$/,"");
  const key=String(CONFIG.supabaseAnonKey||"");
  if(!base||!key){rememberAnswer(local());busyState(false);return}
