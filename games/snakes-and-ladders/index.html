@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173b2d">
 <title>مار و پله جنگلی | FriendQuiz</title>
-<meta name="description" content="بازی مار و پله جنگلی FriendQuiz؛ با دوستان یا هوش مصنوعی بازی کن.">
+<meta name="description" content="در مار و پله جنگلی FriendQuiz برای خانه‌های دلخواه چالش دوستانه تعیین کن و با دوستان یا هوش مصنوعی بازی کن.">
 <link rel="canonical" href="https://friendquiz.ir/games/snakes-and-ladders/">
 <style>
 :root{color-scheme:dark;--forest:#153b2d;--deep:#0b241c;--gold:#e5c77e;--cream:#f5edda;--soft:#c6d3bd}
@@ -66,7 +66,24 @@ button,select{font:inherit}
 .footer{text-align:center;color:#a9b99e;font-size:10px;padding:18px 0 30px}
 .modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:18px;background:#04150edb;backdrop-filter:blur(10px)}
 .modal.hidden{display:none}
-.dialog{width:min(480px,100%);border:1px solid #ddc98b88;border-radius:24px;padding:27px;background:radial-gradient(ellipse at top,#426647,#173b2b 60%,#10291f);box-shadow:0 30px 90px #000a;text-align:center}
+.dialog{width:min(480px,100%);max-height:min(90dvh,900px);overflow-y:auto;border:1px solid #ddc98b88;border-radius:24px;padding:27px;background:radial-gradient(ellipse at top,#426647,#173b2b 60%,#10291f);box-shadow:0 30px 90px #000a;text-align:center}
+.challenge-builder{margin:16px 0 4px;padding:14px;border:1px solid #ddc98b55;border-radius:15px;background:#ffffff0b;text-align:start}
+.challenge-builder h3{margin:0 0 7px;color:#f0d99f;font-size:12px}
+.challenge-help,.challenge-safety{margin:0 0 10px;color:#c7d2bd;font-size:10px;line-height:1.9}
+.challenge-safety{padding:8px 10px;border-radius:9px;background:#d6c77b18;color:#eee0b5}
+.challenge-fields{display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px}
+.challenge-fields select,.challenge-fields input{width:100%;min-width:0;padding:10px;border:1px solid #ddc98b66;border-radius:9px;background:#0d2b20;color:#fff;font-size:11px}
+.challenge-fields input::placeholder{color:#c1cdb8}
+.challenge-add{width:100%;margin-top:8px;padding:10px;border:1px solid #ddc98b55;border-radius:9px;background:#d6c77b1c;color:#f4e7c7;font-size:11px;cursor:pointer}
+.challenge-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.challenge-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:9px;background:#ffffff0c;font-size:10px;color:#f5edda}
+.challenge-item span{min-width:0;overflow-wrap:anywhere;line-height:1.7}
+.challenge-remove{flex:0 0 auto;border:1px solid #ffffff2a;border-radius:7px;padding:5px 8px;background:#ffffff0d;color:#f0d9c8;font-size:10px;cursor:pointer}
+.challenge-empty{margin:8px 0 0;color:#b9c9b0;font-size:10px}
+.challenge-task{margin:14px 0 18px;padding:14px;border:1px solid #ddc98b66;border-radius:14px;background:#ffffff12;color:#fff1d2;font-size:15px;font-weight:800;line-height:2;overflow-wrap:anywhere}
+.challenge-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.challenge-actions .action{margin:0}
+.challenge-actions .secondary{background:#ffffff10;color:#eee5d1}
 .dialog h2{font:30px Georgia;margin:5px 0 10px;color:#fff1d3}
 .dialog p{font-size:12px;line-height:1.9;color:#c5d1bc}
 .field{text-align:start;margin:14px 0}.field label{display:block;font-size:11px;color:#e8d9b5;margin-bottom:7px}
@@ -87,7 +104,7 @@ button,select{font:inherit}
 <a class="back" href="/">بازگشت به فرندکوییز ←</a>
 </header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">A LITTLE ADVENTURE IN THE WILD</div><h1>Jungle Snakes &amp; Ladders</h1><p>تاس بنداز، از نردبان‌های چوبی بالا برو و مراقب مارهای جنگل باش.</p></section>
+<section class="hero"><div class="eyebrow">A LITTLE ADVENTURE IN THE WILD</div><h1>Jungle Snakes &amp; Ladders</h1><p>قبل از شروع، برای خانه‌های دلخواه چالش یا مجازات دوستانه بنویس؛ هر بازیکنی روی آن خانه فرود بیاید، همان چالش را می‌بیند. با دوستان بازی کنید و لذت ببرید!</p></section>
 <section class="layout">
 <div class="board-card"><div class="board-title"><b>مسیر ماجراجویی · ۱ تا ۱۰۰</b><span>اولین نفر در خانه ۱۰۰ برنده است</span></div><div class="frame"><div class="board" id="board" aria-label="صفحه بازی مار و پله"></div><svg class="overlay" id="decor" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tokens" id="tokens"></div></div></div>
 <aside class="side">
@@ -100,8 +117,19 @@ button,select{font:inherit}
 <div class="footer">ساخته‌شده برای لحظه‌های خوب کنار دوستان · FriendQuiz</div>
 </main>
 </div>
-<div class="modal" id="setup"><div class="dialog"><div class="eyebrow">FRIENDQUIZ ORIGINAL GAME</div><h2>به جنگل خوش اومدی</h2><p>بازیکن‌ها رو انتخاب کن و برای یک رقابت دوستانه آماده شو.</p><div class="field"><label for="count">تعداد بازیکنان</label><select id="count"><option value="2">۲ بازیکن</option><option value="3">۳ بازیکن</option><option value="4">۴ بازیکن</option></select></div><div class="field"><label>حالت بازی</label><div class="modes"><button class="mode selected" type="button" data-mode="local">دوستان کنار هم</button><button class="mode" type="button" data-mode="ai">بازی با هوش مصنوعی</button></div></div><button class="action" id="start" type="button">شروع ماجراجویی</button></div></div>
+<div class="modal" id="setup"><div class="dialog"><div class="eyebrow">FRIENDQUIZ ORIGINAL GAME</div><h2>به جنگل خوش اومدی</h2><p>بازیکن‌ها رو انتخاب کن و برای یک رقابت دوستانه آماده شو.</p><div class="field"><label for="count">تعداد بازیکنان</label><select id="count"><option value="2">۲ بازیکن</option><option value="3">۳ بازیکن</option><option value="4">۴ بازیکن</option></select></div><div class="field"><label>حالت بازی</label><div class="modes"><button class="mode selected" type="button" data-mode="local">دوستان کنار هم</button><button class="mode" type="button" data-mode="ai">بازی با هوش مصنوعی</button></div></div>
+<div class="challenge-builder">
+<h3>چالش‌ها و مجازات‌های دوستانهٔ خانه‌ها</h3>
+<p class="challenge-help">شمارهٔ خانه را انتخاب کن و کاری را که دوست داری برای آن خانه بنویس. اگر مهرهٔ بازیکنی روی آن خانه متوقف شود، چالش نمایش داده می‌شود.</p>
+<div class="challenge-fields"><select id="challengeSquare" aria-label="شماره خانه"></select><input id="challengeText" type="text" maxlength="140" placeholder="مثلاً یک خاطره خنده‌دار تعریف کن"></div>
+<button class="challenge-add" id="addChallenge" type="button">افزودن چالش به این خانه</button>
+<ul class="challenge-list" id="challengeList" aria-live="polite"></ul>
+<p class="challenge-empty" id="challengeEmpty">هنوز چالشی تعیین نکرده‌ای؛ می‌توانی بدون چالش هم بازی کنی.</p>
+<p class="challenge-safety">چالش‌ها باید بی‌خطر، داوطلبانه و محترمانه باشند. هر بازیکن می‌تواند هر چالشی را رد کند؛ از کار خطرناک، تحقیرآمیز یا اجباری استفاده نکنید.</p>
+</div>
+<button class="action" id="start" type="button">شروع ماجراجویی</button></div></div>
 <div class="modal hidden" id="winner"><div class="dialog"><div class="eyebrow">JUNGLE CHAMPION</div><div class="win" id="winnerName">برنده شدی!</div><p>از دل جنگل گذشتی و به مقصد رسیدی. چه ماجراجویی‌ای!</p><button class="action" id="again" type="button">یک دور دیگه</button><button class="action secondary" id="close" type="button" style="margin-top:10px">دیدن صفحه بازی</button></div></div>
+<div class="modal hidden" id="challengeModal" role="dialog" aria-modal="true" aria-labelledby="challengeTitle"><div class="dialog"><div class="eyebrow">FRIENDQUIZ · HOUSE CHALLENGE</div><h2 id="challengeTitle">چالش خانه</h2><p>بازیکن روی خانه‌ای ایستاد که برایش چالش تعیین کرده‌اید:</p><div class="challenge-task" id="challengeTask"></div><p>می‌توانی این چالش را انجام بدهی یا بدون نگرانی ردش کنی.</p><div class="challenge-actions"><button class="action" id="challengeDone" type="button">انجام شد!</button><button class="action secondary" id="challengeSkip" type="button">رد کردن</button></div></div></div>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),board=$('board'),svg=$('decor'),tokens=$('tokens');
@@ -109,7 +137,7 @@ const colors=['#d45a43','#4e8bc1','#d6b34d','#8d68b8'];
 const names=['بازیکن ۱','بازیکن ۲','بازیکن ۳','بازیکن ۴'];
 const ladders=[[3,22],[8,30],[20,41],[28,55],[36,57],[51,72],[71,92],[80,99]];
 const snakes=[[17,7],[26,10],[43,18],[54,34],[64,60],[87,24],[95,75],[98,79]];
-let ps=[],turn=0,mode='local',busy=false,done=false,sound=true,ctx=null;
+let ps=[],turn=0,mode='local',busy=false,done=false,sound=true,ctx=null,challenges={};
 const pos=n=>{const rowFromBottom=Math.floor((n-1)/10),colInRow=(n-1)%10;return{r:9-rowFromBottom,c:rowFromBottom%2===0?colInRow:9-colInRow}};
 const point=n=>{const p=pos(n);return{x:p.c*100+50,y:p.r*100+50}};
 function svgEl(tag,attrs,parent=svg){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));parent.append(node);return node}
@@ -182,6 +210,44 @@ function chooseWinner(player){
  done=true;busy=false;update();$('winnerName').textContent=player.name+' برنده شد!';
  $('winner').classList.remove('hidden');
 }
+function populateChallengeSquares(){
+ const select=$('challengeSquare');select.innerHTML='';
+ for(let n=2;n<100;n++){const option=document.createElement('option');option.value=String(n);option.textContent='خانه '+n.toLocaleString('fa-IR');select.append(option)}
+}
+function renderChallengeList(){
+ const list=$('challengeList');list.innerHTML='';
+ const entries=Object.entries(challenges).sort((a,b)=>Number(a[0])-Number(b[0]));
+ entries.forEach(([square,task])=>{
+  const item=document.createElement('li');item.className='challenge-item';
+  const label=document.createElement('span');label.textContent='خانه '+Number(square).toLocaleString('fa-IR')+' : '+task;
+  const remove=document.createElement('button');remove.type='button';remove.className='challenge-remove';remove.textContent='حذف';remove.setAttribute('aria-label','حذف چالش خانه '+square);
+  remove.addEventListener('click',()=>{delete challenges[square];renderChallengeList()});
+  item.append(label,remove);list.append(item);
+ });
+ $('challengeEmpty').hidden=entries.length>0;
+}
+function addChallenge(){
+ const square=Number($('challengeSquare').value),task=$('challengeText').value.trim();
+ if(!Number.isInteger(square)||square<2||square>99){alert('شمارهٔ خانه باید بین ۲ تا ۹۹ باشد.');return}
+ if(!task){alert('متن چالش را بنویس.');$('challengeText').focus();return}
+ challenges[square]=task.slice(0,140);
+ $('challengeText').value='';renderChallengeList();
+}
+function askChallenge(player,square,task){
+ return new Promise(resolve=>{
+  $('challengeTitle').textContent=player.name+' · چالش خانه '+Number(square).toLocaleString('fa-IR');
+  $('challengeTask').textContent=task;
+  const modal=$('challengeModal'),doneButton=$('challengeDone'),skipButton=$('challengeSkip');
+  const finish=accepted=>{
+   modal.classList.add('hidden');
+   doneButton.removeEventListener('click',onDone);skipButton.removeEventListener('click',onSkip);
+   resolve(accepted);
+  };
+  const onDone=()=>finish(true),onSkip=()=>finish(false);
+  doneButton.addEventListener('click',onDone);skipButton.addEventListener('click',onSkip);
+  modal.classList.remove('hidden');doneButton.focus();
+ });
+}
 async function takeTurn(isAI=false){
  if(busy||done||(!isAI&&mode==='ai'&&ps[turn]?.ai))return;
  busy=true;update();$('status').textContent='تاس در حال چرخش...';$('hint').textContent='ببینیم شانس با کیه';
@@ -199,6 +265,12 @@ async function takeTurn(isAI=false){
  if(ladder){addLog(player.name+' نردبان چوبی پیدا کرد و به خانه '+ladder[1]+' رفت!');playTone(650,.18);await wait(220);player.pos=ladder[1];placeTokens();await wait(250)}
  if(snake){addLog(player.name+' با مار روبه‌رو شد و به خانه '+snake[1]+' برگشت.');playTone(160,.25,'sawtooth');await wait(220);player.pos=snake[1];placeTokens();await wait(250)}
  if(player.pos===100){chooseWinner(player);return}
+ const task=challenges[player.pos];
+ if(task&&!player.ai){
+  addLog(player.name+' به خانهٔ '+player.pos+' رسید؛ چالش مخصوص این خانه نمایش داده شد.');
+  const completed=await askChallenge(player,player.pos,task);
+  addLog(completed?player.name+' چالش خانهٔ '+player.pos+' را انجام داد.':player.name+' چالش خانهٔ '+player.pos+' را رد کرد؛ ادامهٔ بازی آزادانه است.');
+ }
  turn=(turn+1)%ps.length;busy=false;update();
  $('status').textContent='نوبت توست!';$('hint').textContent='برای پرتاب تاس لمس کن';
  if(mode==='ai'&&ps[turn].ai)setTimeout(()=>takeTurn(true),700);
@@ -216,6 +288,8 @@ document.querySelectorAll('.mode').forEach(button=>button.addEventListener('clic
  document.querySelectorAll('.mode').forEach(item=>item.classList.remove('selected'));
  button.classList.add('selected');mode=button.dataset.mode;
 }));
+$('addChallenge').addEventListener('click',addChallenge);
+$('challengeText').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addChallenge()}});
 $('start').addEventListener('click',startGame);
 $('roll').addEventListener('click',()=>takeTurn(false));
 $('dice').addEventListener('click',()=>takeTurn(false));
@@ -223,7 +297,7 @@ $('new').addEventListener('click',()=>$('setup').classList.remove('hidden'));
 $('again').addEventListener('click',startGame);
 $('close').addEventListener('click',()=>$('winner').classList.add('hidden'));
 $('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent='صدا: '+(sound?'روشن':'خاموش');if(sound)playTone(520)});
-drawBoard();showDie(1);startGame();$('setup').classList.remove('hidden');
+drawBoard();populateChallengeSquares();renderChallengeList();showDie(1);startGame();$('setup').classList.remove('hidden');
 })();
 </script>
 </body>
