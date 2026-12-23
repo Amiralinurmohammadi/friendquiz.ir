@@ -34,6 +34,11 @@ create table if not exists public.custom_quiz_answers (
  foreign key(question_id,correct_option_id)
   references public.custom_quiz_options(question_id,id) on delete cascade
 );
+create index if not exists custom_quiz_orders_owner_id_idx
+  on public.custom_quiz_orders(owner_id);
+create index if not exists custom_quiz_answers_question_option_idx
+  on public.custom_quiz_answers(question_id,correct_option_id);
+
 alter table public.custom_quiz_orders enable row level security;
 alter table public.custom_quiz_questions enable row level security;
 alter table public.custom_quiz_options enable row level security;
