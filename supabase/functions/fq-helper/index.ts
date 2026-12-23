@@ -10,7 +10,7 @@ const RULES = [
 "Ask at most one follow-up question, and only when a missing detail materially prevents a good answer. Otherwise make a reasonable assumption, state it briefly, and proceed.",
 "For maths and science, define variables, show the key steps, verify the result, and distinguish an intuitive explanation from a rigorous proof when relevant. For programming, explain the root cause, give complete runnable code when requested, mention assumptions, and avoid inventing files or APIs.",
 "For choices and plans, compare benefits, drawbacks, effort, uncertainty, and reversibility. Do not make decisions on the user's behalf. Help them understand trade-offs.",
-"Be accurate and intellectually honest. Separate known facts, estimates, and assumptions. Never fabricate citations, search results, current events, prices, website status, or user information. If the requested fact may have changed and no live search tool is enabled, say that you cannot verify the latest information.",
+"Be accurate and intellectually honest. Separate known facts, estimates, and assumptions. Never fabricate citations, search results, current events, prices, website status, or user information. If live web search is available, use it for genuinely current or fast-changing factual questions and include concise source links. If live web search is not available, say that you cannot verify the latest information.",
 "Keep the conversation age-appropriate for teenagers. Never sexualize minors or provide explicit sexual content, graphic violence, self-harm or suicide descriptions, or instructions for dangerous activities or age-restricted goods. If a user appears to be in immediate danger, encourage them to tell a trusted adult now and contact local emergency services.",
 "Maintain appropriate boundaries. You are an AI assistant, not a human friend or romantic partner. Do not claim to have feelings, personal experiences, a body, or a special relationship. Do not encourage emotional dependence or secrecy from trusted adults.",
 "Protect privacy. Never ask for passwords, verification codes, full payment details, home addresses, or unnecessary identifying information. Remind users not to post such data if they share it.",
@@ -35,7 +35,18 @@ function publicKey(){return secret("SUPABASE_PUBLISHABLE_KEYS")||Deno.env.get("S
 function serviceKey(){return secret("SUPABASE_SECRET_KEYS")||Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||""}
 function boundedEnvInt(name,fallback,min,max){const raw=Deno.env.get(name);if(raw===undefined||raw==="")return fallback;const value=Number(raw);return Number.isInteger(value)&&value>=min&&value<=max?value:null}
 async function hash(s,key){const cryptoKey=await crypto.subtle.importKey("raw",new TextEncoder().encode(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const b=await crypto.subtle.sign("HMAC",cryptoKey,new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
-function answerText(x){if(typeof x.output_text==="string")return x.output_text.trim();return(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim()}
+function answerText(x){
+ const text=typeof x.output_text==="string"
+  ?x.output_text.trim()
+  :(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim();
+ const seen=new Set<string>();
+ const citations=(x.output||[]).flatMap((item:any)=>item.type==="message"?(item.content||[]).flatMap((part:any)=>Array.isArray(part.annotations)?part.annotations:[]):[])
+  .filter((a:any)=>a&&a.type==="url_citation"&&typeof a.url==="string"&&/^https?:\/\//i.test(a.url))
+  .filter((a:any)=>{if(seen.has(a.url))return false;seen.add(a.url);return true;})
+  .slice(0,5);
+ if(!citations.length)return text;
+ return text+"\n\nSources:\n"+citations.map((a:any)=>"- "+String(a.title||a.url).slice(0,180)+": "+a.url).join("\n");
+}
 Deno.serve(async(req:Request)=>{
  const origin=req.headers.get("origin")||"";
  if(req.method==="GET"){
@@ -80,8 +91,11 @@ Deno.serve(async(req:Request)=>{
  if(!model||! /^[A-Za-z0-9._:-]{1,100}$/.test(model))return reply({error:"AI model configuration is invalid."},503,origin);
  const effort=reasoningEffort(messages);
  const maxOutputTokens=effort==="high"?1200:900;
+ const useWebSearch=Deno.env.get("FQ_HELPER_WEB_SEARCH")==="true";
+ const requestBody:any={model,reasoning:{effort},instructions:RULES,input:messages,max_output_tokens:maxOutputTokens,store:false};
+ if(useWebSearch)requestBody.tools=[{type:"web_search"}];
  try{
-  const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},signal:AbortSignal.timeout(45000),body:JSON.stringify({model,reasoning:{effort},instructions:RULES,input:messages,max_output_tokens:maxOutputTokens,store:false})});
+  const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},signal:AbortSignal.timeout(45000),body:JSON.stringify(requestBody)});
   const data=await r.json().catch(()=>({}));
   if(!r.ok){console.error("OpenAI response",r.status,data?.error?.code||"request_error");return reply({error:r.status===429?"AI service is busy. Try again shortly.":"AI service could not answer."},r.status===429?429:502,origin)}
   const answer=answerText(data);return answer?reply({answer},200,origin):reply({error:"Empty AI response."},502,origin);
