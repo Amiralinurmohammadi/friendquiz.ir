@@ -140,6 +140,69 @@ jobs:
             const dayDivider = page.locator("#fq-helper-panel .fq-day-divider");
             await dayDivider.first().waitFor({ state: "visible", timeout: 10000 });
 
+            // Regression: clearing chat while a server request is pending must discard its late response.
+            await page.route("**/functions/v1/fq-helper", async (route) => {
+              await new Promise((resolve) => setTimeout(resolve, 1200));
+              try {
+                await route.fulfill({
+                  status: 200,
+                  contentType: "application/json",
+                  body: JSON.stringify({ answer: "This late test response must not be stored." })
+                });
+              } catch {
+                // An aborted request is the expected result when the chat is cleared.
+              }
+            });
+            await page.evaluate(() => { window.FRIENDQUIZ_REVIEW_CONFIG.fqHelperAiEnabled = true; });
+            const pendingRequest = page.waitForRequest((request) =>
+              request.url().includes("/functions/v1/fq-helper") && request.method() === "POST"
+            );
+            await chatInput.fill("clear-in-flight-regression-test");
+            await chatInput.press("Enter");
+            await pendingRequest;
+            page.once("dialog", (dialog) => dialog.accept());
+            await page.locator("#fq-helper-panel .fq-clear").click();
+            await page.waitForFunction(() => {
+              const raw = localStorage.getItem("fqHelperChatHistoryV2");
+              return !raw || JSON.parse(raw).length === 0;
+            }, null, { timeout: 10000 });
+            await page.waitForTimeout(1600);
+            const afterClear = await page.evaluate(() =>
+              JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]")
+            );
+            if (afterClear.length !== 0) {
+              throw new Error("A late response repopulated chat history after the user cleared it.");
+            }
+
+            // Responsive smoke test: launcher and chat panel must fit a narrow mobile viewport.
+            const mobile = await browser.newPage({
+              viewport: { width: 390, height: 844 },
+              isMobile: true,
+              hasTouch: true,
+              locale: "fa-IR"
+            });
+            try {
+              const mobileResponse = await mobile.goto("https://friendquiz.ir/?fq-mobile-check=" + Date.now(), {
+                waitUntil: "domcontentloaded",
+                timeout: 60000
+              });
+              if (!mobileResponse || !mobileResponse.ok()) {
+                throw new Error("FriendQuiz mobile homepage did not return HTTP success.");
+              }
+              const mobileLauncher = mobile.locator("#fq-helper-launcher");
+              await mobileLauncher.waitFor({ state: "visible", timeout: 25000 });
+              await mobileLauncher.click();
+              const mobilePanel = mobile.locator("#fq-helper-panel.fq-open");
+              await mobilePanel.waitFor({ state: "visible", timeout: 10000 });
+              const panelBounds = await mobilePanel.boundingBox();
+              if (!panelBounds || panelBounds.x < 0 || panelBounds.x + panelBounds.width > 390) {
+                throw new Error("FQ Helper chat panel overflows the mobile viewport.");
+              }
+              console.log("Mobile FQ Helper: launcher and chat panel fit a 390px viewport.");
+            } finally {
+              await mobile.close();
+            }
+
             console.log("Live homepage: HTTP " + response.status());
             console.log("FQ Helper launcher: visible and accessible.");
             console.log("Chat panel: opened successfully.");
