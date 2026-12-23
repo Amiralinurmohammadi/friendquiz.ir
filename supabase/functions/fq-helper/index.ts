@@ -10,7 +10,7 @@ const RULES = [
 "Useful links: Home https://friendquiz.ir/ ; Friend Coin https://friendquiz.ir/games/friend-coin/ ; Friendship Fortune https://friendquiz.ir/fortune/ ; Custom Quiz info https://friendquiz.ir/custom-quiz/ ; About https://friendquiz.ir/about/ .",
 "Never claim to inspect private accounts, balances, payments, emails, or profiles. Never ask for passwords, verification codes, or payment-card details. Do not invent features or prices. Do not claim to change settings, add coins, or complete payments. If uncertain, say so and refer to the site administrator. Keep answers under 100 words where possible."
 ].join("\n");
-function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}}
+function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Vary":"Origin"}}
 function reply(body,status,origin){return new Response(JSON.stringify(body),{status,headers:{...cors(origin),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
 function secret(name){const raw=Deno.env.get(name);if(!raw)return"";try{return JSON.parse(raw).default||""}catch{return""}}
 function publicKey(){return secret("SUPABASE_PUBLISHABLE_KEYS")||Deno.env.get("SUPABASE_ANON_KEY")||""}
