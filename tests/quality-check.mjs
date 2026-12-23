@@ -171,7 +171,15 @@ try {
     "const LEGACY_HISTORY_KEY=",
     "if(CONFIG.fqHelperAiEnabled !== true)",
     "priorAssistant",
-    "fqHelperChatHistoryV1"
+    "fqHelperChatHistoryV1",
+    "activeRequestController",
+    "requestSequence",
+    "AbortController",
+    "signal:controller.signal",
+    "cancelPendingRequest();messages=[];",
+    "timeout:",
+    "offline:",
+    "unavailable:"
   ]) {
     if (!helperClient.includes(token)) errors.push("FQ Helper daily chat is missing: " + token);
   }
@@ -192,9 +200,26 @@ try {
     "store:false",
     'Deno.env.get("FQ_HELPER_WEB_SEARCH")==="true"',
     "url_citation",
-    "age-appropriate for teenagers"
+    "age-appropriate for teenagers",
+    "latest.length>900",
+    'Deno.env.get("OPENAI_API_KEY")'
   ]) {
     if (!helperFunction.includes(token)) errors.push("FQ Helper server is missing: " + token);
+  }
+  const reasoningStart = helperFunction.indexOf("function reasoningEffort");
+  const corsStart = helperFunction.indexOf("function cors", reasoningStart);
+  const reasoningSource = reasoningStart >= 0 && corsStart > reasoningStart
+    ? helperFunction.slice(reasoningStart, corsStart) : "";
+  if (!reasoningSource || /چرا|\bwhy\b|\bwarum\b|por qué/i.test(reasoningSource)) {
+    errors.push("FQ Helper must reserve high reasoning for clearly complex requests, not generic why-questions.");
+  }
+  const quotaCall = helperFunction.indexOf("/rest/v1/rpc/consume_fq_helper_rate_limit");
+  const apiSecretCheck = helperFunction.indexOf('const key=Deno.env.get("OPENAI_API_KEY")');
+  if (apiSecretCheck < 0 || quotaCall < 0 || apiSecretCheck > quotaCall) {
+    errors.push("FQ Helper must check server AI configuration before consuming the user's quota.");
+  }
+  if (/OPENAI_API_KEY/.test(helperClient)) {
+    errors.push("OpenAI API secrets must never appear in the browser client.");
   }
 
   // Verify that all home-page language descriptions match the four shipped locales.
