@@ -148,6 +148,49 @@ try {
       if (!/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) errors.push(file + ": custom quiz info page must remain noindex until checkout is live.");
     } catch { errors.push("Missing expected custom quiz page: " + file); }
   }
+
+  // Public launch safety checks for the currently incomplete FQ Helper service.
+  const reviewConfig = await readFile(path.join(root, "reviews-config.js"), "utf8");
+  if (!/fqHelperEnabled:\s*false/.test(reviewConfig)) {
+    errors.push("FQ Helper must remain disabled until its Edge Function and server secrets are verified.");
+  }
+  const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
+  const helperGuard = helperClient.indexOf("if(CONFIG.fqHelperEnabled !== true) return;");
+  const helperLauncher = helperClient.indexOf('document.body.appendChild(launcher)');
+  if (helperGuard < 0 || (helperLauncher >= 0 && helperGuard > helperLauncher)) {
+    errors.push("FQ Helper must check its feature flag before creating a public chat launcher.");
+  }
+
+  // Verify that all home-page language descriptions match the four shipped locales.
+  for (const file of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, file), "utf8");
+    if (/supports Persian, English and German\.|unterstützt Persisch, Englisch und Deutsch\.|از سه زبان فارسی، انگلیسی و آلمانی پشتیبانی می‌کند/i.test(html)) {
+      errors.push(file + ": stale three-language description remains.");
+    }
+  }
+
+  // Check that SQL keeps direct table access closed and server-only quota calls restricted.
+  const coinSql = await readFile(path.join(root, "supabase/fq-coin-leaderboard.sql"), "utf8");
+  for (const token of [
+    "alter table public.fq_coin_scores enable row level security",
+    "revoke all on table public.fq_coin_scores from anon, authenticated",
+    "grant execute on function public.collect_fq_coin() to authenticated",
+    'returns table("position" bigint'
+  ]) {
+    if (!coinSql.toLowerCase().includes(token.toLowerCase())) errors.push("FQ Coin SQL missing security requirement: " + token);
+  }
+  const helperSql = await readFile(path.join(root, "supabase/migrations/20261223_fq_helper_daily_quota.sql"), "utf8");
+  if (!/set search_path\s*=\s*''/i.test(helperSql) ||
+      !/grant execute on function public\.consume_fq_helper_rate_limit\(text,integer,integer,integer\) to service_role/i.test(helperSql) ||
+      !/drop function if exists public\.consume_fq_helper_rate_limit\(text,integer,integer\)/i.test(helperSql)) {
+    errors.push("FQ Helper quota migration is missing hardened search_path, overload cleanup, or service-only execute grant.");
+  }
+
+  // Keep the approved Snakes & Ladders introduction intact.
+  const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
+  if (!snakes.includes("تأکید می‌کنم، هر کاری می‌تونید بنویسید، بازی کنید و لذت ببرید!")) {
+    errors.push("Snakes & Ladders approved Persian introduction changed or is missing.");
+  }
 } finally {
   await rm(tempDir, { recursive: true, force: true });
 }
