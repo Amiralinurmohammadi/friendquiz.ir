@@ -1701,7 +1701,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "feature2sub": "Puntuación y resumen al final",
   "feature3": "Adaptado al móvil",
   "feature3sub": "Botones y teclado",
-  "start": "Empezar el test",
+  "start": "Empezar el test de muestra",
   "customQuizCta": "Crear un test personalizado",
   "navGames": "Juegos",
   "navUniversity": "Academia FriendQuiz",
@@ -1804,7 +1804,18 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "reviewSubmitted": "Hemos recibido tu opinión. Se publicará después de revisarla.",
   "reviewSendError": "No se pudo enviar tu opinión. Inténtalo de nuevo en unos minutos.",
   "reviewCountLabel": "opiniones publicadas",
-  "footer": "¿Quieres tu propio test personalizado? Escríbeme por Telegram:"
+  "footer": "¿Quieres tu propio test personalizado? Escríbeme por Telegram:",
+  "trialNote": "Prueba primero este test de muestra gratuito y después crea tu propio test personalizado.",
+  "customQuizPromoKicker": "TU SIGUIENTE PASO",
+  "customQuizPromoTitle": "¡Ahora crea tu propio test personalizado!",
+  "customQuizPromoText": "Elige tus preguntas y opciones y crea un enlace exclusivo para compartir con tus amigos.",
+  "customQuizPromoCta": "Crear un test personalizado",
+  "reviewLoginRequired": "Inicia sesión o crea una cuenta antes de enviar una opinión.",
+  "reviewLoginButton": "Inicia sesión o regístrate para opinar",
+  "reviewAlreadySubmitted": "¡Gracias por tu opinión sobre FriendQuiz! Cada cuenta puede enviar una sola opinión y no puede editarla ni volver a enviarla.",
+  "reviewThankYouButton": "Gracias por tu opinión",
+  "reviewAccessError": "No se pudo comprobar el estado de tu opinión. Inténtalo de nuevo.",
+
 };
   PAGE_COPY.es = {
   "credentialKicker": "FRIENDQUIZ · DIPLOMAS DE AMISTAD",
@@ -1887,9 +1898,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   store.set(LANG_KEY, state.lang);
 
   function t(key) {
-    return (COPY[state.lang] && COPY[state.lang][key]) ||
-      (PAGE_COPY[state.lang] && PAGE_COPY[state.lang][key]) ||
-      COPY.fa[key] || PAGE_COPY.fa[key] || "";
+    const localized = (COPY[state.lang] && COPY[state.lang][key]) ||
+      (PAGE_COPY[state.lang] && PAGE_COPY[state.lang][key]);
+    if (localized) return localized;
+    return (COPY.en && COPY.en[key]) || (PAGE_COPY.en && PAGE_COPY.en[key]) || key;
   }
 
   // Localised numbers: ۱۰ in Persian, 10 in English/German

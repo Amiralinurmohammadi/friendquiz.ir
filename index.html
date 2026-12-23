@@ -1771,7 +1771,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "feature2sub": "Puntuación y resumen al final",
   "feature3": "Adaptado al móvil",
   "feature3sub": "Botones y teclado",
-  "start": "Empezar el test",
+  "start": "Empezar el test de muestra",
   "customQuizCta": "Crear un test personalizado",
   "navGames": "Juegos",
   "navUniversity": "Academia FriendQuiz",
@@ -1874,7 +1874,18 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "reviewSubmitted": "Hemos recibido tu opinión. Se publicará después de revisarla.",
   "reviewSendError": "No se pudo enviar tu opinión. Inténtalo de nuevo en unos minutos.",
   "reviewCountLabel": "opiniones publicadas",
-  "footer": "¿Quieres tu propio test personalizado? Escríbeme por Telegram:"
+  "footer": "¿Quieres tu propio test personalizado? Escríbeme por Telegram:",
+  "trialNote": "Prueba primero este test de muestra gratuito y después crea tu propio test personalizado.",
+  "customQuizPromoKicker": "TU SIGUIENTE PASO",
+  "customQuizPromoTitle": "¡Ahora crea tu propio test personalizado!",
+  "customQuizPromoText": "Elige tus preguntas y opciones y crea un enlace exclusivo para compartir con tus amigos.",
+  "customQuizPromoCta": "Crear un test personalizado",
+  "reviewLoginRequired": "Inicia sesión o crea una cuenta antes de enviar una opinión.",
+  "reviewLoginButton": "Inicia sesión o regístrate para opinar",
+  "reviewAlreadySubmitted": "¡Gracias por tu opinión sobre FriendQuiz! Cada cuenta puede enviar una sola opinión y no puede editarla ni volver a enviarla.",
+  "reviewThankYouButton": "Gracias por tu opinión",
+  "reviewAccessError": "No se pudo comprobar el estado de tu opinión. Inténtalo de nuevo.",
+
 };
   PAGE_COPY.es = {
   "credentialKicker": "FRIENDQUIZ · DIPLOMAS DE AMISTAD",
@@ -1917,7 +1928,17 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "reviewOfFive": "de 5 estrellas",
   "certificateNameRequired": "Escribe el nombre de la persona para crear el diploma.",
   "certificateNameTooShort": "El nombre debe contener al menos 2 caracteres.",
-  "certificateDownloadedShare": "La imagen del diploma se ha descargado. Ya puedes compartirla."
+  "certificateDownloadedShare": "La imagen del diploma se ha descargado. Ya puedes compartirla.",
+  "faq5Question": "¿Qué es FriendQuiz?",
+  "faq5Intro1": "FriendQuiz es un test en línea gratuito y entretenido para descubrir cuánto conoces los gustos de tus amigos. Las preguntas tratan sobre comida favorita, música, aficiones, viajes y decisiones cotidianas. Elige las respuestas que creas que mejor representan a tu amistad, consulta el resultado y conversa sobre vuestras elecciones. La experiencia está pensada para divertirse y compartir buenos momentos.",
+  "faq5Intro2": "No necesitas crear una cuenta ni instalar una aplicación para hacer el test de amistad. Abre la página y elige tu idioma. FriendQuiz funciona en navegadores de móviles, tabletas y ordenadores y está disponible en persa, inglés, alemán y español. Al terminar, verás tu puntuación y un resumen de tus respuestas que podrás compartir.",
+  "faq6Question": "¿Cómo se hace el test de amistad?",
+  "faq6Step1": "Elige tu idioma en el selector de idiomas.",
+  "faq6Step2": "Pulsa «Empezar el test de muestra» para mostrar las preguntas.",
+  "faq6Step3": "En cada pregunta, elige la opción que mejor coincida con los gustos de tu amistad.",
+  "faq6Step4": "Al terminar, revisa tu puntuación y el resumen de respuestas. Puedes repetir el test cuando quieras.",
+  "faq6Conclusion": "Para empezar, vuelve a la sección del test y selecciona el idioma que prefieras. Responde según lo que sabes de tu amistad. Al terminar, revisa tu puntuación y tus respuestas. Comparte un resultado divertido o empieza una nueva ronda.",
+
 };
 
   const LANG_NAMES = { fa: "فارسی", en: "English", de: "Deutsch", es: "Español" };
@@ -1948,9 +1969,10 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   store.set(LANG_KEY, state.lang);
 
   function t(key) {
-    return (COPY[state.lang] && COPY[state.lang][key]) ||
-      (PAGE_COPY[state.lang] && PAGE_COPY[state.lang][key]) ||
-      COPY.fa[key] || PAGE_COPY.fa[key] || "";
+    const localized = (COPY[state.lang] && COPY[state.lang][key]) ||
+      (PAGE_COPY[state.lang] && PAGE_COPY[state.lang][key]);
+    if (localized) return localized;
+    return (COPY.en && COPY.en[key]) || (PAGE_COPY.en && PAGE_COPY.en[key]) || key;
   }
 
   // Localised numbers: ۱۰ in Persian, 10 in English/German

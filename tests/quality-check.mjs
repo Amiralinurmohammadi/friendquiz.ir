@@ -1,0 +1,160 @@
+import { readdir, readFile, stat, mkdtemp, writeFile, rm } from "node:fs/promises";
+import path from "node:path";
+import os from "node:os";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+const warnings = [];
+const htmlFiles = [];
+const sourceFiles = [];
+
+async function walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if ([".git", "node_modules", ".next", "dist"].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) await walk(full);
+    else if (entry.isFile()) {
+      if (entry.name.endsWith(".html")) htmlFiles.push(full);
+      if (/\.(?:js|mjs|cjs)$/.test(entry.name)) sourceFiles.push(full);
+    }
+  }
+}
+function rel(file) { return path.relative(root, file).split(path.sep).join("/"); }
+function checkJs(source, label, tempDir) {
+  const file = path.join(tempDir, "check-" + Math.random().toString(36).slice(2) + ".js");
+  return writeFile(file, source, "utf8").then(() => {
+    const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+    if (result.status !== 0) errors.push("JavaScript syntax: " + label + "\n" + (result.stderr || result.stdout).trim());
+  });
+}
+function extractKeys(text, marker, locale) {
+  const markerAt = text.indexOf(marker);
+  if (markerAt < 0) return [];
+  let start = text.indexOf(locale + ": {", markerAt);
+  if (start < 0 || text.indexOf("};", markerAt) < start) return [];
+  start = text.indexOf("{", start);
+  let depth = 0, quote = "", escape = false, end = -1;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (escape) escape = false;
+      else if (ch === "\\") escape = true;
+      else if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") { quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) { end = i; break; }
+  }
+  if (end < 0) return [];
+  const body = text.slice(start + 1, end);
+  return [...body.matchAll(/^\s{2,8}(?:["']?)([A-Za-z][A-Za-z0-9_]*)["']?\s*:/gm)].map(m => m[1]);
+}
+function extractAssignedKeys(text, assignment) {
+  const at = text.indexOf(assignment);
+  if (at < 0) return [];
+  const start = text.indexOf("{", at);
+  let depth = 0, quote = "", escape = false, end = -1;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) {
+      if (escape) escape = false;
+      else if (ch === "\\") escape = true;
+      else if (ch === quote) quote = "";
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") { quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) { end = i; break; }
+  }
+  if (end < 0) return [];
+  const body = text.slice(start + 1, end);
+  return [...body.matchAll(/^\s{2,8}(?:["']?)([A-Za-z][A-Za-z0-9_]*)["']?\s*:/gm)].map(m => m[1]);
+}
+function resolveLocalPath(urlPath) {
+  let target = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
+  if (!target || target === "/") target = "/index.html";
+  const candidate = path.join(root, target.replace(/^\/+/, ""));
+  return candidate;
+}
+await walk(root);
+const tempDir = await mkdtemp(path.join(os.tmpdir(), "friendquiz-check-"));
+try {
+  for (const file of sourceFiles) {
+    const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+    if (result.status !== 0) errors.push("JavaScript syntax: " + rel(file) + "\n" + (result.stderr || result.stdout).trim());
+  }
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const idCounts = new Map();
+    for (const match of html.matchAll(/\bid=["']([^"']+)["']/gi)) idCounts.set(match[1], (idCounts.get(match[1]) || 0) + 1);
+    for (const [id, count] of idCounts) if (count > 1) errors.push(rel(file) + ": duplicate id '" + id + "' (" + count + ")");
+    if (!/<meta\s+name=["']viewport["']/i.test(html)) warnings.push(rel(file) + ": missing viewport meta");
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      const attrs = match[1] || "";
+      if (/\bsrc\s*=|application\/(?:ld\+json|json)|text\/template/i.test(attrs)) continue;
+      await checkJs(match[2], rel(file) + " inline script", tempDir);
+    }
+    for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
+      const ref = match[1].trim();
+      if (!ref || /^(?:https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i.test(ref)) continue;
+      let targetUrl;
+      try { targetUrl = new URL(ref, "https://local.test/" + rel(file)); } catch { continue; }
+      const target = resolveLocalPath(targetUrl.pathname);
+      let exists = false;
+      try { exists = (await stat(target)).isFile(); } catch {}
+      if (!exists) {
+        try { exists = (await stat(path.join(target, "index.html"))).isFile(); } catch {}
+      }
+      if (!exists) warnings.push(rel(file) + ": unresolved local reference " + ref);
+    }
+  }
+
+  const home = await readFile(path.join(root, "index.html"), "utf8");
+  for (const lang of ["fa", "en", "de"]) {
+    if (!extractKeys(home, "const COPY = {", lang).length) errors.push("Could not read COPY." + lang);
+    if (!extractKeys(home, "const PAGE_COPY = {", lang).length) errors.push("Could not read PAGE_COPY." + lang);
+  }
+  const baseCopy = extractKeys(home, "const COPY = {", "fa");
+  const esCopy = extractAssignedKeys(home, "COPY.es = {");
+  const basePage = extractKeys(home, "const PAGE_COPY = {", "fa");
+  const esPage = extractAssignedKeys(home, "PAGE_COPY.es = {");
+  for (const key of baseCopy) if (!esCopy.includes(key)) errors.push("Spanish COPY missing: " + key);
+  for (const key of basePage) if (!esPage.includes(key)) errors.push("Spanish PAGE_COPY missing: " + key);
+
+  if (/COPY\.fa\[key\]|PAGE_COPY\.fa\[key\]/.test(home.slice(home.indexOf("function t(key)"), home.indexOf("// Localised numbers")))) {
+    errors.push("Translator still falls back to Persian for missing strings.");
+  }
+
+  const sitemap = await readFile(path.join(root, "sitemap.xml"), "utf8");
+  if (!sitemap.includes("https://friendquiz.ir/games/snakes-and-ladders/")) errors.push("Sitemap is missing the Snakes & Ladders page.");
+  for (const match of sitemap.matchAll(/<loc>(https:\/\/friendquiz\.ir([^<]*))<\/loc>/g)) {
+    const localPath = match[2] || "/";
+    const target = resolveLocalPath(localPath);
+    let exists = false;
+    try { exists = (await stat(target)).isFile(); } catch {}
+    if (!exists) {
+      try { exists = (await stat(path.join(target, "index.html"))).isFile(); } catch {}
+    }
+    if (!exists) errors.push("Sitemap URL has no matching file: " + match[1]);
+  }
+
+  for (const file of ["custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"]) {
+    try {
+      const html = await readFile(path.join(root, file), "utf8");
+      if (!/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) errors.push(file + ": custom quiz info page must remain noindex until checkout is live.");
+    } catch { errors.push("Missing expected custom quiz page: " + file); }
+  }
+} finally {
+  await rm(tempDir, { recursive: true, force: true });
+}
+for (const warning of warnings) console.warn("WARN " + warning);
+if (errors.length) {
+  for (const error of errors) console.error("FAIL " + error);
+  console.error("\nFriendQuiz checks failed: " + errors.length + " error(s), " + warnings.length + " warning(s).");
+  process.exitCode = 1;
+} else {
+  console.log("FriendQuiz checks passed across " + htmlFiles.length + " HTML pages and " + sourceFiles.length + " JavaScript files. Warnings: " + warnings.length + ".");
+}
