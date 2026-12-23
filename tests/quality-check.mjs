@@ -183,8 +183,15 @@ try {
   for (const token of [
     ".slice(-30)",
     "daily conversation",
-    "max_output_tokens:650",
+    '"gpt-6.2-sol"',
+    "function reasoningEffort(messages:any[])",
+    'reasoning:{effort}',
+    "maxOutputTokens=effort",
+    "remainingChars=18000",
+    "AbortSignal.timeout(45000)",
     "store:false",
+    'Deno.env.get("FQ_HELPER_WEB_SEARCH")==="true"',
+    "url_citation",
     "age-appropriate for teenagers"
   ]) {
     if (!helperFunction.includes(token)) errors.push("FQ Helper server is missing: " + token);
