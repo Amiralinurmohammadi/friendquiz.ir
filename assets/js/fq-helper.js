@@ -187,7 +187,7 @@ async function sendMessage(raw){
  };
  const local=()=>localAnswer(content,messages.slice(-8));
  if(CONFIG.fqHelperAiEnabled !== true){rememberAnswer(local());busyState(false);return}
- const base=String(CONFIG.supabaseUrl||"").replace(/\\/+$/,"");
+ const base=String(CONFIG.supabaseUrl||"").replace(/\/+$/, "");
  const key=String(CONFIG.supabaseAnonKey||"");
  if(!base||!key){rememberAnswer(local());busyState(false);return}
  try{
