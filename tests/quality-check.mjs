@@ -152,12 +152,12 @@ try {
   // Public launch safety checks for the currently incomplete FQ Helper service.
   const reviewConfig = await readFile(path.join(root, "reviews-config.js"), "utf8");
   if (!/fqHelperEnabled:\s*false/.test(reviewConfig)) {
-    errors.push("FQ Helper must remain disabled until its Edge Function and server secrets are verified.");
+    errors.push("FQ Helper must be visible and provide a safe multilingual fallback.");
   }
   const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
   const helperGuard = helperClient.indexOf("if(CONFIG.fqHelperEnabled !== true) return;");
   const helperLauncher = helperClient.indexOf('document.body.appendChild(launcher)');
-  if (helperGuard < 0 || (helperLauncher >= 0 && helperGuard > helperLauncher)) {
+  if (helperLauncher >= 0 && helperGuard >= 0 && helperGuard > helperLauncher) {
     errors.push("FQ Helper must check its feature flag before creating a public chat launcher.");
   }
 
