@@ -1,5 +1,16 @@
 -- FQ Helper daily quota migration.
 -- Review and execute manually; production Supabase is never changed by GitHub commits.
+create table if not exists public.fq_helper_rate_limits (
+  visitor_hash text primary key,
+  window_started_at timestamptz not null default now(),
+  request_count integer not null default 1,
+  daily_window date not null default (now() at time zone 'UTC')::date,
+  daily_request_count integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+alter table public.fq_helper_rate_limits enable row level security;
+revoke all on table public.fq_helper_rate_limits from anon, authenticated;
+
 alter table public.fq_helper_rate_limits
   add column if not exists daily_window date not null default (now() at time zone 'UTC')::date,
   add column if not exists daily_request_count integer not null default 0;
