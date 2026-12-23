@@ -59,7 +59,13 @@ begin
 end;
 $$;
 
-revoke all on function public.consume_fq_helper_rate_limit(text,integer,integer) from public, anon, authenticated;
+do $
+begin
+  if to_regprocedure('public.consume_fq_helper_rate_limit(text,integer,integer)') is not null then
+    execute 'revoke all on function public.consume_fq_helper_rate_limit(text,integer,integer) from public, anon, authenticated';
+  end if;
+end
+$;
 revoke all on function public.consume_fq_helper_rate_limit(text,integer,integer,integer) from public, anon, authenticated;
 grant execute on function public.consume_fq_helper_rate_limit(text,integer,integer,integer) to service_role;
 
