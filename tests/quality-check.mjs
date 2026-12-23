@@ -182,7 +182,7 @@ try {
   const helperFunction = await readFile(path.join(root, "supabase/functions/fq-helper/index.ts"), "utf8");
   for (const token of [
     ".slice(-30)",
-    "daily conversation",
+    "day-to-day conversation",
     '"gpt-6.2-sol"',
     "function reasoningEffort(messages:any[])",
     'reasoning:{effort}',
