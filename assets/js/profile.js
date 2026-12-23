@@ -151,7 +151,7 @@
     ageField.hidden = !signup;
     genderField.hidden = !signup;
     confirmField.hidden = !signup;
-    byId("fqAge").required = signup;
+    byId("fqAge").required = false;
     byId("fqConfirmPassword").required = signup;
     loginTab.classList.toggle("is-active", !signup);
     signupTab.classList.toggle("is-active", signup);
@@ -253,11 +253,11 @@
     let age = null;
     const ageText = byId("fqAge").value.trim();
     if (mode === "signup") {
-      age = Number(ageText);
+      age = ageText ? Number(ageText) : null;
       if (displayName.length < 2 || displayName.length > 30) {
         setStatus("fqAuthStatus", t("nameError"), "error"); return;
       }
-      if (!Number.isInteger(age) || age < 13 || age > 99) {
+      if (age !== null && (!Number.isInteger(age) || age < 13 || age > 99)) {
         setStatus("fqAuthStatus", t("ageError"), "error"); return;
       }
       if (password.length < 8) { setStatus("fqAuthStatus", t("weakPassword"), "error"); return; }
@@ -308,7 +308,7 @@
       }
     } catch (error) {
       const message = String(error && error.message || "").toLowerCase();
-      const knownError = message.includes("sms") || message.includes("phone provider") ? t("phoneUnavailable") : (message.includes("invalid login credentials") || message.includes("already registered") || (message.includes("password") && (message.includes("at least") || message.includes("short"))) ? friendlyError(error) : t("debugError") + String(error && error.message || "Unknown error").slice(0, 180));
+      const knownError = message.includes("sms") || message.includes("phone provider") ? t("phoneUnavailable") : friendlyError(error);
       setStatus("fqAuthStatus", knownError, "error");
     } finally {
       submit.disabled = false;
