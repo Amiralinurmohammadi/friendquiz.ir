@@ -65,6 +65,11 @@ jobs:
               throw new Error("FriendQuiz homepage did not return HTTP success.");
             }
 
+            const publicConfig = await page.evaluate(() => window.FRIENDQUIZ_REVIEW_CONFIG || {});
+            if (publicConfig.fqHelperEnabled !== true || publicConfig.fqHelperAiEnabled !== false) {
+              throw new Error("FQ Helper must be visible while paid AI remains disabled.");
+            }
+
             const launcher = page.locator("#fq-helper-launcher");
             await launcher.waitFor({ state: "visible", timeout: 25000 });
             const label = await launcher.getAttribute("aria-label");
