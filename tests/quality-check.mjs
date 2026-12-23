@@ -280,6 +280,21 @@ try {
     }
   }
 
+  // FQ Coin account changes must never display a previous user's delayed balance or leaderboard result.
+  const coinClient = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
+  for (const token of [
+    "let authRequestVersion = 0;",
+    "let balanceRequestSequence = 0;",
+    "if (changed) {",
+    "balance = nextUser ? 0 : readBalance();",
+    "const isCurrentRequest = () =>",
+    "requestId === balanceRequestSequence",
+    "const requestUserId = accountUser.id;",
+    "if (!isCurrentUser()) return;"
+  ]) {
+    if (!coinClient.includes(token)) errors.push("FQ Coin account-switch race protection is missing: " + token);
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید";
