@@ -816,6 +816,17 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 
 /* FriendQuiz family-and-friendship header mark */
 .brand-heart{object-fit:cover;display:block;padding:0;border-radius:16px;background:#21113c;border:1px solid rgba(255,255,255,.35);box-shadow:0 7px 20px rgba(80,35,120,.2);}
+
+/* Trial-to-custom-quiz journey */
+.trial-note{margin:11px 0 0!important;color:var(--muted);font-size:13px!important;line-height:1.9}
+.custom-quiz-promo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;margin:22px 0;padding:20px;border:1px solid var(--pink);border-radius:17px;background:linear-gradient(120deg,var(--pink-soft),var(--surface-2));text-align:start}
+.custom-quiz-promo-copy{min-width:0}
+.custom-quiz-promo-kicker{display:inline-block;margin-bottom:5px;color:var(--pink-dark);font-size:11px;font-weight:900;letter-spacing:.04em}
+.custom-quiz-promo h3{margin:0 0 5px;color:var(--text);font-size:19px;font-weight:900;line-height:1.6}
+.custom-quiz-promo p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+.custom-quiz-promo>.btn{min-width:175px;text-align:center}
+@media(max-width:600px){.custom-quiz-promo{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px;text-align:center}.custom-quiz-promo>.btn{width:100%;max-width:none}}
+
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
   <link rel="stylesheet" href="/assets/css/profile.css?v=2">
@@ -873,6 +884,7 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       <span class="badge" data-i18n="badge">کوییز • ۱۰ سؤال</span>
       <h2 data-i18n="ready">چقدر دوستت رو می‌شناسی؟</h2>
       <p data-i18n="intro">به ۱۰ سؤال درباره‌ی علایق دوستت جواب بده. در پایان امتیاز و خلاصه‌ی انتخاب‌ها را می‌بینی.</p>
+      <p class="trial-note" data-i18n="trialNote">اول این کوییز آزمایشی رایگان رو امتحان کن؛ بعد آزمون شخصی خودت رو بساز.</p>
       <div class="actions">
         <button id="startBtn" class="btn primary" type="button" data-i18n="start">شروع کوییز</button>
         <a class="btn secondary" href="/en/custom-quiz/" data-i18n="customQuizCta">ساخت آزمون شخصی</a>
@@ -922,6 +934,15 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
     <p data-i18n="resultText"></p>
     <div class="score-box"><div id="correctCount"></div><div id="finalScore" class="score-number"></div><div id="resultMessage" class="result-message"></div></div>
     <div id="answerList" class="interest-list" aria-label="خلاصه پاسخ‌های آزمون" data-i18n-label="answerSummaryLabel"></div>
+
+    <section class="custom-quiz-promo" aria-labelledby="customQuizPromoTitle">
+      <div class="custom-quiz-promo-copy">
+        <span class="custom-quiz-promo-kicker" data-i18n="customQuizPromoKicker">قدم بعدی</span>
+        <h3 id="customQuizPromoTitle" data-i18n="customQuizPromoTitle">حالا آزمون شخصی خودت رو بساز!</h3>
+        <p data-i18n="customQuizPromoText">سؤال‌ها و گزینه‌های دلخواهت رو انتخاب کن و یک لینک اختصاصی برای دوستات بساز.</p>
+      </div>
+      <a class="btn primary" href="/custom-quiz/" data-i18n="customQuizPromoCta">ساخت آزمون شخصی</a>
+    </section>
 
     <div class="certificate-tools">
       <h3 id="certificateHeading" data-i18n="certificateHeading">مدرک افتخاری دوستی شما</h3>
@@ -1196,8 +1217,13 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       feature2sub: "امتیاز و خلاصه در پایان",
       feature3: "مناسب موبایل",
       feature3sub: "دکمه‌ها و کیبورد",
-      start: "شروع کوییز",
+      start: "شروع کوییز آزمایشی",
+      trialNote: "اول این کوییز آزمایشی رایگان رو امتحان کن؛ بعد آزمون شخصی خودت رو بساز.",
       customQuizCta: "ساخت آزمون شخصی",
+      customQuizPromoKicker: "قدم بعدی",
+      customQuizPromoTitle: "حالا آزمون شخصی خودت رو بساز!",
+      customQuizPromoText: "سؤال‌ها و گزینه‌های دلخواهت رو انتخاب کن و یک لینک اختصاصی برای دوستات بساز.",
+      customQuizPromoCta: "ساخت آزمون شخصی",
       navGames: "بازی‌های مخصوص",
       navUniversity: "دانشگاه FriendQuiz",
       navAbout: "درباره FriendQuiz",
@@ -1318,8 +1344,13 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       feature2sub: "Score & summary at the end",
       feature3: "Mobile friendly",
       feature3sub: "Buttons & keyboard",
-      start: "Start quiz",
+      start: "Start the free sample",
+      trialNote: "Try this free sample quiz first, then create a custom quiz of your own.",
       customQuizCta: "Create a custom quiz",
+      customQuizPromoKicker: "YOUR NEXT STEP",
+      customQuizPromoTitle: "Ready to create your own quiz?",
+      customQuizPromoText: "Choose your own questions and answers, then share a unique quiz link with your friends.",
+      customQuizPromoCta: "Create your custom quiz",
       navGames: "Special games",
       navUniversity: "FriendQuiz Academy",
       navAbout: "About FriendQuiz",
@@ -1440,8 +1471,13 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       feature2sub: "Punkte & Übersicht am Ende",
       feature3: "Für Handys optimiert",
       feature3sub: "Buttons & Tastatur",
-      start: "Quiz starten",
+      start: "Kostenloses Beispiel starten",
+      trialNote: "Teste zuerst dieses kostenlose Beispiel und erstelle danach dein eigenes Quiz.",
       customQuizCta: "Eigenes Quiz erstellen",
+      customQuizPromoKicker: "DEIN NÄCHSTER SCHRITT",
+      customQuizPromoTitle: "Erstelle jetzt dein persönliches Quiz!",
+      customQuizPromoText: "Wähle eigene Fragen und Antworten aus und teile anschließend deinen persönlichen Quiz-Link mit Freunden.",
+      customQuizPromoCta: "Eigenes Quiz erstellen",
       navGames: "Spezielle Spiele",
       navUniversity: "FriendQuiz Akademie",
       navAbout: "Über FriendQuiz",
@@ -1551,6 +1587,13 @@ footer: "Want your own custom quiz? Message me on Telegram:"
 footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     },
     es: {
+      start: "Probar el quiz de muestra",
+      trialNote: "Prueba primero este quiz gratuito y después crea tu propio quiz personalizado.",
+      customQuizCta: "Crear un quiz personalizado",
+      customQuizPromoKicker: "TU SIGUIENTE PASO",
+      customQuizPromoTitle: "¡Crea tu propio quiz personalizado!",
+      customQuizPromoText: "Elige tus preguntas y respuestas y comparte un enlace exclusivo con tus amigos.",
+      customQuizPromoCta: "Crear mi quiz",
       reviewsTitle: "Opiniones de los usuarios",
       reviewsSubtitle: "Comparte tu experiencia con FriendQuiz.",
       reviewFormTitle: "Deja tu opinión",
