@@ -7,6 +7,7 @@ on:
     paths:
       - "assets/css/fq-helper.css"
       - "assets/js/fq-helper.js"
+      - "reviews-config.js"
       - "supabase/functions/fq-helper/**"
       - "supabase/config.toml"
       - ".github/workflows/fq-helper-global-inject.yml"
@@ -22,11 +23,12 @@ jobs:
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Add shared widget assets to all pages
+      - name: Add and version shared widget assets on all pages
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
+
           changed = []
           for path in Path(".").rglob("*.html"):
               if ".git" in path.parts:
@@ -34,19 +36,32 @@ jobs:
               source = path.read_text(encoding="utf-8")
               if not re.search(r"</head>", source, flags=re.I) or not re.search(r"</body>", source, flags=re.I):
                   continue
+
               updated = source
               if "fq-helper.css" not in updated:
-                  updated = re.sub(r"</head>", '  <link rel="stylesheet" href="/assets/css/fq-helper.css?v=1">\n</head>', updated, count=1, flags=re.I)
+                  updated = re.sub(
+                      r"</head>",
+                      '  <link rel="stylesheet" href="/assets/css/fq-helper.css?v=2">\n</head>',
+                      updated, count=1, flags=re.I
+                  )
+
               scripts = ""
               if "reviews-config.js" not in updated:
-                  scripts += '  <script src="/reviews-config.js"></script>\n'
+                  scripts += '  <script src="/reviews-config.js?v=20261223-2"></script>\n'
               if "assets/js/fq-helper.js" not in updated:
-                  scripts += '  <script src="/assets/js/fq-helper.js"></script>\n'
+                  scripts += '  <script src="/assets/js/fq-helper.js?v=20261223-2"></script>\n'
               if scripts:
                   updated = re.sub(r"</body>", scripts + "</body>", updated, count=1, flags=re.I)
+
+              # Force a new URL so browser/CDN caches cannot keep the old disabled config or script.
+              updated = re.sub(r'(/assets/css/fq-helper\.css)(?:\?[^"\'\s>]*)?', r'\1?v=2', updated)
+              updated = re.sub(r'(/reviews-config\.js)(?:\?[^"\'\s>]*)?', r'\1?v=20261223-2', updated)
+              updated = re.sub(r'(/assets/js/fq-helper\.js)(?:\?[^"\'\s>]*)?', r'\1?v=20261223-2', updated)
+
               if updated != source:
                   path.write_text(updated, encoding="utf-8")
                   changed.append(str(path))
+
           print("Updated HTML pages:", len(changed))
           PY
       - name: Commit widget injection
@@ -55,8 +70,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- '*.html'
           if ! git diff --cached --quiet; then
-            git commit -m "Add FQ Helper widget to all HTML pages"
+            git commit -m "Version FQ Helper assets on all HTML pages"
             git push origin HEAD:main
           else
-            echo "All HTML pages already contain FQ Helper."
+            echo "All HTML pages already contain current FQ Helper assets."
           fi
