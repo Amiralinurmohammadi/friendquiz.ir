@@ -93,7 +93,7 @@ async function sendMessage(raw){
   messages=messages.slice(-12);saveMessages();render();
  };
  const local=()=>localAnswer(content);
- const base=String(CONFIG.supabaseUrl||"").replace(/\\/+$/,"");
+ const base=String(CONFIG.supabaseUrl||"").replace(/\/+$/,"");
  const key=String(CONFIG.supabaseAnonKey||"");
  if(!base||!key){rememberAnswer(local());busyState(false);return}
  try{
