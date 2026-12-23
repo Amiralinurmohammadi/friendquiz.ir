@@ -1,0 +1,46 @@
+// FQ Helper Supabase Edge Function. OpenAI secrets stay server-side.
+const ORIGINS = new Set(["https://friendquiz.ir","https://www.friendquiz.ir"]);
+const RULES = [
+"You are FQ Helper, the friendly website-support assistant for FriendQuiz.",
+"Reply in the language of the latest user message: Persian, English, German, or Spanish. Be clear, friendly, brief, and age-appropriate.",
+"Public facts: FriendQuiz is a web-based friendship quiz platform in Persian, English, German, and Spanish. The Friend Coin page adds one virtual FQ Coin per tap; these coins are entertainment points, not money or cryptocurrency. Guest coins remain on that device; sign-in is needed for leaderboard participation.",
+"Accounts use the account/profile feature; email confirmation may be required. Phone registration depends on SMS-provider setup, so do not promise it is active.",
+"The Friendship Fortune page is Yalda-themed and says it is available only from 16:00 to 08:00 Tehran time during Yalda, one fortune per person per Yalda night. Do not say it is currently active unless confirmed by the user.",
+"The Custom Quiz page is informational and explicitly warns users not to pay or enter card details until official payment and delivery are activated. Never claim orders or payments are currently available.",
+"Useful links: Home https://friendquiz.ir/ ; Friend Coin https://friendquiz.ir/games/friend-coin/ ; Friendship Fortune https://friendquiz.ir/fortune/ ; Custom Quiz info https://friendquiz.ir/custom-quiz/ ; About https://friendquiz.ir/about/ .",
+"Never claim to inspect private accounts, balances, payments, emails, or profiles. Never ask for passwords, verification codes, or payment-card details. Do not invent features or prices. Do not claim to change settings, add coins, or complete payments. If uncertain, say so and refer to the site administrator. Keep answers under 100 words where possible."
+].join("\n");
+function cors(origin){return{"Access-Control-Allow-Origin":ORIGINS.has(origin)?origin:"https://friendquiz.ir","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}}
+function reply(body,status,origin){return new Response(JSON.stringify(body),{status,headers:{...cors(origin),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}})}
+function secret(name){const raw=Deno.env.get(name);if(!raw)return"";try{return JSON.parse(raw).default||""}catch{return""}}
+function publicKey(){return secret("SUPABASE_PUBLISHABLE_KEYS")||Deno.env.get("SUPABASE_ANON_KEY")||""}
+function serviceKey(){return secret("SUPABASE_SECRET_KEYS")||Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||""}
+async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
+function answerText(x){if(typeof x.output_text==="string")return x.output_text.trim();return(x.output||[]).flatMap((a:any)=>a.type==="message"?(a.content||[]).filter((c:any)=>c.type==="output_text").map((c:any)=>c.text):[]).join("\n").trim()}
+Deno.serve(async(req:Request)=>{
+ const origin=req.headers.get("origin")||"";
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors(origin)});
+ if(req.method!=="POST")return reply({error:"Method not allowed."},405,origin);
+ if(origin&&!ORIGINS.has(origin))return reply({error:"Origin not allowed."},403,origin);
+ const pub=publicKey();if(!pub||req.headers.get("apikey")!==pub)return reply({error:"Unauthorized."},401,origin);
+ const raw=await req.text();if(raw.length>18000)return reply({error:"Request too large."},413,origin);
+ let body:any;try{body=JSON.parse(raw)}catch{return reply({error:"Invalid request."},400,origin)}
+ const messages=(Array.isArray(body.messages)?body.messages:[]).slice(-10).filter((m:any)=>m&&(m.role==="user"||m.role==="assistant")&&typeof m.content==="string"&&m.content.trim()).map((m:any)=>({role:m.role,content:m.content.trim().slice(0,1200)}));
+ if(!messages.length||messages[messages.length-1].role!=="user")return reply({error:"Send a message first."},400,origin);
+ const ip=req.headers.get("cf-connecting-ip")||(req.headers.get("x-forwarded-for")||"").split(",")[0].trim();
+ const visitor=await hash(ip?"ip:"+ip:"client:"+String(body.clientId||"browser").slice(0,80));
+ const url=Deno.env.get("SUPABASE_URL")||"",service=serviceKey();
+ if(!url||!service)return reply({error:"Support service is not configured."},503,origin);
+ try{
+  const quota=await fetch(url.replace(/\/+$/,"")+"/rest/v1/rpc/consume_fq_helper_rate_limit",{method:"POST",headers:{"apikey":service,"Authorization":"Bearer "+service,"Content-Type":"application/json"},body:JSON.stringify({p_visitor_hash:visitor,p_limit:10,p_window_seconds:60})});
+  if(!quota.ok){console.error("Rate limit RPC failed",quota.status);return reply({error:"Support service is not configured."},503,origin)}
+  if(await quota.json()!==true)return reply({error:"Too many messages. Try again shortly."},429,origin);
+ }catch(e){console.error("Rate check error",e);return reply({error:"Support service unavailable."},503,origin)}
+ const key=Deno.env.get("OPENAI_API_KEY");if(!key)return reply({error:"AI service is not configured."},503,origin);
+ try{
+  const r=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({model:Deno.env.get("OPENAI_MODEL")||"gpt-6-luna",instructions:RULES,input:messages,max_output_tokens:450,store:false})});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok){console.error("OpenAI response",r.status,data?.error?.code||"request_error");return reply({error:r.status===429?"AI service is busy. Try again shortly.":"AI service could not answer."},r.status===429?429:502,origin)}
+  const answer=answerText(data);return answer?reply({answer},200,origin):reply({error:"Empty AI response."},502,origin);
+ }catch(e){console.error("OpenAI request failed",e);return reply({error:"AI service unavailable."},502,origin)}
+});
