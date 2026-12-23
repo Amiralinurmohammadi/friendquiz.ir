@@ -2,11 +2,6 @@ name: FriendQuiz live FQ Helper browser test
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/fq-helper-browser-smoke.yml
   workflow_run:
     workflows:
       - pages build and deployment
@@ -20,7 +15,7 @@ permissions:
 
 jobs:
   browser-smoke:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout deployed source
@@ -93,11 +88,54 @@ jobs:
               throw new Error("Paid AI endpoint was called while FQ Helper AI is disabled.");
             }
 
+            // Keep a multi-day conversation and more than the old 12-message limit.
+            const chatInput = page.locator("#fq-helper-panel .fq-input");
+            for (let turn = 0; turn < 7; turn += 1) {
+              await chatInput.fill("سلام");
+              await chatInput.press("Enter");
+              const expectedMessages = 2 + ((turn + 1) * 2);
+              await page.waitForFunction((expected) => {
+                const history = JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]");
+                return history.length >= expected && history.at(-1)?.role === "assistant";
+              }, expectedMessages, { timeout: 10000 });
+            }
+
+            const savedHistory = await page.evaluate(() =>
+              JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]")
+            );
+            if (savedHistory.length < 16 || savedHistory.length > 500) {
+              throw new Error("Daily chat history did not retain the expected messages.");
+            }
+
+            // Simulate reopening the same browser after fifteen days.
+            const oldTimestamp = Date.now() - (15 * 24 * 60 * 60 * 1000);
+            await page.evaluate((timestamp) => {
+              const history = JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]");
+              history.forEach((message) => { message.at = timestamp; });
+              localStorage.setItem("fqHelperChatHistoryV2", JSON.stringify(history));
+            }, oldTimestamp);
+
+            await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+            const reloadedLauncher = page.locator("#fq-helper-launcher");
+            await reloadedLauncher.waitFor({ state: "visible", timeout: 25000 });
+            await reloadedLauncher.click();
+            await page.locator("#fq-helper-panel.fq-open").waitFor({ state: "visible", timeout: 10000 });
+
+            const persisted = await page.evaluate(() =>
+              JSON.parse(localStorage.getItem("fqHelperChatHistoryV2") || "[]")
+            );
+            if (persisted.length < 16 || persisted.some((message) => message.at > oldTimestamp + 1000)) {
+              throw new Error("FQ Helper history expired or was lost after a multi-day browser reload.");
+            }
+            const dayDivider = page.locator("#fq-helper-panel .fq-day-divider");
+            await dayDivider.first().waitFor({ state: "visible", timeout: 10000 });
+
             console.log("Live homepage: HTTP " + response.status());
             console.log("FQ Helper launcher: visible and accessible.");
             console.log("Chat panel: opened successfully.");
-            console.log("FAQ question: " + question);
-            console.log("FAQ response: received (" + answer.length + " characters).");
+            console.log("Daily chat starter: " + question);
+            console.log("Daily chat response: received (" + answer.length + " characters).");
+            console.log("Chat history: " + persisted.length + " messages retained after 15 simulated days.");
             console.log("Metered AI requests: " + helperPostRequests);
             if (errors.length) {
               const helperErrors = errors.filter((message) => /fq-helper/i.test(message));
