@@ -190,7 +190,7 @@ try {
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید";
   if (!snakes.includes(approvedSnakesCopy) ||
-      !snakes.includes('hero:' + JSON.stringify(approvedSnakesCopy))) {
+      !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy))) {
     errors.push("Snakes & Ladders approved Persian introduction changed or is missing.");
   }
 } finally {
