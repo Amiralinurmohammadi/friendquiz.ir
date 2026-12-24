@@ -46,6 +46,3 @@ with check (
   and name = ((select auth.uid())::text || '/avatar.webp')
   and owner_id = (select auth.uid()::text)
 );
-
-comment on table storage.buckets is
-  'Supabase Storage buckets; FriendQuiz uses the avatars bucket for public profile photos.';
