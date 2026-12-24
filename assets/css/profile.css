@@ -45,3 +45,33 @@
 .fq-profile-field select:focus { outline:2px solid var(--pink); outline-offset:2px; }
 .fq-profile-game-link { display:block; margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--pink-soft); color:var(--pink-dark); font-size:12px; font-weight:900; text-align:center; text-decoration:none; }
 .fq-profile-game-link:hover { border-color:var(--pink); }
+
+
+/* Profile avatar uploads */
+.fq-profile-avatar { overflow: hidden; }
+.fq-profile-avatar img, .profile-avatar img {
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:inherit;
+  object-fit:cover;
+}
+.fq-profile-field input[type="file"] {
+  min-height:42px;
+  padding:8px;
+  direction:ltr;
+  text-align:start;
+  font-size:11px;
+}
+.fq-profile-field input[type="file"]::file-selector-button {
+  margin-inline-end:8px;
+  padding:7px 10px;
+  border:0;
+  border-radius:8px;
+  background:var(--pink-soft);
+  color:var(--pink-dark);
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+}
+.fq-profile-photo-control { margin:0 0 14px; }
