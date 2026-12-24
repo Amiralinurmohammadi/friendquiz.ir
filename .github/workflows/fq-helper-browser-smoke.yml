@@ -65,6 +65,53 @@ jobs:
               throw new Error("FriendQuiz homepage did not return HTTP success.");
             }
 
+            // Regression: a selected profile image must never expand beyond its circular avatar.
+            const avatarLayout = await page.evaluate(() => {
+              const stylesheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
+                .find((link) => link.href.includes("/assets/css/profile.css"));
+              if (!stylesheet || !stylesheet.sheet) throw new Error("Profile stylesheet did not load.");
+
+              const host = document.createElement("div");
+              host.style.cssText = "position:fixed;left:-10000px;top:0;display:flex;gap:12px;";
+              document.body.appendChild(host);
+
+              function measure(className, tagName) {
+                const frame = document.createElement(tagName);
+                frame.className = className;
+                const image = document.createElement("img");
+                image.alt = "";
+                image.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+                frame.appendChild(image);
+                host.appendChild(frame);
+                const outer = frame.getBoundingClientRect();
+                const inner = image.getBoundingClientRect();
+                return {
+                  width: outer.width,
+                  height: outer.height,
+                  imageWidth: inner.width,
+                  imageHeight: inner.height,
+                  overflow: getComputedStyle(frame).overflow,
+                  radius: getComputedStyle(frame).borderRadius
+                };
+              }
+
+              const nav = measure("profile-avatar", "span");
+              const account = measure("fq-profile-avatar", "div");
+              host.remove();
+              return { nav, account };
+            });
+            for (const [label, frame, expected] of [
+              ["navigation avatar", avatarLayout.nav, 34],
+              ["account avatar", avatarLayout.account, 52]
+            ]) {
+              if (Math.abs(frame.width - expected) > 1 || Math.abs(frame.height - expected) > 1 ||
+                  frame.imageWidth > frame.width + 1 || frame.imageHeight > frame.height + 1 ||
+                  frame.overflow !== "hidden" || frame.radius !== "50%") {
+                throw new Error(label + " photo overflowed its circular frame: " + JSON.stringify(frame));
+              }
+            }
+            console.log("Profile avatar regression: 34px and 52px photos stay clipped inside circular frames.");
+
             const publicConfig = await page.evaluate(() => window.FRIENDQUIZ_REVIEW_CONFIG || {});
             if (publicConfig.fqHelperEnabled !== true || publicConfig.fqHelperAiEnabled !== false) {
               throw new Error("FQ Helper must be visible while paid AI remains disabled.");
