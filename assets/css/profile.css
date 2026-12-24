@@ -75,3 +75,53 @@
   cursor:pointer;
 }
 .fq-profile-photo-control { margin:0 0 14px; }
+
+
+/* Avatar sizing regression guard: profile images must stay inside their round frames. */
+.profile-avatar,
+.fq-profile-avatar {
+  position:relative;
+  aspect-ratio:1 / 1;
+  overflow:hidden;
+  border-radius:50%;
+  box-sizing:border-box;
+  isolation:isolate;
+}
+.profile-avatar {
+  flex:0 0 34px;
+  width:34px;
+  min-width:34px;
+  max-width:34px;
+  height:34px;
+  min-height:34px;
+  max-height:34px;
+}
+.fq-profile-avatar {
+  flex:0 0 52px;
+  width:52px;
+  min-width:52px;
+  max-width:52px;
+  height:52px;
+  min-height:52px;
+  max-height:52px;
+}
+.fq-profile-avatar > img,
+.profile-avatar > img {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  box-sizing:border-box !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  pointer-events:none;
+}
