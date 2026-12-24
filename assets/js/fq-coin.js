@@ -35,7 +35,13 @@
       virtualDescription:"FQ Coin فقط امتیاز سرگرمی در FriendQuiz است؛ ارز دیجیتال، پول قابل برداشت یا دارایی مالی نیست و ارزش نقدی ندارد.",
       howTitle:"چطور بازی کنیم؟",
       howDescription:"هر بار که روی سکه کلیک یا لمس کنی، دقیقاً یک کوین به موجودی اضافه می‌شود. برای رقابت در جدول امتیازات، با حساب کاربری وارد شو.",
-      footerBack:"بازگشت به همه بازی‌های FriendQuiz", limitReached:"به سقف شمارش این نسخه رسیدی."
+      footerBack:"بازگشت به همه بازی‌های FriendQuiz", limitReached:"به سقف شمارش این نسخه رسیدی.",
+      batchTitle:"ثبت گروهی سکه‌ها", batchPending:"{count} سکه آماده ثبت است.",
+      batchConfirm:"ثبت {count} سکه", batchSending:"در حال ثبت {count} سکه…",
+      batchSuccess:"{count} سکه یک‌جا ثبت شد.", batchPartial:"{count} سکه ثبت شد؛ {remaining} سکه باقی مانده است.",
+      batchEmpty:"برای جمع‌کردن سکه، روی سکه بزن.", batchHint:"تعداد لمس‌ها را جمع کن و همه را با یک بار تأیید ثبت کن.",
+      batchDailyLimit:"سقف روزانهٔ ۵۰۰ سکه تکمیل شده است.", batchTryAgain:"درخواست سریع بود؛ چند لحظه بعد دوباره ثبت کن.",
+      batchError:"ثبت گروهی انجام نشد. دوباره تلاش کن؛ سکه‌های ثبت‌نشده محفوظ‌اند."
     },
     en: {
       back:"Back to special games", language:"Language", theme:"Toggle light and dark mode",
@@ -60,7 +66,13 @@
       virtualHeading:"In-game virtual points",
       virtualDescription:"FQ Coin is only a fun score inside FriendQuiz. It is not cryptocurrency, cash, a withdrawable balance, or a financial asset, and has no cash value.",
       howTitle:"How to play", howDescription:"Each tap adds exactly one coin. Sign in to compete on the shared leaderboard.",
-      footerBack:"Back to all FriendQuiz games", limitReached:"You have reached this version's counting limit."
+      footerBack:"Back to all FriendQuiz games", limitReached:"You have reached this version's counting limit.",
+      batchTitle:"Confirm coins together", batchPending:"{count} coins are ready to be saved.",
+      batchConfirm:"Save {count} coins", batchSending:"Saving {count} coins…",
+      batchSuccess:"{count} coins saved together.", batchPartial:"{count} coins saved; {remaining} remain pending.",
+      batchEmpty:"Tap the coin to collect coins.", batchHint:"Collect your taps, then confirm them all at once.",
+      batchDailyLimit:"The daily limit of 500 coins has been reached.", batchTryAgain:"That was too fast. Please try again in a moment.",
+      batchError:"The batch could not be saved. Try again; your pending coins are safe."
     },
     es: {
       back:"Volver a los juegos", language:"Idioma", theme:"Cambiar entre modo claro y oscuro",
@@ -86,7 +98,13 @@
       virtualHeading:"Puntos virtuales del juego",
       virtualDescription:"FQ Coin es solo una puntuación divertida dentro de FriendQuiz. No es una criptomoneda, dinero en efectivo, un saldo retirable ni un activo financiero; no tiene valor monetario.",
       howTitle:"¿Cómo se juega?", howDescription:"Cada toque añade exactamente una moneda. Inicia sesión para competir en la clasificación compartida.",
-      footerBack:"Volver a todos los juegos de FriendQuiz", limitReached:"Has alcanzado el límite de recuento de esta versión."
+      footerBack:"Volver a todos los juegos de FriendQuiz", limitReached:"Has alcanzado el límite de recuento de esta versión.",
+      batchTitle:"Confirmar monedas juntas", batchPending:"Hay {count} monedas listas para guardar.",
+      batchConfirm:"Guardar {count} monedas", batchSending:"Guardando {count} monedas…",
+      batchSuccess:"Se guardaron {count} monedas a la vez.", batchPartial:"Se guardaron {count}; quedan {remaining} pendientes.",
+      batchEmpty:"Toca la moneda para recoger monedas.", batchHint:"Acumula tus toques y confírmalos todos de una vez.",
+      batchDailyLimit:"Se alcanzó el límite diario de 500 monedas.", batchTryAgain:"Demasiado rápido. Inténtalo de nuevo en un momento.",
+      batchError:"No se pudo guardar el lote. Inténtalo de nuevo; tus monedas pendientes siguen guardadas."
     },
     de: {
       back:"Zurück zu den Spezialspielen", language:"Sprache", theme:"Hell- und Dunkelmodus wechseln",
@@ -112,7 +130,13 @@
       virtualHeading:"Virtuelle Spielpunkte",
       virtualDescription:"FQ Coin ist nur ein Spielpunkt innerhalb von FriendQuiz. Es handelt sich nicht um Kryptowährung, auszahlbares Geld oder einen finanziellen Vermögenswert und hat keinen Geldwert.",
       howTitle:"So funktioniert es", howDescription:"Jeder Tipp fügt genau einen Coin hinzu. Melde dich an, um in der gemeinsamen Rangliste mitzuspielen.",
-      footerBack:"Zurück zu allen FriendQuiz-Spielen", limitReached:"Du hast die Zählgrenze dieser Version erreicht."
+      footerBack:"Zurück zu allen FriendQuiz-Spielen", limitReached:"Du hast die Zählgrenze dieser Version erreicht.",
+      batchTitle:"Coins gemeinsam bestätigen", batchPending:"{count} Coins sind zum Speichern bereit.",
+      batchConfirm:"{count} Coins speichern", batchSending:"{count} Coins werden gespeichert…",
+      batchSuccess:"{count} Coins wurden zusammen gespeichert.", batchPartial:"{count} Coins gespeichert; {remaining} bleiben ausstehend.",
+      batchEmpty:"Tippe auf die Münze, um Coins zu sammeln.", batchHint:"Sammle deine Tipps und bestätige sie alle auf einmal.",
+      batchDailyLimit:"Das Tageslimit von 500 Coins wurde erreicht.", batchTryAgain:"Das ging zu schnell. Bitte versuche es gleich erneut.",
+      batchError:"Das Paket konnte nicht gespeichert werden. Versuche es erneut; ausstehende Coins bleiben erhalten."
     }
   };
 
@@ -122,7 +146,10 @@
   let client = null;
   let accountUser = null;
   let serverReady = false;
-  let coinRequestPending = false;
+  let pendingCoins = 0;
+  let batchRequestPending = false;
+  let batchControls = null;
+  let batchStatusMessage = "";
   let noteOverride = "";
 
   function safeGet(key) {
@@ -154,7 +181,7 @@
   function t(key) { return COPY[language][key] || COPY.fa[key] || ""; }
 
   function updateBalance() {
-    $("balance").textContent = formatNumber(balance);
+    $("balance").textContent = formatNumber(accountUser ? balance + pendingCoins : balance);
     const next = (Math.floor(balance / 100) + 1) * 100;
     const progress = balance % 100;
     $("nextTarget").textContent = formatNumber(next);
@@ -166,7 +193,55 @@
       ? (serverReady ? t("serverSaved") : t("serverConnecting"))
       : (storageAvailable ? t("guestLocal") : t("storageUnavailable")));
     $("storageNote").textContent = note;
-    $("coinButton").disabled = !!accountUser && (!serverReady || coinRequestPending);
+    $("coinButton").disabled = !!accountUser && !serverReady;
+    updateBatchControls();
+  }
+
+  function updateBatchControls() {
+    if (!batchControls) return;
+    batchControls.section.hidden = !accountUser;
+    batchControls.heading.textContent = t("batchTitle");
+    const count = pendingCoins;
+    batchControls.summary.textContent = t("batchPending").replace("{count}", formatNumber(count));
+    batchControls.button.textContent = t("batchConfirm").replace("{count}", formatNumber(count));
+    batchControls.button.disabled = batchRequestPending || !serverReady || count < 1;
+    batchControls.status.textContent = batchStatusMessage || t(count > 0 ? "batchHint" : "batchEmpty");
+  }
+
+  function initBatchControls() {
+    const panel = document.querySelector(".game-panel");
+    if (!panel || batchControls) return;
+
+    const section = document.createElement("section");
+    section.className = "coin-batch-controls";
+    section.hidden = true;
+    const heading = document.createElement("h2");
+    heading.className = "coin-batch-title";
+    const summary = document.createElement("p");
+    summary.className = "coin-batch-summary";
+    const button = document.createElement("button");
+    button.className = "coin-batch-button";
+    button.type = "button";
+    button.addEventListener("click", confirmPendingCoins);
+    const status = document.createElement("p");
+    status.className = "coin-batch-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    section.append(heading, summary, button, status);
+    const virtualNote = panel.querySelector(".virtual-note");
+    if (virtualNote) panel.insertBefore(section, virtualNote);
+    else panel.appendChild(section);
+    batchControls = { section, heading, summary, button, status };
+    updateBatchControls();
+  }
+
+  function setBatchStatus(key, values) {
+    let message = t(key);
+    Object.entries(values || {}).forEach(([name, value]) => {
+      message = message.replace("{" + name + "}", formatNumber(value));
+    });
+    batchStatusMessage = message;
+    updateBatchControls();
   }
 
   function setLeaderboardStatus(message, kind) {
@@ -259,6 +334,10 @@
     const nextUser = session && session.user ? session.user : null;
     const changed = (accountUser && accountUser.id) !== (nextUser && nextUser.id);
     accountUser = nextUser;
+    if (changed) {
+      pendingCoins = 0;
+      batchStatusMessage = "";
+    }
     serverReady = false;
     noteOverride = "";
     $("leaderboardLogin").hidden = !!accountUser;
@@ -340,39 +419,69 @@
     showFloat();
   }
 
+  async function confirmPendingCoins() {
+    if (!accountUser || !client || !serverReady || batchRequestPending || pendingCoins < 1) return;
+    const requestedCount = Math.min(500, pendingCoins);
+    batchRequestPending = true;
+    setBatchStatus("batchSending", { count: requestedCount });
+    updateBalance();
+
+    try {
+      const { data, error } = await client.rpc("collect_fq_coins", {
+        p_requested_count: requestedCount
+      });
+      if (error) throw error;
+      const result = Array.isArray(data) ? data[0] : data;
+      if (!result) throw new Error("Empty batch coin response");
+
+      const nextBalance = Number(result.total_coins);
+      const awardedCount = Number(result.awarded_count);
+      if (!Number.isSafeInteger(nextBalance) || nextBalance < 0 ||
+          !Number.isSafeInteger(awardedCount) || awardedCount < 0 || awardedCount > requestedCount) {
+        throw new Error("Invalid batch coin response");
+      }
+
+      balance = nextBalance;
+      if (awardedCount > 0) {
+        pendingCoins = Math.max(0, pendingCoins - awardedCount);
+        animateCoin();
+        refreshLeaderboard();
+      }
+      if (result.daily_limit_reached) {
+        pendingCoins = 0;
+        setBatchStatus("batchDailyLimit");
+      } else if (awardedCount > 0 && pendingCoins > 0) {
+        setBatchStatus("batchPartial", { count: awardedCount, remaining: pendingCoins });
+      } else if (awardedCount > 0) {
+        setBatchStatus("batchSuccess", { count: awardedCount });
+      } else {
+        setBatchStatus("batchTryAgain");
+      }
+    } catch (error) {
+      console.warn("FQ coins could not be confirmed as a batch:", error);
+      setBatchStatus("batchError");
+    } finally {
+      batchRequestPending = false;
+      updateBalance();
+    }
+  }
+
   async function collectOneCoin() {
-    if (coinRequestPending) return;
     if (accountUser) {
       if (!client || !serverReady) {
         noteOverride = t("serverConnecting");
         updateBalance();
         return;
       }
-      coinRequestPending = true;
-      noteOverride = t("coinSyncing");
-      updateBalance();
-      try {
-        const { data, error } = await client.rpc("collect_fq_coin");
-        if (error) throw error;
-        const result = Array.isArray(data) ? data[0] : data;
-        if (!result) throw new Error("Empty coin response");
-        const nextBalance = Number(result.total_coins);
-        if (!Number.isSafeInteger(nextBalance) || nextBalance < 0) throw new Error("Invalid coin balance");
-        balance = nextBalance;
-        if (result.accepted) {
-          noteOverride = "";
-          animateCoin();
-          refreshLeaderboard();
-        } else {
-          noteOverride = t("tooFast");
-        }
-      } catch (error) {
-        console.warn("FQ coin could not be collected:", error);
-        noteOverride = t("serverError");
-      } finally {
-        coinRequestPending = false;
-        updateBalance();
+      if (pendingCoins >= 500) {
+        setBatchStatus("batchDailyLimit");
+        return;
       }
+      pendingCoins += 1;
+      batchStatusMessage = "";
+      noteOverride = "";
+      updateBalance();
+      animateCoin();
       return;
     }
 
@@ -441,6 +550,7 @@
     if (event.key === THEME_KEY) applyTheme(event.newValue, false);
   });
 
+  initBatchControls();
   storageAvailable = canUseStorage();
   balance = readBalance();
   const savedLanguage = safeGet(LANG_KEY);
