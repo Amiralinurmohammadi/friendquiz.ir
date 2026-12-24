@@ -160,11 +160,27 @@
     node.replaceChildren();
     node.textContent = fallback;
     if (!src) return;
+    node.style.position = "relative";
+    node.style.overflow = "hidden";
+    node.style.borderRadius = "50%";
+    node.style.isolation = "isolate";
     const image = document.createElement("img");
     image.src = src;
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";
+    // Keep the photo absolutely contained even if an old stylesheet is cached.
+    image.style.position = "absolute";
+    image.style.inset = "0";
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.height = "100%";
+    image.style.maxWidth = "100%";
+    image.style.maxHeight = "100%";
+    image.style.objectFit = "cover";
+    image.style.objectPosition = "center";
+    image.style.borderRadius = "50%";
+    image.style.pointerEvents = "none";
     image.addEventListener("error", () => { node.textContent = fallback; }, { once: true });
     node.replaceChildren(image);
   }
