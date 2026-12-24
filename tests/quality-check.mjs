@@ -113,6 +113,33 @@ try {
   }
 
   const home = await readFile(path.join(root, "index.html"), "utf8");
+
+  // Profile avatar photos must remain constrained to the fixed circular avatar frames.
+  const profileClient = await readFile(path.join(root, "assets/js/profile.js"), "utf8");
+  const profileCss = await readFile(path.join(root, "assets/css/profile.css"), "utf8");
+  for (const token of [
+    ".fq-profile-avatar > img,",
+    ".profile-avatar > img",
+    "overflow:hidden",
+    "max-width:100% !important",
+    "max-height:100% !important",
+    "object-fit:cover !important"
+  ]) {
+    if (!profileCss.includes(token)) errors.push("Profile avatar CSS is missing image containment: " + token);
+  }
+  for (const token of [
+    'image.style.position = "absolute"',
+    'image.style.width = "100%"',
+    'image.style.height = "100%"',
+    'image.style.objectFit = "cover"'
+  ]) {
+    if (!profileClient.includes(token)) errors.push("Profile avatar client is missing image bounds: " + token);
+  }
+  for (const file of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, file), "utf8");
+    if (!html.includes("/assets/css/profile.css?v=3")) errors.push(file + ": profile stylesheet cache version is stale.");
+    if (!html.includes("/assets/js/profile.js?v=7")) errors.push(file + ": profile script cache version is stale.");
+  }
   for (const lang of ["fa", "en", "de"]) {
     if (!extractKeys(home, "const COPY = {", lang).length) errors.push("Could not read COPY." + lang);
     if (!extractKeys(home, "const PAGE_COPY = {", lang).length) errors.push("Could not read PAGE_COPY." + lang);
