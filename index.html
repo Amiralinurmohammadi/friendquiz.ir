@@ -849,7 +849,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 
 <main id="main-content" class="app" tabindex="-1"><div class="container">
   <div class="toolbar">
-    <button id="timerBtn" class="tool" type="button" data-i18n-label="timerLabel">⏱️</button>
     <button id="soundBtn" class="tool" type="button" data-i18n-label="soundLabel">🔊</button>
     <button id="langBtn" class="tool" type="button" data-i18n-label="langLabel">🌐</button>
     <button id="themeBtn" class="tool" type="button" data-i18n-label="themeLabel">🌙</button>
@@ -1145,15 +1144,14 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
   // false => the language panel only appears on the first visit.
   const ALWAYS_ASK_LANGUAGE = false;
 
-  // Seconds per question when the timer is on (the ⏱️ button turns it on/off).
-  const QUESTION_SECONDS = 15;
+  // One continuous time limit for the entire ten-question quiz.
+  const QUIZ_DURATION_SECONDS = 10 * 60;
 
   const OPTION_COUNT = 4;
   const LANGS = ["fa", "en", "de", "es"];
   const LANG_KEY = "friendQuizLang";
   const THEME_KEY = "friendQuizTheme";
   const SOUND_KEY = "friendQuizSound";   // "off" = muted
-  const TIMER_KEY = "friendQuizTimer";   // "off" = no timer
 
   const ACCENT = { pink: "#e85a8d", dark: "#bd356b", soft: "#fae7ef", softDark: "#432532" };
 
@@ -1293,7 +1291,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
       restart: "شروع دوباره 🔄",
       shareDone: "نتیجه کپی شد؛ می‌توانی آن را بفرستی.",
       copyFail: "کپی خودکار انجام نشد؛ دستی کپی کن.",
-      timerLabel: "تایمر روشن/خاموش",
       timeout: "⏰ زمانت تمام شد.",
       m100: "🏆 بی‌نقص! تو بهترین دوست دنیایی!",
       m80: "🎉 عالی! دوستت را خیلی خوب می‌شناسی.",
@@ -1421,7 +1418,6 @@ footer: "برای دریافت کوییز اختصاصی خودت، در تلگ�
       restart: "Restart 🔄",
       shareDone: "Result copied. You can send it now.",
       copyFail: "Automatic copy failed. Copy it manually.",
-      timerLabel: "Timer on/off",
       timeout: "⏰ Time's up.",
       m100: "🏆 Perfect! You're the best friend ever!",
       m80: "🎉 Great! You know your friend really well.",
@@ -1548,7 +1544,6 @@ footer: "Want your own custom quiz? Message me on Telegram:"
       restart: "Neu starten 🔄",
       shareDone: "Ergebnis kopiert. Du kannst es jetzt senden.",
       copyFail: "Automatisches Kopieren nicht möglich. Bitte kopiere es manuell.",
-      timerLabel: "Timer an/aus",
       timeout: "⏰ Die Zeit ist abgelaufen.",
       m100: "🏆 Perfekt! Du bist der beste Freund überhaupt!",
       m80: "🎉 Super! Du kennst deinen Freund richtig gut.",
@@ -1843,7 +1838,6 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   "restart": "Volver a empezar 🔄",
   "shareDone": "Resultado copiado. Ya puedes enviarlo.",
   "copyFail": "No se pudo copiar automáticamente. Cópialo manualmente.",
-  "timerLabel": "Activar o desactivar temporizador",
   "timeout": "⏰ Se acabó el tiempo.",
   "m100": "🏆 ¡Perfecto! ¡Eres una amistad increíble!",
   "m80": "🎉 ¡Genial! Conoces muy bien a tu amistad.",
@@ -1965,8 +1959,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     screen: "intro",
     active: null,
     index: 0, score: 0, answers: [], marks: [],
-    timerOn: store.get(TIMER_KEY) !== "off",
-    remaining: QUESTION_SECONDS * 1000, deadline: 0, timerId: null
+    remaining: QUIZ_DURATION_SECONDS * 1000, deadline: 0, timerId: null
   };
   store.set(LANG_KEY, state.lang);
 
@@ -2022,60 +2015,60 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   // ------------------------------------------------------------------
 
   function updateTimerUI() {
-    const on = state.timerOn;
-    $("timerText").style.display = on ? "" : "none";
-    $("timerTrack").style.display = on ? "" : "none";
-    $("timerBtn").classList.toggle("off", !on);
-    $("timerBtn").setAttribute("aria-pressed", on ? "true" : "false");
-    if (!on) return;
-    const seconds = Math.ceil(state.remaining / 1000);
-    const low = state.remaining <= 5000;
-    $("timerText").textContent = "⏱ " + n(seconds);
+    $("timerText").style.display = "";
+    $("timerTrack").style.display = "";
+    const seconds = Math.ceil(Math.max(0, state.remaining) / 1000);
+    const minutesText = n(Math.floor(seconds / 60));
+    const secondsText = n(seconds % 60).padStart(2, "0");
+    const low = state.remaining <= 60 * 1000;
+    $("timerText").textContent = "⏱ " + minutesText + ":" + secondsText;
     $("timerText").classList.toggle("low", low);
     $("timerFill").classList.toggle("low", low);
-    $("timerFill").style.width = Math.max(0, (state.remaining / (QUESTION_SECONDS * 1000)) * 100) + "%";
+    $("timerFill").style.width = Math.max(0, (state.remaining / (QUIZ_DURATION_SECONDS * 1000)) * 100) + "%";
   }
 
   function stopTimer() {
     if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
   }
 
-  // Freeze the clock but remember the time left (language panel, hidden tab)
-  function pauseTimer() {
-    if (!state.timerId) return;
+  // The deadline belongs to the whole quiz, not to an individual question.
+  function syncQuizTimer() {
+    if (state.screen !== "quiz" || !state.deadline) return false;
     state.remaining = Math.max(0, state.deadline - Date.now());
-    stopTimer();
-  }
-
-  function runTimer() {
-    stopTimer();
-    state.deadline = Date.now() + state.remaining;
-    state.timerId = setInterval(() => {
-      state.remaining = Math.max(0, state.deadline - Date.now());
-      updateTimerUI();
-      if (state.remaining <= 0) { stopTimer(); handleTimeout(); }
-    }, 100);
-  }
-
-  function resumeTimer() {
-    if (!state.timerOn || state.timerId || state.screen !== "quiz") return;
-    if (state.answers[state.index] !== undefined || state.remaining <= 0) return;
-    if ($("langGate").classList.contains("show") || document.hidden) return;
-    runTimer();
+    updateTimerUI();
+    if (state.remaining <= 0) {
+      handleTimeout();
+      return true;
+    }
+    return false;
   }
 
   function startTimer() {
     stopTimer();
-    state.remaining = QUESTION_SECONDS * 1000;
+    state.remaining = QUIZ_DURATION_SECONDS * 1000;
+    state.deadline = Date.now() + state.remaining;
     updateTimerUI();
-    if (state.timerOn) runTimer();
+    state.timerId = setInterval(() => {
+      if (syncQuizTimer()) return;
+    }, 100);
   }
 
   function handleTimeout() {
-    if (state.screen !== "quiz" || state.answers[state.index] !== undefined) return;
-    state.answers[state.index] = -1;                    // -1 = no answer (time ran out)
-    state.marks[state.index] = { correct: false, correctIndex: builtinCorrect(state.index), timeout: true };
-    renderQuestion();
+    if (state.screen !== "quiz" || !state.active) return;
+    stopTimer();
+    for (let i = 0; i < state.active.total; i++) {
+      if (state.answers[i] !== undefined) continue;
+      const sourceIndex = state.active.sourceIndices ? state.active.sourceIndices[i] : i;
+      state.answers[i] = -1;
+      state.marks[i] = {
+        correct: false,
+        correctIndex: builtinCorrect(sourceIndex),
+        timeout: true
+      };
+    }
+    renderResult();
+    show("result");
+    toast(t("timeout"));
     playResult(false);
   }
 
@@ -2258,7 +2251,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   function chooseOption(choice) {
     if (state.answers[state.index] !== undefined) return;
-    stopTimer();
+    if (syncQuizTimer()) return;
     const mark = grade(state.index, choice);
     state.answers[state.index] = choice;
     state.marks[state.index] = mark;
@@ -2268,6 +2261,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   }
 
   function nextQuestion() {
+    if (syncQuizTimer()) return;
     if (state.answers[state.index] === undefined) {
       $("feedback").className = "feedback no";
       $("feedback").textContent = t("choose");
@@ -2276,7 +2270,6 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     if (state.index < state.active.total - 1) {
       state.index += 1;
       renderQuestion();
-      startTimer();
     } else {
       stopTimer();
 
@@ -2986,7 +2979,6 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
 
   function openLangGate() {
     lastFocus = document.activeElement;
-    pauseTimer();
     const list = $("langList");
     list.innerHTML = "";
     LANGS.forEach((code) => {
@@ -3014,7 +3006,6 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   function closeLangGate() {
     $("langGate").classList.remove("show");
     setBlur(false);
-    resumeTimer();
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
   }
 
@@ -3074,17 +3065,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     applyAccent();
   });
 
-  $("timerBtn").addEventListener("click", () => {
-    state.timerOn = !state.timerOn;
-    store.set(TIMER_KEY, state.timerOn ? "on" : "off");
-    if (!state.timerOn) {
-      stopTimer();
-    } else if (state.screen === "quiz" && state.answers[state.index] === undefined) {
-      startTimer();
-    }
-    updateTimerUI();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncQuizTimer();
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden) pauseTimer(); else resumeTimer(); });
 
   $("langBtn").addEventListener("click", openLangGate);
   $("soundBtn").addEventListener("click", () => {
