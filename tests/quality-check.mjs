@@ -240,6 +240,38 @@ try {
   ]) {
     if (!coinSql.toLowerCase().includes(token.toLowerCase())) errors.push("FQ Coin SQL missing security requirement: " + token);
   }
+  const coinClient = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
+  for (const token of [
+    "let pendingCoins = 0;",
+    'client.rpc("collect_fq_coins"',
+    "async function confirmPendingCoins()",
+    "batchRequestPending",
+    "batchDailyLimit"
+  ]) {
+    if (!coinClient.includes(token)) errors.push("FQ Coin batch confirmation is missing: " + token);
+  }
+  if (coinClient.includes('client.rpc("collect_fq_coin")')) {
+    errors.push("FQ Coin must not send one server request for every tap.");
+  }
+
+  const coinBatchSql = await readFile(path.join(root, "supabase/migrations/20261223_fq_coin_batch_claims.sql"), "utf8");
+  for (const token of [
+    "public.collect_fq_coins(p_requested_count integer)",
+    "p_requested_count > 500",
+    "daily_earned_count",
+    "for update",
+    "revoke all on function public.collect_fq_coins(integer) from public, anon, authenticated",
+    "grant execute on function public.collect_fq_coins(integer) to authenticated"
+  ]) {
+    if (!coinBatchSql.toLowerCase().includes(token.toLowerCase())) errors.push("FQ Coin batch SQL missing security requirement: " + token);
+  }
+  for (const file of ["games/friend-coin/index.html", "en/games/friend-coin/index.html", "de/games/friend-coin/index.html", "es/games/friend-coin/index.html"]) {
+    const html = await readFile(path.join(root, file), "utf8");
+    if (!html.includes("/assets/css/fq-coin-batch.css?v=1") || !html.includes("/assets/js/fq-coin.js?v=2")) {
+      errors.push(file + ": batch UI stylesheet or updated script version is missing.");
+    }
+  }
+
   const helperSql = await readFile(path.join(root, "supabase/migrations/20261223_fq_helper_daily_quota.sql"), "utf8");
   if (!/set search_path\s*=\s*''/i.test(helperSql) ||
       !/grant execute on function public\.consume_fq_helper_rate_limit\(text,integer,integer,integer\) to service_role/i.test(helperSql) ||
