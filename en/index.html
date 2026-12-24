@@ -2019,7 +2019,8 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     $("timerTrack").style.display = "";
     const seconds = Math.ceil(Math.max(0, state.remaining) / 1000);
     const minutesText = n(Math.floor(seconds / 60));
-    const secondsText = n(seconds % 60).padStart(2, "0");
+    const zero = n(0);
+    const secondsText = (zero + n(seconds % 60)).slice(-2);
     const low = state.remaining <= 60 * 1000;
     $("timerText").textContent = "⏱ " + minutesText + ":" + secondsText;
     $("timerText").classList.toggle("low", low);
