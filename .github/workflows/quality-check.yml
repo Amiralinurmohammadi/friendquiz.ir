@@ -23,5 +23,7 @@ jobs:
           node-version: 22
       - name: Validate FQ Helper browser JavaScript syntax
         run: node --check assets/js/fq-helper.js
+      - name: Validate FQ Coin browser JavaScript syntax
+        run: node --check assets/js/fq-coin.js
       - name: Run project quality checks
         run: node tests/quality-check.mjs
