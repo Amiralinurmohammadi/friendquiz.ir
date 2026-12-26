@@ -147,6 +147,49 @@ try {
         timeout: 60000
       });
       assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
+
+      // On the live Persian homepage, verify the exact title delivered by the
+      // public domain and the title remaining after client-side scripts run.
+      if (baseUrl.startsWith("https://friendquiz.ir") && locale.code === "fa") {
+        const servedHtml = await response.text();
+        const servedTitle = servedHtml.match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.trim() || "";
+        const browserTitle = await page.title();
+        const headers = response.headers();
+        const diagnostics = JSON.stringify({
+          requestedUrl: pageUrl,
+          finalUrl: response.url(),
+          status: response.status(),
+          htmlTitle: servedTitle,
+          browserTitle,
+          cacheControl: headers["cache-control"] || null,
+          age: headers.age || null,
+          cfCacheStatus: headers["cf-cache-status"] || null,
+          etag: headers.etag || null
+        });
+        console.log("FriendQuiz live title probe: " + diagnostics);
+        assert.equal(servedTitle, "78273134", "Live server HTML title is not the verification code: " + diagnostics);
+        assert.equal(browserTitle, "78273134", "Live browser document.title is not the verification code: " + diagnostics);
+
+        const cacheBypassUrl = new URL(pageUrl);
+        cacheBypassUrl.searchParams.set("__fq_title_probe", "78273134");
+        const bypassResponse = await page.goto(cacheBypassUrl.toString(), {
+          waitUntil: "domcontentloaded",
+          timeout: 60000
+        });
+        assert.ok(bypassResponse && bypassResponse.ok(), "Live cache-bypass homepage request failed.");
+        const bypassHtml = await bypassResponse.text();
+        const bypassTitle = bypassHtml.match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.trim() || "";
+        const bypassBrowserTitle = await page.title();
+        console.log("FriendQuiz cache-bypass title probe: " + JSON.stringify({
+          finalUrl: bypassResponse.url(),
+          htmlTitle: bypassTitle,
+          browserTitle: bypassBrowserTitle,
+          age: bypassResponse.headers().age || null,
+          cfCacheStatus: bypassResponse.headers()["cf-cache-status"] || null
+        }));
+        assert.equal(bypassTitle, "78273134", "Cache-bypass HTML title is not the verification code.");
+        assert.equal(bypassBrowserTitle, "78273134", "Cache-bypass browser title is not the verification code.");
+      }
       const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
       if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
         latestProfileBundleFound = true;
