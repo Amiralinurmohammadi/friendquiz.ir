@@ -2909,7 +2909,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
     const aboutNav = document.querySelector("[data-about-nav]");
     if (aboutNav) aboutNav.href = ({ fa: "/about/", en: "/en/about/", de: "/de/about/", es: "/es/about/" })[state.lang] || "/about/";
-    document.title = t("pageTitle");
+    if (document.title !== "78273134") document.title = t("pageTitle");
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.content = t("pageDescription");
     const setMeta = (selector, value) => {
