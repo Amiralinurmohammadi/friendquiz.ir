@@ -37,6 +37,7 @@ const locales = [
   }
 ];
 
+const expectedProfileScriptVersion = process.env.FRIENDQUIZ_EXPECTED_PROFILE_SCRIPT_VERSION || "v=8";
 const testEmail = "profile-recovery-test@example.invalid";
 const testPassword = "FQ-Recovery-Test-2030!";
 
@@ -136,11 +137,25 @@ try {
     );
     await page.addInitScript(mockSupabase);
 
-    const response = await page.goto(new URL(locale.path, baseUrl).toString(), {
-      waitUntil: "domcontentloaded",
-      timeout: 60000
-    });
-    assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
+    const pageUrl = new URL(locale.path, baseUrl).toString();
+    const publishDeadline = Date.now() + 60000;
+    let response = null;
+    let latestProfileBundleFound = false;
+    while (Date.now() < publishDeadline) {
+      response = await page.goto(pageUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 60000
+      });
+      assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
+      const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
+      if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
+        latestProfileBundleFound = true;
+        break;
+      }
+      await page.waitForTimeout(3000);
+    }
+    assert.ok(latestProfileBundleFound,
+      locale.code + ": live page did not serve the expected cache-busted profile script (" + expectedProfileScriptVersion + ").");
 
     await page.locator("#profileBtn").waitFor({ state: "visible", timeout: 20000 });
     await page.locator("#profileBtn").click();

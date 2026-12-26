@@ -138,7 +138,7 @@ try {
   for (const file of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
     const html = await readFile(path.join(root, file), "utf8");
     if (!html.includes("/assets/css/profile.css?v=3")) errors.push(file + ": profile stylesheet cache version is stale.");
-    if (!html.includes("/assets/js/profile.js?v=7")) errors.push(file + ": profile script cache version is stale.");
+    if (!html.includes("/assets/js/profile.js?v=8")) errors.push(file + ": profile script cache version is stale.");
   }
   for (const lang of ["fa", "en", "de"]) {
     if (!extractKeys(home, "const COPY = {", lang).length) errors.push("Could not read COPY." + lang);
