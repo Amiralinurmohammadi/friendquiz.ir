@@ -345,7 +345,7 @@ try {
   }
 
   // Account switches must not show stale FQ Coin balances, leaderboard rows, or batch responses.
-  const coinClient = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
+  const coinRaceSource = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
   for (const token of [
     "let authRequestVersion = 0;",
     "let balanceRequestSequence = 0;",
@@ -357,7 +357,7 @@ try {
     "if (!isCurrentRequest()) return;",
     "if (!isCurrentUser()) return;"
   ]) {
-    if (!coinClient.includes(token)) errors.push("FQ Coin account-switch race protection is missing: " + token);
+    if (!coinRaceSource.includes(token)) errors.push("FQ Coin account-switch race protection is missing: " + token);
   }
 
   // Keep the approved Snakes & Ladders introduction intact.
