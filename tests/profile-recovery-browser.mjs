@@ -148,47 +148,53 @@ try {
       });
       assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
 
-      // On the live Persian homepage, verify the exact title delivered by the
-      // public domain and the title remaining after client-side scripts run.
+      // Verify the exact Enamad token delivered by the public homepage,
+      // both in raw HTML and after client-side scripts run.
       if (baseUrl.startsWith("https://friendquiz.ir") && locale.code === "fa") {
         const servedHtml = await response.text();
-        const servedTitle = servedHtml.match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.trim() || "";
+        const servedMeta = servedHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
+        const servedCode = servedMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
+        const browserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
         const browserTitle = await page.title();
         const headers = response.headers();
         const diagnostics = JSON.stringify({
           requestedUrl: pageUrl,
           finalUrl: response.url(),
           status: response.status(),
-          htmlTitle: servedTitle,
+          htmlMeta: servedMeta,
+          htmlCode: servedCode,
+          browserCode,
           browserTitle,
           cacheControl: headers["cache-control"] || null,
           age: headers.age || null,
-          cfCacheStatus: headers["cf-cache-status"] || null,
           etag: headers.etag || null
         });
-        console.log("FriendQuiz live title probe: " + diagnostics);
-        assert.equal(servedTitle, "78273134", "Live server HTML title is not the verification code: " + diagnostics);
-        assert.equal(browserTitle, "78273134", "Live browser document.title is not the verification code: " + diagnostics);
+        console.log("FriendQuiz live Enamad probe: " + diagnostics);
+        assert.equal(servedCode, "78273134", "Live server HTML is missing the exact Enamad verification meta tag: " + diagnostics);
+        assert.equal(browserCode, "78273134", "Live browser DOM is missing the exact Enamad verification meta tag: " + diagnostics);
+        assert.equal(browserTitle, "فرند کوییز | آزمون شناخت دوستان و مدرک دوستی",
+          "Homepage SEO title was not restored: " + diagnostics);
 
         const cacheBypassUrl = new URL(pageUrl);
-        cacheBypassUrl.searchParams.set("__fq_title_probe", "78273134");
+        cacheBypassUrl.searchParams.set("__fq_enamad_probe", "78273134");
         const bypassResponse = await page.goto(cacheBypassUrl.toString(), {
           waitUntil: "domcontentloaded",
           timeout: 60000
         });
         assert.ok(bypassResponse && bypassResponse.ok(), "Live cache-bypass homepage request failed.");
         const bypassHtml = await bypassResponse.text();
-        const bypassTitle = bypassHtml.match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.trim() || "";
-        const bypassBrowserTitle = await page.title();
-        console.log("FriendQuiz cache-bypass title probe: " + JSON.stringify({
+        const bypassMeta = bypassHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
+        const bypassCode = bypassMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
+        const bypassBrowserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
+        console.log("FriendQuiz cache-bypass Enamad probe: " + JSON.stringify({
           finalUrl: bypassResponse.url(),
-          htmlTitle: bypassTitle,
-          browserTitle: bypassBrowserTitle,
-          age: bypassResponse.headers().age || null,
-          cfCacheStatus: bypassResponse.headers()["cf-cache-status"] || null
+          htmlMeta: bypassMeta,
+          htmlCode: bypassCode,
+          browserCode: bypassBrowserCode,
+          age: bypassResponse.headers().age || null
         }));
-        assert.equal(bypassTitle, "78273134", "Cache-bypass HTML title is not the verification code.");
-        assert.equal(bypassBrowserTitle, "78273134", "Cache-bypass browser title is not the verification code.");
+        assert.equal(bypassCode, "78273134", "Cache-bypass HTML is missing the Enamad verification meta tag.");
+        assert.equal(bypassBrowserCode, "78273134", "Cache-bypass browser DOM is missing the Enamad verification meta tag.");
       }
       const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
       if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
