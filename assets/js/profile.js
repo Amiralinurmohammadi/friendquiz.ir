@@ -8,6 +8,7 @@
       displayPlaceholder:"مثلاً دوست‌دار کوییز", photoLabel:"عکس پروفایل (اختیاری)", photoChange:"تغییر عکس پروفایل", photoHint:"JPG، PNG یا WebP؛ حداکثر ۵ مگابایت. عکس پروفایل برای دیگران قابل مشاهده است.", photoSelected:"عکس انتخاب شد.", photoSaved:"عکس پروفایل ذخیره شد.", photoPending:"حساب ساخته شد؛ پس از تأیید ایمیل وارد شو و از بخش حساب من عکس را ثبت کن.", photoUploading:"در حال بارگذاری عکس…", photoError:"بارگذاری عکس انجام نشد. دوباره تلاش کن.", photoInvalid:"فقط عکس JPG، PNG یا WebP انتخاب کن.", photoTooLarge:"حجم عکس باید کمتر از ۵ مگابایت باشد.", loginAction:"ورود به حساب", signupAction:"ساخت حساب",
       accountTitle:"پروفایل من", accountSubtitle:"اطلاعات حساب تو", joined:"تاریخ عضویت", save:"ذخیره نام",
       logout:"خروج از حساب", privacy:"ایمیل و اطلاعات ورود خصوصی‌اند؛ نام نمایشی و عکس پروفایلت ممکن است عمومی دیده شوند. از نام مستعار و عکس بدون اطلاعات خصوصی استفاده کن.",
+      forgotPassword:"رمز عبور را فراموش کرده‌ای؟", resetRequestTitle:"بازیابی رمز عبور", resetRequestIntro:"ایمیل حساب را وارد کن تا لینک امن تغییر رمز برایت ارسال شود.", resetEmail:"ایمیل حساب", sendResetLink:"ارسال لینک بازیابی", resetSent:"اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال می‌شود.", resetBack:"بازگشت به ورود", recoveryReady:"پیوند بازیابی تأیید شد. رمز عبور جدیدت را وارد کن.", newPassword:"رمز عبور جدید", savePassword:"ذخیره رمز جدید", passwordUpdated:"رمز عبورت با موفقیت تغییر کرد.", emailOnlyRecovery:"این فرم فقط برای حساب‌های ایمیلی است؛ حساب‌های فقط‌تلفنی به مسیر بازیابی پیامکی نیاز دارند.",
       close:"بستن", authUnavailable:"اتصال به سامانه حساب کاربری برقرار نشد. کمی بعد دوباره تلاش کن.",
       invalidLogin:"ایمیل یا رمز عبور درست نیست.", userExists:"این ایمیل قبلاً ثبت‌نام کرده است. وارد حساب شو.",
       weakPassword:"رمز عبور باید حداقل ۸ نویسه داشته باشد.", signupCheck:"حساب ساخته شد. برای تکمیل ثبت‌نام، ایمیلت را بررسی و تأیید کن.",
@@ -21,6 +22,7 @@
       displayPlaceholder:"Your display name", photoLabel:"Profile photo (optional)", photoChange:"Change profile photo", photoHint:"JPG, PNG or WebP; up to 5 MB. Your profile photo is visible to others.", photoSelected:"Photo selected.", photoSaved:"Profile photo saved.", photoPending:"Account created. After confirming your email, sign in and add your photo from My Account.", photoUploading:"Uploading photo…", photoError:"Photo upload failed. Please try again.", photoInvalid:"Choose a JPG, PNG, or WebP image.", photoTooLarge:"The photo must be smaller than 5 MB.", loginAction:"Log in", signupAction:"Create account",
       accountTitle:"My profile", accountSubtitle:"Your account details", joined:"Joined", save:"Save name",
       logout:"Sign out", privacy:"Your email and sign-in details stay private. Your display name and profile photo may be public; use a nickname and avoid personal details in photos.",
+      forgotPassword:"Forgot your password?", resetRequestTitle:"Reset your password", resetRequestIntro:"Enter the email address on your account to receive a secure reset link.", resetEmail:"Account email", sendResetLink:"Send reset link", resetSent:"If an account exists for this address, a password reset email has been sent.", resetBack:"Back to sign in", recoveryReady:"Your recovery link is verified. Choose a new password.", newPassword:"New password", savePassword:"Save new password", passwordUpdated:"Your password has been updated.", emailOnlyRecovery:"This form supports email accounts only. Phone-only accounts need an SMS recovery flow.",
       close:"Close", authUnavailable:"Could not connect to account services. Please try again later.",
       invalidLogin:"The email or password is incorrect.", userExists:"This email is already registered. Please log in.",
       weakPassword:"Your password must be at least 8 characters.", signupCheck:"Account created. Check your email and confirm your address to finish signing up.",
@@ -34,6 +36,7 @@
       displayPlaceholder:"Dein Anzeigename", photoLabel:"Profilfoto (optional)", photoChange:"Profilfoto ändern", photoHint:"JPG, PNG oder WebP; maximal 5 MB. Dein Profilfoto ist für andere sichtbar.", photoSelected:"Foto ausgewählt.", photoSaved:"Profilfoto gespeichert.", photoPending:"Konto erstellt. Bestätige deine E-Mail und melde dich danach an, um dein Foto unter Mein Konto hinzuzufügen.", photoUploading:"Foto wird hochgeladen…", photoError:"Foto konnte nicht hochgeladen werden. Bitte versuche es erneut.", photoInvalid:"Wähle ein JPG-, PNG- oder WebP-Bild aus.", photoTooLarge:"Das Foto muss kleiner als 5 MB sein.", loginAction:"Anmelden", signupAction:"Konto erstellen",
       accountTitle:"Mein Profil", accountSubtitle:"Deine Kontodaten", joined:"Mitglied seit", save:"Namen speichern",
       logout:"Abmelden", privacy:"Deine E-Mail und Anmeldedaten bleiben privat. Dein Anzeigename und Profilfoto können öffentlich sichtbar sein; nutze einen Spitznamen und vermeide private Angaben auf Fotos.",
+      forgotPassword:"Passwort vergessen?", resetRequestTitle:"Passwort zurücksetzen", resetRequestIntro:"Gib die E-Mail-Adresse deines Kontos ein, um einen sicheren Link zum Zurücksetzen zu erhalten.", resetEmail:"Konto-E-Mail", sendResetLink:"Reset-Link senden", resetSent:"Falls ein Konto mit dieser Adresse existiert, wurde eine E-Mail zum Zurücksetzen gesendet.", resetBack:"Zurück zur Anmeldung", recoveryReady:"Dein Wiederherstellungslink wurde bestätigt. Wähle ein neues Passwort.", newPassword:"Neues Passwort", savePassword:"Neues Passwort speichern", passwordUpdated:"Dein Passwort wurde aktualisiert.", emailOnlyRecovery:"Dieses Formular unterstützt nur E-Mail-Konten. Konten nur mit Telefonnummer benötigen einen SMS-Wiederherstellungsablauf.",
       close:"Schließen", authUnavailable:"Die Kontodienste sind nicht erreichbar. Bitte versuche es später erneut.",
       invalidLogin:"E-Mail oder Passwort ist falsch.", userExists:"Diese E-Mail ist bereits registriert. Bitte melde dich an.",
       weakPassword:"Das Passwort muss mindestens 8 Zeichen haben.", signupCheck:"Konto erstellt. Bitte bestätige deine E-Mail-Adresse.",
@@ -47,6 +50,7 @@
       displayPlaceholder:"Tu nombre visible", photoLabel:"Foto de perfil (opcional)", photoChange:"Cambiar foto de perfil", photoHint:"JPG, PNG o WebP; máximo 5 MB. Tu foto de perfil será visible para otras personas.", photoSelected:"Foto seleccionada.", photoSaved:"Foto de perfil guardada.", photoPending:"Cuenta creada. Confirma tu correo e inicia sesión para añadir la foto desde Mi cuenta.", photoUploading:"Subiendo foto…", photoError:"No se pudo subir la foto. Inténtalo de nuevo.", photoInvalid:"Elige una imagen JPG, PNG o WebP.", photoTooLarge:"La foto debe pesar menos de 5 MB.", loginAction:"Iniciar sesión", signupAction:"Crear cuenta",
       accountTitle:"Mi perfil", accountSubtitle:"Los datos de tu cuenta", joined:"Se unió", save:"Guardar nombre",
       logout:"Cerrar sesión", privacy:"Tu correo y tus datos de acceso son privados. Tu nombre visible y tu foto de perfil pueden ser públicos; usa un apodo y evita incluir datos personales en las fotos.",
+      forgotPassword:"¿Olvidaste tu contraseña?", resetRequestTitle:"Restablecer contraseña", resetRequestIntro:"Introduce el correo de tu cuenta para recibir un enlace seguro de recuperación.", resetEmail:"Correo de la cuenta", sendResetLink:"Enviar enlace de recuperación", resetSent:"Si existe una cuenta con esta dirección, se ha enviado un correo para restablecer la contraseña.", resetBack:"Volver al inicio de sesión", recoveryReady:"El enlace de recuperación está verificado. Elige una contraseña nueva.", newPassword:"Contraseña nueva", savePassword:"Guardar contraseña nueva", passwordUpdated:"Tu contraseña se ha actualizado.", emailOnlyRecovery:"Este formulario solo admite cuentas de correo. Las cuentas solo con teléfono necesitan un proceso de recuperación por SMS.",
       close:"Cerrar", authUnavailable:"No se pudo conectar con el servicio de cuentas. Inténtalo más tarde.",
       invalidLogin:"El correo o la contraseña no son correctos.", userExists:"Este correo ya está registrado. Inicia sesión.",
       weakPassword:"La contraseña debe tener al menos 8 caracteres.", signupCheck:"Cuenta creada. Revisa tu correo y confirma la dirección para terminar.",
@@ -61,7 +65,7 @@
   };
   const t = (key) => COPY[locale()][key] || COPY.en[key] || key;
   const byId = (id) => document.getElementById(id);
-  let client = null, activeUser = null, previousFocus = null, mode = "login", pendingPhone = null, pendingAvatarFile = null, pendingAvatarUserId = null;
+  let client = null, activeUser = null, previousFocus = null, mode = "login", pendingPhone = null, pendingAvatarFile = null, pendingAvatarUserId = null, recoveryPending = false;
 
   const modalMarkup =
     '<div id="fqProfileModal" class="fq-profile-modal" hidden>' +
@@ -92,9 +96,21 @@
             '<label class="fq-profile-field" id="fqConfirmField" hidden><span data-fqp-text="confirmPassword"></span>' +
               '<input id="fqConfirmPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>' +
             '<button id="fqAuthSubmit" class="fq-profile-primary" type="submit" data-fqp-text="loginAction"></button></form>' +
+          '<button id="fqForgotPassword" type="button" class="fq-profile-reset-link" data-fqp-text="forgotPassword"></button>' +
           '<form id="fqOtpForm" class="fq-profile-form" hidden><label class="fq-profile-field"><span data-fqp-text="otp"></span>' +
             '<input id="fqOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>' +
             '<button id="fqOtpVerify" class="fq-profile-primary" type="submit" data-fqp-text="verify"></button></form>' +
+          '<form id="fqResetRequestForm" class="fq-profile-form" hidden novalidate>' +
+            '<h3 data-fqp-text="resetRequestTitle"></h3><p class="fq-profile-help" data-fqp-text="resetRequestIntro"></p>' +
+            '<label class="fq-profile-field"><span data-fqp-text="resetEmail"></span><input id="fqRecoveryEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" required></label>' +
+            '<small class="fq-profile-help" data-fqp-text="emailOnlyRecovery"></small>' +
+            '<button id="fqResetRequestSubmit" class="fq-profile-primary" type="submit" data-fqp-text="sendResetLink"></button>' +
+            '<button id="fqResetBack" class="fq-profile-reset-link" type="button" data-fqp-text="resetBack"></button></form>' +
+          '<form id="fqRecoveryForm" class="fq-profile-form" hidden novalidate>' +
+            '<h3 data-fqp-text="recoveryReady"></h3>' +
+            '<label class="fq-profile-field"><span data-fqp-text="newPassword"></span><input id="fqNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required><small data-fqp-text="passwordHint"></small></label>' +
+            '<label class="fq-profile-field"><span data-fqp-text="confirmPassword"></span><input id="fqNewPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>' +
+            '<button id="fqRecoverySubmit" class="fq-profile-primary" type="submit" data-fqp-text="savePassword"></button></form>' +
           '<p id="fqAuthStatus" class="fq-profile-status" role="status" aria-live="polite"></p></div>' +
         '<div id="fqAccountPanel" hidden>' +
           '<div class="fq-profile-user"><div class="fq-profile-avatar" id="fqProfileAvatar" aria-hidden="true">F</div>' +
@@ -291,16 +307,54 @@
     signupTab.classList.toggle("is-active", signup);
     loginTab.setAttribute("aria-pressed", String(!signup));
     signupTab.setAttribute("aria-pressed", String(signup));
+    const forgotButton = byId("fqForgotPassword");
+    if (forgotButton) forgotButton.hidden = signup || byId("fqAuthForm").hidden;
     submit.textContent = t(signup ? "signupAction" : "loginAction");
   }
   function showAuthPanel() {
+    recoveryPending = false;
     byId("fqAuthPanel").hidden = false;
     byId("fqAccountPanel").hidden = true;
     setStatus("fqAuthStatus", "", "");
     byId("fqAuthForm").hidden = false;
     byId("fqOtpForm").hidden = true;
+    byId("fqResetRequestForm").hidden = true;
+    byId("fqRecoveryForm").hidden = true;
     pendingPhone = null;
     applyCopy();
+  }
+
+  function showResetRequestPanel() {
+    mode = "login";
+    byId("fqAuthPanel").hidden = false;
+    byId("fqAccountPanel").hidden = true;
+    byId("fqAuthForm").hidden = true;
+    byId("fqOtpForm").hidden = true;
+    byId("fqResetRequestForm").hidden = false;
+    byId("fqRecoveryForm").hidden = true;
+    const currentEmail = byId("fqEmail").value.trim();
+    byId("fqRecoveryEmail").value = currentEmail.includes("@") ? currentEmail : "";
+    setStatus("fqAuthStatus", "", "");
+    applyCopy();
+    byId("fqRecoveryEmail").focus();
+  }
+
+  function showRecoveryPanel() {
+    recoveryPending = true;
+    const modal = byId("fqProfileModal");
+    if (modal && modal.hidden) {
+      modal.hidden = false;
+      document.body.classList.add("fq-profile-open");
+    }
+    byId("fqAuthPanel").hidden = false;
+    byId("fqAccountPanel").hidden = true;
+    byId("fqAuthForm").hidden = true;
+    byId("fqOtpForm").hidden = true;
+    byId("fqResetRequestForm").hidden = true;
+    byId("fqRecoveryForm").hidden = false;
+    setStatus("fqAuthStatus", "", "");
+    applyCopy();
+    byId("fqNewPassword").focus();
   }
   function showAccountPanel(user) {
     activeUser = user || activeUser;
@@ -310,6 +364,9 @@
     const displayName = String(metadata.display_name || "").trim();
     byId("fqAuthForm").hidden = false;
     byId("fqOtpForm").hidden = true;
+    byId("fqResetRequestForm").hidden = true;
+    byId("fqRecoveryForm").hidden = true;
+    byId("fqForgotPassword").hidden = true;
     byId("fqProfileName").value = displayName;
     byId("fqProfileEmail").textContent = activeUser && (activeUser.email || activeUser.phone) ? (activeUser.email || activeUser.phone) : "—";
     byId("fqProfileAge").value = metadata.age == null ? "" : String(metadata.age);
@@ -334,14 +391,19 @@
       return;
     }
     client.auth.getSession().then(({ data, error }) => {
-      if (error) {
+      if (recoveryPending) {
+        showRecoveryPanel();
+      } else if (error) {
         showAuthPanel();
         setStatus("fqAuthStatus", t("genericError"), "error");
       } else if (data && data.session && data.session.user) showAccountPanel(data.session.user);
       else showAuthPanel();
     }).catch(() => {
-      showAuthPanel();
-      setStatus("fqAuthStatus", t("genericError"), "error");
+      if (recoveryPending) showRecoveryPanel();
+      else {
+        showAuthPanel();
+        setStatus("fqAuthStatus", t("genericError"), "error");
+      }
     });
     const close = modal.querySelector(".fq-profile-close");
     if (close) close.focus();
@@ -458,6 +520,72 @@
       updateModeUI();
     }
   }
+  async function requestPasswordReset(event) {
+    event.preventDefault();
+    if (!client) {
+      setStatus("fqAuthStatus", t("authUnavailable"), "error");
+      return;
+    }
+    const email = byId("fqRecoveryEmail").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setStatus("fqAuthStatus", t("identifierError"), "error");
+      return;
+    }
+    const submit = byId("fqResetRequestSubmit");
+    submit.disabled = true;
+    submit.textContent = t("working");
+    setStatus("fqAuthStatus", "", "");
+    try {
+      // Use the Supabase project's configured Site URL as the recovery destination.
+      const { error } = await client.auth.resetPasswordForEmail(email);
+      if (error) throw error;
+      setStatus("fqAuthStatus", t("resetSent"), "success");
+    } catch (error) {
+      setStatus("fqAuthStatus", friendlyError(error), "error");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = t("sendResetLink");
+    }
+  }
+
+  async function updateRecoveredPassword(event) {
+    event.preventDefault();
+    if (!client || !recoveryPending) {
+      setStatus("fqAuthStatus", t("genericError"), "error");
+      return;
+    }
+    const password = byId("fqNewPassword").value;
+    const confirmation = byId("fqNewPasswordConfirm").value;
+    if (password.length < 8) {
+      setStatus("fqAuthStatus", t("weakPassword"), "error");
+      return;
+    }
+    if (password !== confirmation) {
+      setStatus("fqAuthStatus", t("passwordMismatch"), "error");
+      return;
+    }
+    const submit = byId("fqRecoverySubmit");
+    submit.disabled = true;
+    submit.textContent = t("working");
+    setStatus("fqAuthStatus", "", "");
+    try {
+      const { data, error } = await client.auth.updateUser({ password });
+      if (error) throw error;
+      recoveryPending = false;
+      activeUser = data && data.user ? data.user : activeUser;
+      byId("fqNewPassword").value = "";
+      byId("fqNewPasswordConfirm").value = "";
+      showAccountPanel(activeUser);
+      setStatus("fqAccountStatus", t("passwordUpdated"), "success");
+      updateNav();
+    } catch (error) {
+      setStatus("fqAuthStatus", friendlyError(error), "error");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = t("savePassword");
+    }
+  }
+
   async function verifyPhone(event) {
     event.preventDefault();
     if (!client || !pendingPhone) return;
@@ -516,6 +644,7 @@
   }
   async function logout() {
     if (!client) return;
+    recoveryPending = false;
     const button = byId("fqLogout");
     button.disabled = true;
     try {
@@ -536,6 +665,10 @@
     byId("fqLoginTab").addEventListener("click", () => { mode = "login"; showAuthPanel(); });
     byId("fqSignupTab").addEventListener("click", () => { mode = "signup"; showAuthPanel(); });
     byId("fqAuthForm").addEventListener("submit", submitAuth);
+    byId("fqForgotPassword").addEventListener("click", showResetRequestPanel);
+    byId("fqResetRequestForm").addEventListener("submit", requestPasswordReset);
+    byId("fqResetBack").addEventListener("click", showAuthPanel);
+    byId("fqRecoveryForm").addEventListener("submit", updateRecoveredPassword);
     byId("fqOtpForm").addEventListener("submit", verifyPhone);
     byId("fqNameForm").addEventListener("submit", saveName);
     byId("fqSignupAvatar").addEventListener("change", (event) => {
@@ -601,8 +734,15 @@
         updateNav();
         announceAuth(session);
         const modal = byId("fqProfileModal");
+        if (event === "PASSWORD_RECOVERY") {
+          recoveryPending = true;
+          if (modal && modal.hidden) openModal();
+          else showRecoveryPanel();
+          return;
+        }
         if (modal && !modal.hidden) {
-          if (activeUser) showAccountPanel(activeUser);
+          if (recoveryPending) showRecoveryPanel();
+          else if (activeUser) showAccountPanel(activeUser);
           else if (event === "SIGNED_OUT") showAuthPanel();
         }
       });
