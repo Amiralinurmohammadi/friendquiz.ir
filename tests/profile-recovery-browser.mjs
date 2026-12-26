@@ -134,7 +134,7 @@ try {
     await page.route("https://*.supabase.co/**", (route) =>
       route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
     );
-    await page.addInitScript({ content: mockSupabase });
+    await page.addInitScript(mockSupabase);
 
     const response = await page.goto(new URL(locale.path, baseUrl).toString(), {
       waitUntil: "domcontentloaded",
