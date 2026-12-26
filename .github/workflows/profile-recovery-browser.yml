@@ -1,0 +1,50 @@
+name: Profile password recovery browser regression
+
+on:
+  push:
+    branches:
+      - "test/*"
+  pull_request:
+    branches:
+      - main
+  workflow_run:
+    workflows:
+      - pages build and deployment
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  browser-recovery:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployed main source
+        if: ${{ github.event_name == 'workflow_run' }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Checkout branch source
+        if: ${{ github.event_name != 'workflow_run' }}
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Test deployed pages
+        if: ${{ github.event_name == 'workflow_run' }}
+        env:
+          FRIENDQUIZ_TEST_BASE_URL: https://friendquiz.ir
+        run: node tests/profile-recovery-browser.mjs
+      - name: Test pull request or branch preview
+        if: ${{ github.event_name != 'workflow_run' }}
+        run: node tests/profile-recovery-browser.mjs
