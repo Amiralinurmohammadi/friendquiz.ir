@@ -189,6 +189,42 @@ try {
         }));
         assert.equal(bypassTitle, "78273134", "Cache-bypass HTML title is not the verification code.");
         assert.equal(bypassBrowserTitle, "78273134", "Cache-bypass browser title is not the verification code.");
+
+        // Diagnostic-only checks for common alternate host and entry-point forms.
+        // Some domain verification crawlers normalize or follow these variants.
+        for (const candidate of [
+          "https://www.friendquiz.ir/",
+          "http://friendquiz.ir/",
+          "http://www.friendquiz.ir/",
+          "https://friendquiz.ir/index.html"
+        ]) {
+          try {
+            const variantResponse = await page.goto(candidate, {
+              waitUntil: "domcontentloaded",
+              timeout: 20000
+            });
+            const variantResult = {
+              requestedUrl: candidate,
+              finalUrl: variantResponse?.url() || null,
+              status: variantResponse?.status() || null,
+              htmlTitle: variantResponse
+                ? (await variantResponse.text()).match(new RegExp("<title[^>]*>(.*?)</title>", "i"))?.[1]?.trim() || ""
+                : "",
+              browserTitle: await page.title(),
+              cacheControl: variantResponse?.headers()["cache-control"] || null,
+              age: variantResponse?.headers().age || null
+            };
+            console.log("FriendQuiz alternate-host title probe: " + JSON.stringify(variantResult));
+          } catch (error) {
+            console.log("FriendQuiz alternate-host title probe: " + JSON.stringify({
+              requestedUrl: candidate,
+              navigationError: String(error).slice(0, 300)
+            }));
+          }
+        }
+
+        // Return to the canonical production host before continuing locale tests.
+        await page.goto(pageUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
       }
       const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
       if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
