@@ -293,7 +293,7 @@ try {
       : profileClient.indexOf("\n    },", start);
     const block = start >= 0 && end > start ? profileClient.slice(start, end) : "";
     for (const key of recoveryCopyKeys) {
-      if (!new RegExp("\b" + key + "\\s*:").test(block)) {
+      if (!new RegExp("\\b" + key + "\\s*:").test(block)) {
         errors.push("Profile recovery translation missing: " + lang + "." + key);
       }
     }
