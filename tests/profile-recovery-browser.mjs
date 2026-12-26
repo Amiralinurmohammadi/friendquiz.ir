@@ -152,7 +152,7 @@ try {
       // public domain and the title remaining after client-side scripts run.
       if (baseUrl.startsWith("https://friendquiz.ir") && locale.code === "fa") {
         const servedHtml = await response.text();
-        const servedTitle = servedHtml.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+        const servedTitle = servedHtml.match(/<title[^>]*>(.*?)<\\/title>/i)?.[1]?.trim() || "";
         const browserTitle = await page.title();
         const headers = response.headers();
         const diagnostics = JSON.stringify({
@@ -178,7 +178,7 @@ try {
         });
         assert.ok(bypassResponse && bypassResponse.ok(), "Live cache-bypass homepage request failed.");
         const bypassHtml = await bypassResponse.text();
-        const bypassTitle = bypassHtml.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+        const bypassTitle = bypassHtml.match(/<title[^>]*>(.*?)<\\/title>/i)?.[1]?.trim() || "";
         const bypassBrowserTitle = await page.title();
         console.log("FriendQuiz cache-bypass title probe: " + JSON.stringify({
           finalUrl: bypassResponse.url(),
