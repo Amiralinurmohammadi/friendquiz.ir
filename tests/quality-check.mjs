@@ -267,6 +267,38 @@ try {
   ]) {
     if (!coinSql.toLowerCase().includes(token.toLowerCase())) errors.push("FQ Coin SQL missing security requirement: " + token);
   }
+  // Email password recovery uses Supabase's verified recovery event and updateUser flow.
+  for (const token of [
+    "client.auth.resetPasswordForEmail(email)",
+    'event === "PASSWORD_RECOVERY"',
+    "async function requestPasswordReset(event)",
+    "async function updateRecoveredPassword(event)",
+    "function showRecoveryPanel()",
+    'id="fqResetRequestForm"',
+    'id="fqRecoveryForm"',
+    'id="fqForgotPassword"',
+    "recoveryPending"
+  ]) {
+    if (!profileClient.includes(token)) errors.push("Profile password recovery is missing: " + token);
+  }
+  const recoveryCopyKeys = [
+    "forgotPassword", "resetRequestTitle", "resetRequestIntro", "resetEmail",
+    "sendResetLink", "resetSent", "resetBack", "recoveryReady", "newPassword",
+    "savePassword", "passwordUpdated", "emailOnlyRecovery"
+  ];
+  for (const lang of ["fa", "en", "de", "es"]) {
+    const start = profileClient.indexOf("    " + lang + ": {", profileClient.indexOf("const COPY"));
+    const end = lang === "es"
+      ? profileClient.indexOf("\n    }\n  };", start)
+      : profileClient.indexOf("\n    },", start);
+    const block = start >= 0 && end > start ? profileClient.slice(start, end) : "";
+    for (const key of recoveryCopyKeys) {
+      if (!new RegExp("\\b" + key + "\\s*:").test(block)) {
+        errors.push("Profile recovery translation missing: " + lang + "." + key);
+      }
+    }
+  }
+
   const coinClient = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
   for (const token of [
     "let pendingCoins = 0;",
