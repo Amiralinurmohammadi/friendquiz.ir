@@ -148,6 +148,8 @@
   let serverReady = false;
   let pendingCoins = 0;
   let batchRequestPending = false;
+  let authRequestVersion = 0;
+  let balanceRequestSequence = 0;
   let batchControls = null;
   let batchStatusMessage = "";
   let noteOverride = "";
@@ -299,25 +301,39 @@
       setLeaderboardStatus(t("rankError"), "error");
       return;
     }
+    const requestVersion = authRequestVersion;
+    const requestUserId = accountUser ? accountUser.id : null;
     setLeaderboardStatus(t("rankLoading"), "loading");
     try {
       const { data, error } = await client.rpc("get_fq_coin_leaderboard");
       if (error) throw error;
+      if (requestVersion !== authRequestVersion ||
+          (accountUser ? accountUser.id : null) !== requestUserId) return;
       renderLeaderboard(data || []);
     } catch (error) {
       console.warn("FQ leaderboard could not be loaded:", error);
-      setLeaderboardStatus(t("rankError"), "error");
+      if (requestVersion === authRequestVersion &&
+          (accountUser ? accountUser.id : null) === requestUserId) {
+        setLeaderboardStatus(t("rankError"), "error");
+      }
     }
   }
 
-  async function loadAccountBalance() {
-    if (!client || !accountUser) return;
+  async function loadAccountBalance(requestVersion, userId) {
+    if (!client || !accountUser || accountUser.id !== userId) return;
+    const requestId = ++balanceRequestSequence;
+    const isCurrentRequest = () =>
+      requestVersion === authRequestVersion &&
+      requestId === balanceRequestSequence &&
+      accountUser && accountUser.id === userId;
+
     serverReady = false;
     noteOverride = "";
     updateBalance();
     try {
       const { data, error } = await client.rpc("get_my_fq_coin_balance");
       if (error) throw error;
+      if (!isCurrentRequest()) return;
       const value = Number(data);
       balance = Number.isSafeInteger(value) && value >= 0 ? value : 0;
       serverReady = true;
@@ -325,6 +341,7 @@
       updateBalance();
     } catch (error) {
       console.warn("FQ account balance could not be loaded:", error);
+      if (!isCurrentRequest()) return;
       noteOverride = t("serverError");
       updateBalance();
     }
@@ -335,15 +352,18 @@
     const changed = (accountUser && accountUser.id) !== (nextUser && nextUser.id);
     accountUser = nextUser;
     if (changed) {
+      authRequestVersion += 1;
       pendingCoins = 0;
       batchStatusMessage = "";
+      // Do not display another account's balance while this account is loading.
+      balance = nextUser ? 0 : readBalance();
     }
     serverReady = false;
     noteOverride = "";
     $("leaderboardLogin").hidden = !!accountUser;
     updateBalance();
     if (accountUser) {
-      await loadAccountBalance();
+      await loadAccountBalance(authRequestVersion, accountUser.id);
     } else {
       balance = readBalance();
       updateBalance();
@@ -422,6 +442,11 @@
   async function confirmPendingCoins() {
     if (!accountUser || !client || !serverReady || batchRequestPending || pendingCoins < 1) return;
     const requestedCount = Math.min(500, pendingCoins);
+    const requestVersion = authRequestVersion;
+    const requestUserId = accountUser.id;
+    const isCurrentUser = () =>
+      requestVersion === authRequestVersion &&
+      accountUser && accountUser.id === requestUserId;
     batchRequestPending = true;
     setBatchStatus("batchSending", { count: requestedCount });
     updateBalance();
@@ -431,6 +456,7 @@
         p_requested_count: requestedCount
       });
       if (error) throw error;
+      if (!isCurrentUser()) return;
       const result = Array.isArray(data) ? data[0] : data;
       if (!result) throw new Error("Empty batch coin response");
 
@@ -459,7 +485,7 @@
       }
     } catch (error) {
       console.warn("FQ coins could not be confirmed as a batch:", error);
-      setBatchStatus("batchError");
+      if (isCurrentUser()) setBatchStatus("batchError");
     } finally {
       batchRequestPending = false;
       updateBalance();
