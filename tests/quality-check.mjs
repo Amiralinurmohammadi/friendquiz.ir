@@ -359,6 +359,12 @@ try {
     const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
     const isNoindex = /\bnoindex\b/i.test(robotsTag);
     if (!title) errors.push(page + ": missing or empty title.");
+    if (page === "index.html") {
+      if (title !== "78273134") errors.push("Homepage title must remain set to the temporary domain-verification code.");
+      if (!html.includes('if (document.title !== "78273134") document.title = t("pageTitle");')) {
+        errors.push("Homepage must preserve the temporary domain-verification title during client-side localization.");
+      }
+    }
     if (page === "404.html") {
       if (!isNoindex) errors.push("404.html must remain noindex.");
       if (sitemapSet.has("https://friendquiz.ir/404.html")) errors.push("404.html must not be listed in sitemap.xml.");
