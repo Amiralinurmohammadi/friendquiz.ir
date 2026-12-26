@@ -152,8 +152,8 @@ try {
       // both in raw HTML and after client-side scripts run.
       if (baseUrl.startsWith("https://friendquiz.ir") && locale.code === "fa") {
         const servedHtml = await response.text();
-        const servedMeta = servedHtml.match(/<meta\\b(?=[^>]*\\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
-        const servedCode = servedMeta.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || "";
+        const servedMeta = servedHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
+        const servedCode = servedMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
         const browserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
         const browserTitle = await page.title();
         const headers = response.headers();
@@ -183,8 +183,8 @@ try {
         });
         assert.ok(bypassResponse && bypassResponse.ok(), "Live cache-bypass homepage request failed.");
         const bypassHtml = await bypassResponse.text();
-        const bypassMeta = bypassHtml.match(/<meta\\b(?=[^>]*\\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
-        const bypassCode = bypassMeta.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || "";
+        const bypassMeta = bypassHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
+        const bypassCode = bypassMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
         const bypassBrowserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
         console.log("FriendQuiz cache-bypass Enamad probe: " + JSON.stringify({
           finalUrl: bypassResponse.url(),
