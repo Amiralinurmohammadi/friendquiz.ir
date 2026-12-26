@@ -360,9 +360,11 @@ try {
     const isNoindex = /\bnoindex\b/i.test(robotsTag);
     if (!title) errors.push(page + ": missing or empty title.");
     if (page === "index.html") {
-      if (title !== "78273134") errors.push("Homepage title must remain set to the temporary domain-verification code.");
-      if (!html.includes('if (document.title !== "78273134") document.title = t("pageTitle");')) {
-        errors.push("Homepage must preserve the temporary domain-verification title during client-side localization.");
+      const enamadTag = html.match(/<meta\\b(?=[^>]*\\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
+      const enamadContent = enamadTag.match(/\\bcontent=["']([^"']*)["']/i)?.[1] || "";
+      if (enamadContent !== "78273134") errors.push("Homepage must contain the Enamad verification meta tag with the exact code.");
+      if (title !== "فرند کوییز | آزمون شناخت دوستان و مدرک دوستی") {
+        errors.push("Homepage SEO title must be restored after temporary title verification.");
       }
     }
     if (page === "404.html") {
