@@ -125,3 +125,8 @@
   object-position:center !important;
   pointer-events:none;
 }
+
+.fq-profile-reset-link{display:block;width:100%;border:0;background:transparent;color:var(--pink-dark);padding:5px 0;font:inherit;font-size:13px;font-weight:800;text-align:start;cursor:pointer}
+.fq-profile-reset-link:hover{text-decoration:underline}
+.fq-profile-reset-link:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.fq-profile-help{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
