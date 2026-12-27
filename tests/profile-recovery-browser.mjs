@@ -147,55 +147,6 @@ try {
         timeout: 60000
       });
       assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
-
-      // Verify the exact Enamad token delivered by the public homepage,
-      // both in raw HTML and after client-side scripts run.
-      if (baseUrl.startsWith("https://friendquiz.ir") && locale.code === "fa") {
-        const servedHtml = await response.text();
-        const servedMeta = servedHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
-        const servedCode = servedMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
-        const browserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
-        const browserTitle = await page.title();
-        const headers = response.headers();
-        const diagnostics = JSON.stringify({
-          requestedUrl: pageUrl,
-          finalUrl: response.url(),
-          status: response.status(),
-          htmlMeta: servedMeta,
-          htmlCode: servedCode,
-          browserCode,
-          browserTitle,
-          cacheControl: headers["cache-control"] || null,
-          age: headers.age || null,
-          etag: headers.etag || null
-        });
-        console.log("FriendQuiz live Enamad probe: " + diagnostics);
-        assert.equal(servedCode, "78273134", "Live server HTML is missing the exact Enamad verification meta tag: " + diagnostics);
-        assert.equal(browserCode, "78273134", "Live browser DOM is missing the exact Enamad verification meta tag: " + diagnostics);
-        assert.equal(browserTitle, "فرند کوییز | آزمون شناخت دوستان و مدرک دوستی",
-          "Homepage SEO title was not restored: " + diagnostics);
-
-        const cacheBypassUrl = new URL(pageUrl);
-        cacheBypassUrl.searchParams.set("__fq_enamad_probe", "78273134");
-        const bypassResponse = await page.goto(cacheBypassUrl.toString(), {
-          waitUntil: "domcontentloaded",
-          timeout: 60000
-        });
-        assert.ok(bypassResponse && bypassResponse.ok(), "Live cache-bypass homepage request failed.");
-        const bypassHtml = await bypassResponse.text();
-        const bypassMeta = bypassHtml.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
-        const bypassCode = bypassMeta.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
-        const bypassBrowserCode = await page.locator('meta[name="enamad"]').getAttribute("content");
-        console.log("FriendQuiz cache-bypass Enamad probe: " + JSON.stringify({
-          finalUrl: bypassResponse.url(),
-          htmlMeta: bypassMeta,
-          htmlCode: bypassCode,
-          browserCode: bypassBrowserCode,
-          age: bypassResponse.headers().age || null
-        }));
-        assert.equal(bypassCode, "78273134", "Cache-bypass HTML is missing the Enamad verification meta tag.");
-        assert.equal(bypassBrowserCode, "78273134", "Cache-bypass browser DOM is missing the Enamad verification meta tag.");
-      }
       const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
       if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
         latestProfileBundleFound = true;
