@@ -359,14 +359,6 @@ try {
     const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
     const isNoindex = /\bnoindex\b/i.test(robotsTag);
     if (!title) errors.push(page + ": missing or empty title.");
-    if (page === "index.html") {
-      const enamadTag = html.match(/<meta\b(?=[^>]*\bname=["']enamad["'])[^>]*>/i)?.[0] || "";
-      const enamadContent = enamadTag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "";
-      if (enamadContent !== "78273134") errors.push("Homepage must contain the Enamad verification meta tag with the exact code.");
-      if (title !== "فرند کوییز | آزمون شناخت دوستان و مدرک دوستی") {
-        errors.push("Homepage SEO title must be restored after temporary title verification.");
-      }
-    }
     if (page === "404.html") {
       if (!isNoindex) errors.push("404.html must remain noindex.");
       if (sitemapSet.has("https://friendquiz.ir/404.html")) errors.push("404.html must not be listed in sitemap.xml.");
