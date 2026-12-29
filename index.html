@@ -2897,6 +2897,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       let localized = null;
       if (path === "/") localized = lang === "fa" ? "/" : "/" + lang + "/";
       else if (path === "/about/") localized = lang === "fa" ? "/about/" : "/" + lang + "/about/";
+      else if (path === "/privacy/") localized = lang === "fa" ? path : "/" + lang + path;
       else if (path === "/university/" || path.startsWith("/university/articles/")) localized = lang === "fa" ? path : "/" + lang + path;
       else if (path === "/games/friend-coin/") localized = lang === "fa" ? path : "/" + lang + path;
       else if (path === "/custom-quiz/") localized = lang === "fa" ? path : "/" + lang + path;
