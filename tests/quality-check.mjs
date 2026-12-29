@@ -293,7 +293,7 @@ try {
       : profileClient.indexOf("\n    },", start);
     const block = start >= 0 && end > start ? profileClient.slice(start, end) : "";
     for (const key of recoveryCopyKeys) {
-      if (!new RegExp("\\b" + key + "\\s*:").test(block)) {
+      if (!new RegExp("\b" + key + "\s*:").test(block)) {
         errors.push("Profile recovery translation missing: " + lang + "." + key);
       }
     }
@@ -396,8 +396,8 @@ try {
   const privacyHomes = { en: "/en/privacy/", de: "/de/privacy/", es: "/es/privacy/" };
   for (const [locale, expectedPath] of Object.entries(privacyHomes)) {
     const html = await readFile(path.join(root, locale, "index.html"), "utf8");
-    const link = html.match(/<a\\b(?=[^>]*data-i18n=["']privacyLink["'])[^>]*>/i)?.[0] || "";
-    const href = link.match(/\\bhref=["']([^"']+)["']/i)?.[1] || "";
+    const link = html.match(/<a\b(?=[^>]*data-i18n=["']privacyLink["'])[^>]*>/i)?.[0] || "";
+    const href = link.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
     if (href !== expectedPath) errors.push(locale + ": privacy footer must link to " + expectedPath + ".");
   }
   const localizedLinkSource = await readFile(path.join(root, "index.html"), "utf8");
@@ -408,7 +408,7 @@ try {
   // Distinct locale metadata: German FQ Coin must not duplicate the English page title.
   const englishCoin = await readFile(path.join(root, "en/games/friend-coin/index.html"), "utf8");
   const germanCoin = await readFile(path.join(root, "de/games/friend-coin/index.html"), "utf8");
-  const extractTitle = (html) => html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+  const extractTitle = (html) => html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "";
   const englishCoinTitle = extractTitle(englishCoin);
   const germanCoinTitle = extractTitle(germanCoin);
   if (!germanCoinTitle || germanCoinTitle === englishCoinTitle) {
@@ -417,7 +417,7 @@ try {
 
   // Heading levels on Snakes & Ladders must not skip a level.
   const snakesHeadings = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
-  const headingLevels = [...snakesHeadings.matchAll(/<h([1-6])\\b/gi)].map((match) => Number(match[1]));
+  const headingLevels = [...snakesHeadings.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
   for (let i = 1; i < headingLevels.length; i += 1) {
     if (headingLevels[i] > headingLevels[i - 1] + 1) {
       errors.push("Snakes & Ladders heading hierarchy skips from H" + headingLevels[i - 1] + " to H" + headingLevels[i] + ".");
