@@ -392,6 +392,39 @@ try {
     if (!coinRaceSource.includes(token)) errors.push("FQ Coin account-switch race protection is missing: " + token);
   }
 
+  // Localized privacy pages must be linked from their own homepage and survive language switching.
+  const privacyHomes = { en: "/en/privacy/", de: "/de/privacy/", es: "/es/privacy/" };
+  for (const [locale, expectedPath] of Object.entries(privacyHomes)) {
+    const html = await readFile(path.join(root, locale, "index.html"), "utf8");
+    const link = html.match(/<a\\b(?=[^>]*data-i18n=["']privacyLink["'])[^>]*>/i)?.[0] || "";
+    const href = link.match(/\\bhref=["']([^"']+)["']/i)?.[1] || "";
+    if (href !== expectedPath) errors.push(locale + ": privacy footer must link to " + expectedPath + ".");
+  }
+  const localizedLinkSource = await readFile(path.join(root, "index.html"), "utf8");
+  if (!localizedLinkSource.includes('else if (path === "/privacy/") localized = lang === "fa" ? path : "/" + lang + path;')) {
+    errors.push("Privacy links must follow the currently selected site language.");
+  }
+
+  // Distinct locale metadata: German FQ Coin must not duplicate the English page title.
+  const englishCoin = await readFile(path.join(root, "en/games/friend-coin/index.html"), "utf8");
+  const germanCoin = await readFile(path.join(root, "de/games/friend-coin/index.html"), "utf8");
+  const extractTitle = (html) => html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || "";
+  const englishCoinTitle = extractTitle(englishCoin);
+  const germanCoinTitle = extractTitle(germanCoin);
+  if (!germanCoinTitle || germanCoinTitle === englishCoinTitle) {
+    errors.push("German FQ Coin page title must be localized and unique.");
+  }
+
+  // Heading levels on Snakes & Ladders must not skip a level.
+  const snakesHeadings = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
+  const headingLevels = [...snakesHeadings.matchAll(/<h([1-6])\\b/gi)].map((match) => Number(match[1]));
+  for (let i = 1; i < headingLevels.length; i += 1) {
+    if (headingLevels[i] > headingLevels[i - 1] + 1) {
+      errors.push("Snakes & Ladders heading hierarchy skips from H" + headingLevels[i - 1] + " to H" + headingLevels[i] + ".");
+      break;
+    }
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید";
