@@ -255,6 +255,84 @@ try {
   }
 
   try {
+    const coinPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await coinPage.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+      return route.abort();
+    });
+    await coinPage.addInitScript(() => {
+      const state = { balance: 5, calls: [] };
+      const session = {
+        user: {
+          id: "00000000-0000-4000-8000-000000000321",
+          email: "coin-browser-test@example.invalid",
+          user_metadata: { display_name: "Browser Test Player" }
+        }
+      };
+      window.__fqMockCoin = state;
+      window.supabase = {
+        createClient() {
+          return {
+            auth: {
+              onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+              getSession() { return Promise.resolve({ data: { session }, error: null }); }
+            },
+            rpc(name, args) {
+              state.calls.push({ name, args: args || null });
+              if (name === "get_my_fq_coin_balance") {
+                return Promise.resolve({ data: state.balance, error: null });
+              }
+              if (name === "get_fq_coin_leaderboard") {
+                return Promise.resolve({ data: [
+                  { position: 1, player_name: "Demo Leader", total_coins: 99, is_you: false },
+                  { position: 2, player_name: "Browser Test Player", total_coins: state.balance, is_you: true }
+                ], error: null });
+              }
+              if (name === "collect_fq_coins") {
+                const count = Number(args?.p_requested_count) || 0;
+                state.balance += count;
+                return Promise.resolve({ data: [{
+                  total_coins: state.balance,
+                  accepted: true,
+                  awarded_count: count,
+                  daily_limit_reached: false
+                }], error: null });
+              }
+              return Promise.resolve({ data: null, error: { message: "Unexpected test RPC: " + name } });
+            }
+          };
+        }
+      };
+    });
+    await coinPage.goto(baseUrl + "/games/friend-coin/", { waitUntil: "domcontentloaded" });
+    await coinPage.locator("#coinButton").waitFor({ state: "visible" });
+    await coinPage.waitForFunction(() =>
+      window.__fqMockCoin.calls.some(call => call.name === "get_my_fq_coin_balance") &&
+      document.querySelectorAll("#leaderboardList .leaderboard-row").length === 2
+    , null, { timeout: 10000 });
+    if ((await coinPage.locator("#leaderboardList").innerText()).includes("coin-browser-test@example.invalid")) {
+      throw new Error("The leaderboard must not reveal an account email address.");
+    }
+    await coinPage.locator("#coinButton").click();
+    const batchButton = coinPage.locator(".coin-batch-button");
+    await batchButton.waitFor({ state: "visible" });
+    await batchButton.click();
+    await coinPage.waitForFunction(() => window.__fqMockCoin.balance === 6, null, { timeout: 10000 });
+    const coinCalls = await coinPage.evaluate(() => window.__fqMockCoin.calls.map(call => call.name));
+    if (!coinCalls.includes("collect_fq_coins")) {
+      throw new Error("The signed-in flow should confirm pending coins with the batch RPC.");
+    }
+    if (!(await coinPage.locator("#leaderboardList").innerText()).includes("Browser Test Player")) {
+      throw new Error("The leaderboard should display the mock public display name.");
+    }
+    console.log("PASS: signed-in FQ Coin UI loads an account balance, queues a tap, confirms one batch RPC, and displays only public leaderboard names (mock client; no Supabase data changed).");
+    await coinPage.close();
+  } catch (error) {
+    record("FQ Coin signed-in batch mode with isolated mock", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/custom-quiz/", { waitUntil: "domcontentloaded" });
     await page.locator("#fqName").waitFor({ state: "visible" });
     await page.locator("#fqNext").click();
@@ -451,6 +529,42 @@ try {
     console.log("PASS: deterministic Snakes & Ladders path checks ladder climbs, exact arrival at square 100, winner, and restart.");
   } catch (error) {
     record("Snakes & Ladders ladder, exact-100 win and restart", error);
+  }
+
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const spanishPages = [
+      "/es/university/",
+      "/es/university/articles/friendship-games/",
+      "/es/university/articles/questions-to-know-friend/",
+      "/es/university/articles/active-listening-friendship/",
+      "/es/university/articles/healthy-friendship/"
+    ];
+    for (const route of spanishPages) {
+      await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+      const facts = await page.evaluate(() => ({
+        language: document.documentElement.lang,
+        title: document.title.trim(),
+        description: document.querySelector('meta[name="description"]')?.content?.trim() || "",
+        canonical: document.querySelector('link[rel="canonical"]')?.href || "",
+        h1Count: document.querySelectorAll("h1").length,
+        pageWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+        sources: document.querySelectorAll('a[href^="https://"]').length,
+        faq: !!document.querySelector(".faq")
+      }));
+      if (facts.language !== "es" || !facts.title || !facts.description ||
+          !facts.canonical.includes(route) || facts.h1Count !== 1 ||
+          facts.pageWidth > facts.viewportWidth) {
+        throw new Error(route + " has incomplete Spanish metadata, headings, or mobile overflow: " + JSON.stringify(facts));
+      }
+      if (route.includes("/articles/") && !facts.faq) {
+        throw new Error(route + " should include useful Spanish-language FAQ content.");
+      }
+    }
+    console.log("PASS: Spanish Academy landing and four guides have localized metadata, one H1, FAQs, and no horizontal overflow at 390px.");
+  } catch (error) {
+    record("Spanish Academy SEO content and mobile layout", error);
   }
 
   if (failures.length) {
