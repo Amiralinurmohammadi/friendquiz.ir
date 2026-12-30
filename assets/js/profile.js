@@ -754,14 +754,20 @@
         announceAuth(null);
         return;
       }
-      client.auth.onAuthStateChange(handleAuthStateChange);
+      const boundClient = client;
+      boundClient.auth.onAuthStateChange((event, session) => {
+        if (client !== boundClient) return;
+        handleAuthStateChange(event, session);
+      });
       try {
-        const { data, error } = await client.auth.getSession();
+        const { data, error } = await boundClient.auth.getSession();
+        if (client !== boundClient) return;
         if (error) throw error;
         activeUser = data && data.session ? data.session.user : null;
         updateNav();
         announceAuth(data && data.session ? data.session : null);
       } catch (_) {
+        if (client !== boundClient) return;
         updateNav();
         announceAuth(null);
       }
@@ -769,6 +775,7 @@
 
     let authDisposePromise = Promise.resolve();
     let authResumePromise = null;
+    let authResumeRequested = false;
     const disposeAuthForInactivePage = () => {
       if (!client || typeof client.auth.dispose !== "function") return;
       const previousClient = client;
@@ -780,14 +787,29 @@
         });
     };
     const restoreAuthForActivePage = () => {
-      if (client || authResumePromise) return;
+      if (document.visibilityState !== "visible") {
+        authResumeRequested = true;
+        return;
+      }
+      if (client) return;
+      if (authResumePromise) {
+        authResumeRequested = true;
+        return;
+      }
+      authResumeRequested = false;
       authResumePromise = authDisposePromise
         .then(async () => {
-          if (client) return;
-          createAuthClient();
+          if (client || document.visibilityState !== "visible") return;
+          if (!createAuthClient()) return;
           await bindAuthClient();
         })
-        .finally(() => { authResumePromise = null; });
+        .finally(() => {
+          authResumePromise = null;
+          const shouldResumeAgain = authResumeRequested &&
+            document.visibilityState === "visible" && !client;
+          authResumeRequested = false;
+          if (shouldResumeAgain) restoreAuthForActivePage();
+        });
     };
     const handleAuthPageVisibility = () => {
       if (document.visibilityState === "hidden") disposeAuthForInactivePage();
