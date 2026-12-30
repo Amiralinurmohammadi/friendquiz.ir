@@ -404,7 +404,7 @@ try {
   }
 
   try {
-    const lazyPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const lazyPage = await browser.newPage({ viewport: { width: 1280, height: 480 } });
     const lazySdkRequests = [];
     const lazySupabaseRequests = [];
     await lazyPage.route("**/*", (route) => {
