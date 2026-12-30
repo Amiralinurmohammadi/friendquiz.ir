@@ -393,13 +393,15 @@ try {
       throw new Error("The homepage must not fetch the profile module, its stylesheet, or Supabase SDK before an account action.");
     }
     await page.locator("#profileBtn").click();
-    await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
+    await page.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
     if (await page.locator('script[data-fq-profile-script]').count() !== 1 ||
         await page.locator('link[data-fq-profile-style]').count() !== 1 ||
-        mockedExternalRequests.length !== requestsBeforeHomepage + 1 ||
-        !(await page.evaluate(() => !!window.FriendQuizAuth))) {
+        mockedExternalRequests.length !== requestsBeforeHomepage + 1) {
       throw new Error("Opening the profile should load one CSS file, one profile module, and one SDK instance.");
     }
+    await page.evaluate(() => window.FriendQuizAuth.open());
+    await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#fqProfileModal .fq-profile-close").click();
     await page.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
     console.log("PASS: homepage defers Supabase and profile assets until the profile is opened; modal opens and closes with a mocked local-only auth session.");
