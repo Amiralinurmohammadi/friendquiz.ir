@@ -522,7 +522,7 @@ try {
         return route.fulfill({
           status: 200,
           contentType: "application/javascript",
-          body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function () { return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: null }, error: null }); } } }; } };"
+          body: "window.__fqAuthLifecycle = { created: 0, disposed: 0, listeners: 0, activeListeners: 0, sessionReads: 0 }; window.__fqLifecycleSession = { access_token: 'mock-lifecycle-access-token', token_type: 'bearer', user: { id: '00000000-0000-4000-8000-000000000789', email: 'lifecycle-test@example.invalid', user_metadata: { display_name: 'Lifecycle Test Player' } } }; window.supabase = { createClient: function () { window.__fqAuthLifecycle.created += 1; return { auth: { onAuthStateChange: function (callback) { window.__fqAuthLifecycle.listeners += 1; window.__fqAuthLifecycle.activeListeners += 1; window.__fqAuthListener = callback; return { data: { subscription: { unsubscribe: function () { window.__fqAuthLifecycle.activeListeners = Math.max(0, window.__fqAuthLifecycle.activeListeners - 1); } } } }; }, getSession: function () { window.__fqAuthLifecycle.sessionReads += 1; return new Promise(function (resolve) { setTimeout(function () { resolve({ data: { session: window.__fqLifecycleSession }, error: null }); }, 80); }); }, dispose: async function () { window.__fqAuthLifecycle.disposed += 1; window.__fqAuthLifecycle.activeListeners = 0; await new Promise(function (resolve) { setTimeout(resolve, 100); }); } } }; } };"
         });
       }
       return route.abort();
