@@ -138,27 +138,22 @@ try {
     await page.addInitScript(mockSupabase);
 
     const pageUrl = new URL(locale.path, baseUrl).toString();
-    const publishDeadline = Date.now() + 60000;
-    let response = null;
-    let latestProfileBundleFound = false;
-    while (Date.now() < publishDeadline) {
-      response = await page.goto(pageUrl, {
-        waitUntil: "domcontentloaded",
-        timeout: 60000
-      });
-      assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
-      const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
-      if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
-        latestProfileBundleFound = true;
-        break;
-      }
-      await page.waitForTimeout(3000);
-    }
-    assert.ok(latestProfileBundleFound,
-      locale.code + ": live page did not serve the expected cache-busted profile script (" + expectedProfileScriptVersion + ").");
+    const response = await page.goto(pageUrl, {
+      waitUntil: "domcontentloaded",
+      timeout: 60000
+    });
+    assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
 
+    const languageGate = page.locator("#langGate.show");
+    if (await languageGate.count()) {
+      await page.locator('#langList .lang-btn[lang="' + locale.code + '"]').click();
+    }
     await page.locator("#profileBtn").waitFor({ state: "visible", timeout: 20000 });
     await page.locator("#profileBtn").click();
+    await page.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 20000 });
+    const bundleSrc = await page.locator('script[data-fq-profile-script]').getAttribute("src");
+    assert.ok(bundleSrc && bundleSrc.includes(expectedProfileScriptVersion),
+      locale.code + ": profile script should be loaded on demand with expected cache-busted version (" + expectedProfileScriptVersion + ").");
     await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#fqAuthForm:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
 
