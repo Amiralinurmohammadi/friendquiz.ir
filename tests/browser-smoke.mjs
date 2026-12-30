@@ -1,4 +1,6 @@
 import { chromium } from "playwright";
+import { readdir } from "node:fs/promises";
+import path from "node:path";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const axe = require("axe-core");
@@ -7,6 +9,23 @@ const baseUrl = process.env.FRIENDQUIZ_BASE_URL || "http://127.0.0.1:4173";
 const browser = await chromium.launch({ headless: true });
 const failures = [];
 const record = (name, error) => failures.push({ name, error: String(error?.stack || error) });
+
+async function collectHtmlRoutes(directory = process.cwd(), prefix = "") {
+  const routes = [];
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if ([".git", "node_modules", ".next", "dist"].includes(entry.name)) continue;
+    const relative = prefix ? prefix + "/" + entry.name : entry.name;
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) routes.push(...await collectHtmlRoutes(fullPath, relative));
+    else if (entry.isFile() && entry.name.endsWith(".html")) {
+      const route = relative === "index.html" ? "/" :
+        relative.endsWith("/index.html") ? "/" + relative.slice(0, -"index.html".length) :
+        "/" + relative;
+      routes.push(route);
+    }
+  }
+  return routes.sort();
+}
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -914,6 +933,48 @@ try {
     console.log("PASS: Spanish Academy landing and four guides have localized metadata, one H1, FAQs, and no horizontal overflow at 390px.");
   } catch (error) {
     record("Spanish Academy SEO content and mobile layout", error);
+  }
+
+  try {
+    const routes = await collectHtmlRoutes();
+    const severeFindings = [];
+    const allFindings = [];
+    for (const route of routes) {
+      await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(100);
+      await page.addScriptTag({ content: axe.source });
+      const audit = await page.evaluate(async () => window.axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+      }));
+      for (const violation of audit.violations) {
+        const finding = {
+          route,
+          id: violation.id,
+          impact: violation.impact,
+          nodeCount: violation.nodes.length,
+          nodes: violation.nodes.slice(0, 4).map(node => ({
+            target: node.target,
+            summary: node.failureSummary
+          }))
+        };
+        allFindings.push(finding);
+        if (violation.impact === "critical" || violation.impact === "serious") severeFindings.push(finding);
+      }
+    }
+    console.log("A11Y_SWEEP:", JSON.stringify({
+      pagesScanned: routes.length,
+      violationsByImpact: allFindings.reduce((totals, item) => {
+        totals[item.impact || "unknown"] = (totals[item.impact || "unknown"] || 0) + 1;
+        return totals;
+      }, {}),
+      moderateAndMinor: allFindings.filter(item => item.impact !== "critical" && item.impact !== "serious")
+    }));
+    if (severeFindings.length) {
+      throw new Error("All-page axe sweep found serious/critical WCAG violations: " + JSON.stringify(severeFindings.slice(0, 30)));
+    }
+    console.log("PASS: axe-core scanned all " + routes.length + " public HTML routes; no serious or critical WCAG violations.");
+  } catch (error) {
+    record("All-page WCAG axe audit", error);
   }
 
   if (failures.length) {
