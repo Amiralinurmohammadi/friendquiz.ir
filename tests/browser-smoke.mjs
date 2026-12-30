@@ -401,48 +401,70 @@ try {
   }
 
   try {
-    const requestsBeforeHomepage = mockedExternalRequests.length;
-    const supabaseRequestsBeforeHomepage = mockedSupabaseRequests.length;
-    await page.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
-    const languageGate = page.locator("#langGate.show");
-    if (await languageGate.count()) {
-      await page.locator('#langList .lang-btn[lang="en"]').click();
-    }
-    if (await page.locator('script[data-fq-profile-script]').count() !== 0 ||
-        await page.locator('link[data-fq-profile-style]').count() !== 0 ||
-        mockedExternalRequests.length !== requestsBeforeHomepage ||
-        mockedSupabaseRequests.length !== supabaseRequestsBeforeHomepage) {
-      throw new Error("The homepage must not fetch profile assets, Supabase SDK, or reviews before those sections are needed. " + JSON.stringify({
-        profileScripts: await page.locator('script[data-fq-profile-script]').count(),
-        profileStyles: await page.locator('link[data-fq-profile-style]').count(),
-        sdkRequests: mockedExternalRequests.slice(requestsBeforeHomepage),
-        supabaseRequests: mockedSupabaseRequests.slice(supabaseRequestsBeforeHomepage)
+    const lazyPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const lazySdkRequests = [];
+    const lazySupabaseRequests = [];
+    await lazyPage.route("**/*", (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+      if (url.hostname.endsWith(".supabase.co")) {
+        lazySupabaseRequests.push({ url: url.href, method: route.request().method() });
+        if (route.request().method() === "GET" && url.pathname === "/rest/v1/friendquiz_reviews") {
+          return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+        }
+        return route.abort();
+      }
+      if (url.hostname === "cdn.jsdelivr.net" && url.pathname.startsWith("/npm/@supabase/supabase-js@2")) {
+        lazySdkRequests.push(url.href);
+        return route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function () { return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: null }, error: null }); } } }; } };"
+        });
+      }
+      return route.abort();
+    });
+    lazyPage.on("pageerror", error => failures.push({ name: "lazy profile browser page error", error: error.message }));
+    await lazyPage.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
+    const languageGate = lazyPage.locator("#langGate.show");
+    if (await languageGate.count()) await lazyPage.locator('#langList .lang-btn[lang="en"]').click();
+
+    if (await lazyPage.locator('script[data-fq-profile-script]').count() !== 0 ||
+        await lazyPage.locator('link[data-fq-profile-style]').count() !== 0 ||
+        lazySdkRequests.length !== 0 || lazySupabaseRequests.length !== 0) {
+      throw new Error("A fresh homepage must not fetch profile assets, Supabase SDK, or reviews before those sections are needed. " + JSON.stringify({
+        profileScripts: await lazyPage.locator('script[data-fq-profile-script]').count(),
+        profileStyles: await lazyPage.locator('link[data-fq-profile-style]').count(),
+        sdkRequests: lazySdkRequests,
+        supabaseRequests: lazySupabaseRequests
       }));
     }
-    const reviewResponsePromise = page.waitForResponse(response =>
+
+    const reviewResponsePromise = lazyPage.waitForResponse(response =>
       response.url().includes("/rest/v1/friendquiz_reviews") &&
       response.request().method() === "GET", { timeout: 10000 });
-    await page.locator("#user-reviews").scrollIntoViewIfNeeded();
+    await lazyPage.locator("#user-reviews").scrollIntoViewIfNeeded();
     const reviewResponse = await reviewResponsePromise;
-    if (!reviewResponse.ok() || mockedSupabaseRequests.length !== supabaseRequestsBeforeHomepage + 1 ||
-        mockedSupabaseRequests[supabaseRequestsBeforeHomepage].method !== "GET") {
+    if (!reviewResponse.ok() || lazySupabaseRequests.length !== 1 ||
+        lazySupabaseRequests[0].method !== "GET") {
       throw new Error("Scrolling to the reviews section should trigger only one read-only approved-review request.");
     }
-    await page.locator("#reviewList .review-empty").waitFor({ state: "visible" });
-    await page.locator("#profileBtn").scrollIntoViewIfNeeded();
-    await page.locator("#profileBtn").click();
-    await page.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
-    await page.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
-    if (await page.locator('script[data-fq-profile-script]').count() !== 1 ||
-        await page.locator('link[data-fq-profile-style]').count() !== 1 ||
-        mockedExternalRequests.length !== requestsBeforeHomepage + 1) {
+    await lazyPage.locator("#reviewList .review-empty").waitFor({ state: "visible" });
+    await lazyPage.locator("#profileBtn").scrollIntoViewIfNeeded();
+    await lazyPage.locator("#profileBtn").click();
+    await lazyPage.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
+    await lazyPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    if (await lazyPage.locator('script[data-fq-profile-script]').count() !== 1 ||
+        await lazyPage.locator('link[data-fq-profile-style]').count() !== 1 ||
+        lazySdkRequests.length !== 1) {
       throw new Error("Opening the profile should load one CSS file, one profile module, and one SDK instance.");
     }
-    await page.evaluate(() => window.FriendQuizAuth.open());
-    await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
-    await page.locator("#fqProfileModal .fq-profile-close").click();
-    await page.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
-    console.log("PASS: homepage defers Supabase and profile assets until the profile is opened; modal opens and closes with a mocked local-only auth session.");
+    await lazyPage.evaluate(() => window.FriendQuizAuth.open());
+    await lazyPage.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
+    await lazyPage.locator("#fqProfileModal .fq-profile-close").click();
+    await lazyPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
+    await lazyPage.close();
+    console.log("PASS: fresh homepage defers reviews, Supabase SDK and profile assets; reviews load as a mocked read-only request on scroll; profile module loads once on click.");
   } catch (error) {
     record("Lazy profile and Supabase loading", error);
   }
