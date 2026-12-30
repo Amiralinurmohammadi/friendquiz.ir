@@ -525,6 +525,9 @@ try {
         !html.includes(".credentials-cta:focus-visible")) {
       errors.push(page + ": credential CTA requires accessible colors and visible focus.");
     }
+    for (const token of ["#a51f55", "#8f1645", "#ffb3cb"]) {
+      if (!html.includes(token)) errors.push(page + ": missing strengthened WCAG color token " + token + ".");
+    }
   }
 
   const customQuizPages = ["custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"];
