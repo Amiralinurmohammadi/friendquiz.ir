@@ -187,6 +187,29 @@ try {
   }
 
   try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("3");
+    await page.locator("#start").click();
+    if (await page.locator("#players .player").count() !== 3) {
+      throw new Error("Three-player mode did not create exactly three player rows.");
+    }
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("2");
+    await page.locator('.mode[data-mode="ai"]').click();
+    await page.evaluate(() => { Math.random = () => 0; });
+    await page.locator("#start").click();
+    await page.locator("#roll").click();
+    await page.waitForFunction(() => {
+      const current = document.querySelector("#turnName")?.textContent?.trim() || "";
+      const status = document.querySelector("#status")?.textContent?.trim() || "";
+      return current.includes("بازیکن ۱") && status === "نوبت توست!";
+    }, null, { timeout: 10000 });
+    console.log("PASS: Snakes & Ladders supports three players and completes an AI turn.");
+  } catch (error) {
+    record("Snakes & Ladders three-player and AI modes", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/games/friend-coin/", { waitUntil: "domcontentloaded" });
     const before = await page.evaluate(() => Number(localStorage.getItem("friendQuizFQCoinBalanceV1") || "0"));
     await page.locator("#coinButton").click();
