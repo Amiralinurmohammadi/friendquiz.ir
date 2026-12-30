@@ -432,13 +432,13 @@ try {
     if (!dailyActivities.includes(token)) errors.push("Daily activity date localization is missing: " + token);
   }
 
-  const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
+  const helperClientUpgrade = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
   for (const token of [
     'launcher.setAttribute("aria-controls","fq-helper-panel")',
     'launcher.setAttribute("aria-label","FQ CHAT · "+t("launcher"))',
     'aria-labelledby","fq-helper-title'
   ]) {
-    if (!helperClient.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);
+    if (!helperClientUpgrade.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);
   }
   const helperCss = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
   if (!helperCss.includes("right:2px") || !helperCss.includes("max-height:calc(100dvh - 100px")) {

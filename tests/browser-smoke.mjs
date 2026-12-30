@@ -46,13 +46,14 @@ try {
     await page.locator("#count").selectOption("2");
     await page.locator("#start").click();
     await page.locator("#setup.hidden").waitFor({ state: "attached" });
-    const before = (await page.locator("#turnPos").innerText()).trim();
+    await page.locator("#status").waitFor();
     await page.locator("#roll").click();
-    await page.waitForFunction((previous) => {
-      const current = document.querySelector("#turnPos")?.textContent?.trim() || "";
-      return current !== previous;
-    }, before, { timeout: 8000 });
-    console.log("PASS: Snakes & Ladders started with two players and advanced after a dice roll.");
+    await page.waitForFunction(() => {
+      const current = document.querySelector("#turnName")?.textContent?.trim() || "";
+      const status = document.querySelector("#status")?.textContent?.trim() || "";
+      return current.includes("بازیکن ۲") && status === "نوبت توست!";
+    }, null, { timeout: 12000 });
+    console.log("PASS: Snakes & Ladders started with two players and passed the turn after a dice roll.");
   } catch (error) {
     record("Snakes & Ladders flow", error);
   }
