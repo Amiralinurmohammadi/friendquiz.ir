@@ -5,7 +5,7 @@
 **شاخهٔ پایه:** main  
 **SHA پایه:** 2c4fd27ef9795294664d74fbac611f6c892157b4  
 **شاخهٔ کاری:** feature/friendquiz-comprehensive-quality-upgrade  
-**SHA فعلی شاخهٔ کاری:** a158bb17005afd9334a2c0a8cef981e04ee962db (Quality، FQ Helper، بازیابی رمز، Lighthouse و Browser Journeys سبز هستند.)  
+**آخرین SHA کد با تمام تست‌ها:** a158bb17005afd9334a2c0a8cef981e04ee962db (Commitهای بعدی فقط گزارش‌ها و چک‌لیست‌های مستندات را ویرایش کرده‌اند.)  
 **وضعیت انتشار:** ادغام نشده؛ هیچ تغییری به Production سایت یا Supabase Production منتشر نشده است.  
 **Pull Request:** [PR #42 — Draft](https://github.com/Amiralinurmohammadi/friendquiz.ir/pull/42)
 
@@ -82,8 +82,8 @@
 
 | آزمایش | نتیجه | شواهد |
 |---|---|---|
-| کنترل Syntax تمام JS/MJS | PASS | GitHub Actions Quality #272 |
-| کنترل کیفیت پروژه | PASS | ۴۹ صفحه HTML، ۱۰ فایل JavaScript، صفر هشدار؛ لینک‌های محلی بررسی شدند و صفحهٔ یتیم گزارش نشد. |
+| کنترل Syntax تمام JS/MJS | PASS | [Quality checks — اجرای موفق](https://github.com/Amiralinurmohammadi/friendquiz.ir/actions/runs/52697206064) |
+| کنترل کیفیت پروژه | PASS | [Quality checks — اجرای موفق](https://github.com/Amiralinurmohammadi/friendquiz.ir/actions/runs/52697206064)؛ کنترل Syntax، ۴۹ صفحه HTML و لینک‌های محلی |
 | آزمون ده‌سؤالی دوستی | PASS | تکمیل ده سؤال، نمایش نتیجه و Restart |
 | تاریخ روزانه در fa/en/de/es | PASS | تقویم شمسی برای فارسی، میلادی برای سه زبان دیگر و زمان تهران |
 | FQ Helper در ۳۲۰/۳۶۰/۳۹۰/۴۳۰ پیکسل | PASS | Launcher و پنل داخل viewport، Escape و بازگشت فوکوس |
@@ -92,6 +92,7 @@
 | چرخهٔ عمر Supabase Auth و BFCache | PASS (mock) | دو چرخهٔ سریع hidden/visible و pagehide/pageshow؛ نشست حفظ شد و دقیقاً یک listener فعال ماند. تست با SDK واقعی و حساب Staging همچنان لازم است. |
 | Lazy loading پروفایل/نظرات | PASS | دادهٔ نظرات بعد از اسکرول؛ SDK و profile.js بعد از کلیک روی پروفایل؛ تست چرخهٔ Auth و حفظ نشست |
 | اسکن axe تمام HTMLهای عمومی | PASS | ۴۹ مسیر HTML عمومی؛ صفر نقض در سطح critical، serious، moderate و minor در اجرای نهایی `a158bb...` |
+| مرورگر جامع Playwright | PASS | [Browser journeys — اجرای موفق](https://github.com/Amiralinurmohammadi/friendquiz.ir/actions/runs/52697206466)؛ بازی‌ها، Auth lifecycle، نظرات، Coin و اسکن تمام صفحات |
 | همهٔ انتقال‌های مار/نردبان | PASS | تمام ۸ مار و ۸ نردبان، خانهٔ ۱۰۰، برد و Restart |
 | سازندهٔ آزمون اختصاصی در چهار زبان | PASS | ۱۰ سؤال، noindex و بدون اسکرول افقی در عرض ۳۹۰px |
 | مسیرهای مستقل فال یلدا | PASS | canonical و hreflang زبان‌ها |
@@ -101,8 +102,8 @@
 | چالش اختیاری ماروپله | PASS | نمایش چالش و امکان ردکردن آن |
 | FQ Coin مهمان | PASS | یک لمس، دقیقاً یک امتیاز محلی؛ بدون Supabase |
 | پیش‌نویس آزمون اختصاصی | PASS | ذخیره، بارگذاری مجدد، بازیابی و پاک‌سازی دادهٔ آزمایشی |
-| بازیابی رمز در Branch | PASS | GitHub Actions profile recovery #73 |
-| سلامت FQ Helper | PASS | GitHub Actions health checks #76 |
+| بازیابی رمز در Branch | PASS | [Profile recovery — اجرای موفق](https://github.com/Amiralinurmohammadi/friendquiz.ir/actions/runs/52697206099) |
+| سلامت FQ Helper | PASS | [FQ Helper health checks — اجرای موفق](https://github.com/Amiralinurmohammadi/friendquiz.ir/actions/runs/52697206020) |
 
 **محدودیت تست:** تست‌ها روی نسخهٔ محلی در GitHub Actions اجرا شده‌اند و درخواست‌های خارجی مرورگر در تست‌های data-isolated مسدود بوده‌اند. بنابراین هیچ حساب یا دادهٔ واقعی کاربر استفاده نشد. Auth/Reviews/FQ Coin با mock تست شده‌اند؛ تست نوشتن واقعی نظر، ورود واقعی و RPC حساب‌محور همچنان نیازمند حساب آزمایشی اختصاصی Staging است. اسکن axe تمام ۴۹ مسیر HTML در آخرین اجرای مرورگر موفق شد.
 
