@@ -800,6 +800,12 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 .custom-quiz-promo>.btn{min-width:175px;text-align:center}
 @media(max-width:600px){.custom-quiz-promo{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px;text-align:center}.custom-quiz-promo>.btn{width:100%;max-width:none}}
 
+
+/* WCAG AA: strengthen small pink labels and primary activity controls in both themes. */
+.badge,.nav-profile-copy small{color:#a51f55}
+[data-theme="dark"] .badge,[data-theme="dark"] .nav-profile-copy small{color:#ffb3cb}
+#activityDoneBtn{background:#a51f55;color:#fff}
+#activityDoneBtn:hover{background:#8f1645}
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
   <link rel="preload" as="style" href="/assets/css/fq-helper.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
