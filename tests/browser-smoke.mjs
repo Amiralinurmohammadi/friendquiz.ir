@@ -427,7 +427,15 @@ try {
       }
       return route.abort();
     });
-    lazyPage.on("pageerror", error => failures.push({ name: "lazy profile browser page error", error: error.message }));
+    const lazyPageErrors = [];
+    const lazyConsoleErrors = [];
+    lazyPage.on("pageerror", error => {
+      lazyPageErrors.push(error.message);
+      failures.push({ name: "lazy profile browser page error", error: error.message });
+    });
+    lazyPage.on("console", message => {
+      if (message.type() === "error") lazyConsoleErrors.push(message.text());
+    });
     await lazyPage.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
     const languageGate = lazyPage.locator("#langGate.show");
     if (await languageGate.count()) await lazyPage.locator('#langList .lang-btn[lang="en"]').click();
@@ -457,10 +465,36 @@ try {
       throw new Error("Scrolling to the reviews section should trigger only one read-only approved-review request.");
     }
     await lazyPage.locator("#reviewList .review-empty").waitFor({ state: "visible" });
+    const profileScriptResponsePromise = lazyPage.waitForResponse(response =>
+      response.url().includes("/assets/js/profile.js"), { timeout: 15000 });
     await lazyPage.locator("#profileBtn").scrollIntoViewIfNeeded();
     await lazyPage.locator("#profileBtn").click();
     await lazyPage.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
-    await lazyPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    let profileScriptResponse = null;
+    try {
+      profileScriptResponse = await profileScriptResponsePromise;
+      if (!profileScriptResponse.ok()) throw new Error("profile.js HTTP " + profileScriptResponse.status());
+      await lazyPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    } catch (error) {
+      const diagnostics = await lazyPage.evaluate(() => ({
+        profileScript: (() => {
+          const node = document.querySelector('script[data-fq-profile-script]');
+          return node ? { src: node.src, async: node.async, readyState: node.readyState || null } : null;
+        })(),
+        profileStyle: !!document.querySelector('link[data-fq-profile-style]'),
+        hasSupabase: !!(window.supabase && typeof window.supabase.createClient === "function"),
+        hasReviewConfig: !!window.FRIENDQUIZ_REVIEW_CONFIG,
+        hasFriendQuizAuth: !!window.FriendQuizAuth,
+        modalExists: !!document.getElementById("fqProfileModal")
+      }));
+      throw new Error("Profile module did not initialize: " + JSON.stringify({
+        message: String(error),
+        scriptStatus: profileScriptResponse ? profileScriptResponse.status() : "no response",
+        diagnostics,
+        pageErrors: lazyPageErrors,
+        consoleErrors: lazyConsoleErrors
+      }));
+    }
     if (await lazyPage.locator('script[data-fq-profile-script]').count() !== 1 ||
         await lazyPage.locator('link[data-fq-profile-style]').count() !== 1 ||
         lazySdkRequests.length !== 1) {
