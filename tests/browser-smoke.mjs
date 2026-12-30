@@ -328,10 +328,9 @@ try {
   }
 
   try {
-    await page.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
-    const contrast = await page.evaluate(() => {
+    const contrastForCurrentPage = async () => page.evaluate(() => {
       function rgb(value) {
-        const match = value.match(/[\\d.]+/g);
+        const match = value.match(/[0-9.]+/g);
         return match ? match.slice(0, 3).map(Number) : null;
       }
       function luminance(value) {
@@ -364,9 +363,21 @@ try {
         return { selector, ratio, fg, bg };
       });
     });
-    const failed = contrast.filter(item => item.missing || item.ratio === null || item.ratio < 4.5);
-    if (failed.length) throw new Error("WCAG AA contrast checks failed: " + JSON.stringify(failed));
-    console.log("PASS: key daily-activity and friendship-award text/buttons meet 4.5:1 computed contrast on the Persian homepage.");
+    for (const [route, language] of [["/", "fa"], ["/en/", "en"], ["/de/", "de"], ["/es/", "es"]]) {
+      await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+      const languageGate = page.locator("#langGate.show");
+      if (await languageGate.count()) await page.locator("#langList .lang-btn").first().click();
+      await page.waitForFunction(() => !!document.querySelector("#dailyActivityText")?.textContent?.trim(), null, { timeout: 10000 });
+      for (const theme of ["light", "dark"]) {
+        const isDark = await page.locator("html").getAttribute("data-theme") === "dark";
+        if ((theme === "dark") !== isDark) await page.locator("#themeBtn").click();
+        await page.waitForFunction(target => (document.documentElement.dataset.theme === "dark") === (target === "dark"), theme);
+        const contrast = await contrastForCurrentPage();
+        const failed = contrast.filter(item => item.missing || item.ratio === null || item.ratio < 4.5);
+        if (failed.length) throw new Error(language + " " + theme + " WCAG AA contrast failures: " + JSON.stringify(failed));
+      }
+    }
+    console.log("PASS: daily-activity and friendship-award text/buttons meet 4.5:1 computed contrast on all four homepages in light and dark themes.");
   } catch (error) {
     record("Homepage accessible color contrast", error);
   }
