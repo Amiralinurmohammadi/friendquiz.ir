@@ -446,7 +446,11 @@ try {
     const reviewResponsePromise = lazyPage.waitForResponse(response =>
       response.url().includes("/rest/v1/friendquiz_reviews") &&
       response.request().method() === "GET", { timeout: 10000 });
-    await lazyPage.locator("#user-reviews").scrollIntoViewIfNeeded();
+    await lazyPage.evaluate(() => {
+      const section = document.querySelector("#user-reviews");
+      const targetTop = window.scrollY + section.getBoundingClientRect().top - window.innerHeight + 100;
+      window.scrollTo(0, Math.max(0, targetTop));
+    });
     const reviewResponse = await reviewResponsePromise;
     if (!reviewResponse.ok() || lazySupabaseRequests.length !== 1 ||
         lazySupabaseRequests[0].method !== "GET") {
