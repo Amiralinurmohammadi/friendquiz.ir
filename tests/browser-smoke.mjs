@@ -469,7 +469,7 @@ try {
       response.url().includes("/assets/js/profile.js"), { timeout: 15000 });
     await lazyPage.locator("#profileBtn").scrollIntoViewIfNeeded();
     await lazyPage.locator("#profileBtn").click();
-    await lazyPage.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
+    await lazyPage.locator('script[data-fq-profile-script]').first().waitFor({ state: "attached", timeout: 15000 });
     let profileScriptResponse = null;
     try {
       profileScriptResponse = await profileScriptResponsePromise;
@@ -543,7 +543,7 @@ try {
           return route.fulfill({
             status: 200,
             contentType: "application/javascript",
-            body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function (callback) { window.__fqReviewAuthListener = callback; return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: { access_token: 'mock-access-token', user: { id: '00000000-0000-4000-8000-000000000456', email: 'review-test@example.invalid', user_metadata: { display_name: 'Review Test' } } }, error: null }); } } }; } };"
+            body: "window.supabase = { createClient: function () { var session = { access_token: 'mock-access-token', user: { id: '00000000-0000-4000-8000-000000000456', email: 'review-test@example.invalid', user_metadata: { display_name: 'Review Test' } } }; return { auth: { onAuthStateChange: function (callback) { window.__fqReviewAuthListener = callback; return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: session }, error: null }); } } }; } };"
           });
         }
         return route.abort();
@@ -666,6 +666,10 @@ try {
       if (await languageGate.count()) await page.locator("#langList .lang-btn").first().click();
       await page.waitForFunction(() => !!document.querySelector("#dailyActivityText")?.textContent?.trim(), null, { timeout: 10000 });
       await page.addScriptTag({ content: axe.source });
+      await page.waitForFunction(() =>
+        Array.from(document.styleSheets).some(sheet =>
+          sheet.href && sheet.href.includes("/assets/css/daily-activities.css")
+        ), null, { timeout: 10000 });
       for (const theme of ["light", "dark"]) {
         const isDark = await page.locator("html").getAttribute("data-theme") === "dark";
         if ((theme === "dark") !== isDark) await page.locator("#themeBtn").click();
