@@ -812,6 +812,19 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 #startBtn:hover,#activityDoneBtn:hover{background-color:#741238!important;background-image:none!important}
 #activityDoneBtn{background:#a51f55!important;color:#fff!important}
 
+
+/* Axe regression fix: keep the daily completion control readable in light and dark themes. */
+#activityDoneBtn,#activityDoneBtn:disabled,#activityDoneBtn:hover{
+  color:#ffffff!important;
+  background:#681333!important;
+  background-color:#681333!important;
+  background-image:none!important;
+  border-color:#681333!important;
+  opacity:1!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+
 /* Final explicit WCAG AA colors for hero controls and the custom-quiz CTA. */
 #activityDoneBtn,#activityDoneBtn:disabled{background:#681333!important;background-color:#681333!important;background-image:none!important;color:#fff!important;opacity:1!important;filter:none!important;text-shadow:none!important}
 .badge{background:#fff0f5!important;color:#741238!important;border-color:#741238!important}
