@@ -525,7 +525,7 @@ try {
         !html.includes(".credentials-cta:focus-visible")) {
       errors.push(page + ": credential CTA requires accessible colors and visible focus.");
     }
-    for (const token of ["#a51f55", "#8f1645", "#ffb3cb"]) {
+    for (const token of ["#a51f55", "#8f1645", "#ffd2e2"]) {
       if (!html.includes(token)) errors.push(page + ": missing strengthened WCAG color token " + token + ".");
     }
   }
