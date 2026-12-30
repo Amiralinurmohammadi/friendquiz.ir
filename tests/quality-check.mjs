@@ -584,7 +584,7 @@ try {
           !/href="https:\/\/greatergood\.berkeley\.edu\//i.test(html)) {
         errors.push(page + ": Academy guide must disclose relevant external sources.");
       }
-      if (slug === "friendship-games" && !/original|originale|تألیفی|تأليف/i.test(html)) {
+      if (slug === "friendship-games" && !/original|originale|redaktion|redacción|تألیفی|تأليف/i.test(html)) {
         errors.push(page + ": game activity suggestions should be identified as editorial suggestions.");
       }
     }
