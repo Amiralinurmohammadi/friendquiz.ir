@@ -112,6 +112,49 @@ try {
     }
   }
 
+  // Check that every published HTML page is reachable through ordinary internal links.
+  const routeToHtml = new Map();
+  const htmlToRoute = new Map();
+  for (const file of htmlFiles) {
+    const relative = rel(file);
+    const route = relative === "index.html" ? "/" :
+      relative.endsWith("/index.html") ? "/" + relative.slice(0, -"index.html".length) :
+      "/" + relative;
+    routeToHtml.set(route, file);
+    htmlToRoute.set(file, route);
+  }
+  const routeEdges = new Map();
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const route = htmlToRoute.get(file);
+    const edges = new Set();
+    for (const match of html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)) {
+      const href = match[1].trim();
+      if (!href || /^(?:mailto:|tel:|data:|javascript:|#|\\/\\/)/i.test(href)) continue;
+      let target;
+      try { target = new URL(href, "https://local.test" + route); } catch { continue; }
+      if (target.origin !== "https://local.test") continue;
+      let targetRoute = target.pathname;
+      if (!targetRoute.endsWith("/") && !/\\.[a-z0-9]{1,8}$/i.test(targetRoute)) targetRoute += "/";
+      if (routeToHtml.has(targetRoute)) edges.add(targetRoute);
+    }
+    routeEdges.set(route, edges);
+  }
+  const reached = new Set(["/", "/en/", "/de/", "/es/"]);
+  const queue = [...reached];
+  while (queue.length) {
+    const current = queue.shift();
+    for (const next of routeEdges.get(current) || []) {
+      if (!reached.has(next)) { reached.add(next); queue.push(next); }
+    }
+  }
+  const orphanPages = [...routeToHtml.keys()]
+    .filter((route) => route !== "/404.html" && !reached.has(route))
+    .sort();
+  if (orphanPages.length) {
+    errors.push("Published HTML pages are not reachable from a language homepage: " + orphanPages.join(", "));
+  }
+
   const home = await readFile(path.join(root, "index.html"), "utf8");
 
   // Profile avatar photos must remain constrained to the fixed circular avatar frames.
