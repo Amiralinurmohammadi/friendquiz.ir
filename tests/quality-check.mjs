@@ -353,7 +353,8 @@ try {
     const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
     const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
     const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] || "";
-    const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i)?.[1]?.trim() || "";
+    const descriptionMatch = descriptionTag.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    const description = (descriptionMatch?.[1] ?? descriptionMatch?.[2] ?? "").trim();
     const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
     const canonical = canonicalTag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
     const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
