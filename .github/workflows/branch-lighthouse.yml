@@ -1,0 +1,81 @@
+name: FriendQuiz branch Lighthouse audit
+
+on:
+  push:
+    branches:
+      - "feature/*"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse and Playwright for this CI run only
+        run: npm install --no-save lighthouse playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local static site
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/friendquiz-http.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/friendquiz-http.log
+          exit 1
+      - name: Run mobile Lighthouse audit
+        run: |
+          CHROME_PATH="$(node -e 'const { chromium } = require("playwright"); process.stdout.write(chromium.executablePath());')"
+          npx lighthouse http://127.0.0.1:4173/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/friendquiz-lighthouse-mobile.json
+      - name: Run desktop Lighthouse audit
+        run: |
+          CHROME_PATH="$(node -e 'const { chromium } = require("playwright"); process.stdout.write(chromium.executablePath());')"
+          npx lighthouse http://127.0.0.1:4173/ --preset=desktop --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/friendquiz-lighthouse-desktop.json
+      - name: Summarize Lighthouse results and render diagnostics
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          for (const [label, file] of [
+            ["mobile", "/tmp/friendquiz-lighthouse-mobile.json"],
+            ["desktop", "/tmp/friendquiz-lighthouse-desktop.json"]
+          ]) {
+            const report = JSON.parse(fs.readFileSync(file, "utf8"));
+            const scores = Object.fromEntries(
+              Object.entries(report.categories || {}).map(([key, value]) => [key, value.score])
+            );
+            const audit = (id) => report.audits && report.audits[id]
+              ? report.audits[id].displayValue || report.audits[id].scoreDisplayMode
+              : "not available";
+            console.log(JSON.stringify({
+              profile: label, scores,
+              lcp: audit("largest-contentful-paint"),
+              cls: audit("cumulative-layout-shift"),
+              tbt: audit("total-blocking-time"),
+              renderBlocking: audit("render-blocking-resources"),
+              unusedCss: audit("unused-css-rules"),
+              unusedJs: audit("unused-javascript")
+            }));
+          }
+          NODE
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friendquiz-lighthouse-reports
+          path: /tmp/friendquiz-lighthouse-*.json
+          if-no-files-found: warn
+          retention-days: 14
