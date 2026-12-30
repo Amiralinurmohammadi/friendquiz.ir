@@ -769,18 +769,18 @@
 
     let authDisposePromise = Promise.resolve();
     let authResumePromise = null;
-    const disposeAuthForBackForwardCache = (event) => {
-      if (!event.persisted || !client || typeof client.auth.dispose !== "function") return;
+    const disposeAuthForInactivePage = () => {
+      if (!client || typeof client.auth.dispose !== "function") return;
       const previousClient = client;
       client = null;
       authDisposePromise = Promise.resolve()
         .then(() => previousClient.auth.dispose())
         .catch((error) => {
-          console.warn("FriendQuiz Auth cleanup before BFCache:", error);
+          console.warn("FriendQuiz Auth cleanup while page is inactive:", error);
         });
     };
-    const restoreAuthAfterBackForwardCache = (event) => {
-      if (!event.persisted || client || authResumePromise) return;
+    const restoreAuthForActivePage = () => {
+      if (client || authResumePromise) return;
       authResumePromise = authDisposePromise
         .then(async () => {
           if (client) return;
@@ -789,11 +789,18 @@
         })
         .finally(() => { authResumePromise = null; });
     };
+    const handleAuthPageVisibility = () => {
+      if (document.visibilityState === "hidden") disposeAuthForInactivePage();
+      else if (document.visibilityState === "visible") restoreAuthForActivePage();
+    };
 
     createAuthClient();
     bindAuthClient();
-    window.addEventListener("pagehide", disposeAuthForBackForwardCache);
-    window.addEventListener("pageshow", restoreAuthAfterBackForwardCache);
+    document.addEventListener("visibilitychange", handleAuthPageVisibility);
+    window.addEventListener("pagehide", disposeAuthForInactivePage);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted || document.visibilityState === "visible") restoreAuthForActivePage();
+    });
     new MutationObserver(() => applyCopy()).observe(document.documentElement, {
       attributes: true, attributeFilter: ["lang"]
     });
