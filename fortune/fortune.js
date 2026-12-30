@@ -137,12 +137,20 @@
   let busy = false;
   let storageAvailable = true;
 
+  function fortunePath(value) {
+    return value === "fa" ? "/fortune/" : "/" + value + "/fortune/";
+  }
+
   function getInitialLocale() {
-    let query = new URLSearchParams(window.location.search).get("lang");
-    let saved = null;
-    try { saved = localStorage.getItem("friendQuizLang"); } catch (_) {}
-    const value = (query || saved || document.documentElement.lang || "fa").toLowerCase().slice(0, 2);
-    return LANGS.includes(value) ? value : "fa";
+    const route = /^\/(en|de|es)\/fortune\/?$/.exec(window.location.pathname);
+    if (route) return route[1];
+    const query = new URLSearchParams(window.location.search).get("lang");
+    const legacy = query ? query.toLowerCase().slice(0, 2) : "";
+    if (LANGS.includes(legacy) && legacy !== "fa") {
+      window.location.replace(fortunePath(legacy));
+      return legacy;
+    }
+    return "fa";
   }
 
   function tr(key) {
@@ -311,6 +319,9 @@
     setMeta('meta[name="twitter:title"]',tr("title")+" | FriendQuiz");
     setMeta('meta[name="twitter:description"]',tr("description"));
     setMeta('meta[property="og:locale"]',({fa:"fa_IR",en:"en_US",de:"de_DE",es:"es_ES"})[locale]);
+    setMeta('meta[property="og:url"]',"https://friendquiz.ir"+fortunePath(locale));
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical)canonical.href="https://friendquiz.ir"+fortunePath(locale);
     languageSelect.value=locale;
     try{localStorage.setItem("friendQuizLang",locale);}catch(_){}
     updateYearLabels();
@@ -321,7 +332,7 @@
   function fortuneMessage() {
     const text = fortuneTextEl.textContent;
     const year = fortuneRecord ? fortuneRecord.yalda_year : "";
-    return tr("shareCaption") + year + "\n\n" + text + "\n\nFriendQuiz · https://friendquiz.ir/fortune/";
+    return tr("shareCaption") + year + "\n\n" + text + "\n\nFriendQuiz · https://friendquiz.ir"+fortunePath(locale)+"";
   }
 
   function roundedRect(ctx, x, y, w, h, r) {
@@ -454,7 +465,11 @@
     });
   }
 
-  languageSelect.addEventListener("change", () => applyLocale(languageSelect.value));
+  languageSelect.addEventListener("change", () => {
+    const next=LANGS.includes(languageSelect.value)?languageSelect.value:"fa";
+    try{localStorage.setItem("friendQuizLang",next);}catch(_){}
+    window.location.assign(fortunePath(next));
+  });
   book.addEventListener("click", tapBook);
   tapButton.addEventListener("click", tapBook);
   copyButton.addEventListener("click", copyFortune);
@@ -463,7 +478,7 @@
 
 
   initTheme();
-  applyLocale(locale);
+  applyLocale(locale,false);
   try {
     const probe="fq-yalda-storage-check";
     localStorage.setItem(probe,"1");
