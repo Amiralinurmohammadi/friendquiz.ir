@@ -2541,7 +2541,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       if (kind === "style") { node.rel = "stylesheet"; node.href = source; node.dataset.fqProfileStyle = "true"; }
       else { node.src = source; node.async = true; node.dataset.fqProfileScript = "true"; }
       node.addEventListener("load", resolve, { once: true });
-      node.addEventListener("error", () => reject(new Error("Could not load " + source)), { once: true });
+      node.addEventListener("error", () => { node.remove(); reject(new Error("Could not load " + source)); }, { once: true });
       document.head.appendChild(node);
     });
   }
