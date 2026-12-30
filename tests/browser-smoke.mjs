@@ -8,9 +8,18 @@ const record = (name, error) => failures.push({ name, error: String(error?.stack
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   // These browser journeys must never make authenticated or data-changing requests to production.
+  const mockedExternalRequests = [];
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+    if (url.hostname === "cdn.jsdelivr.net" && url.pathname.startsWith("/npm/@supabase/supabase-js@2")) {
+      mockedExternalRequests.push(url.href);
+      return route.fulfill({
+        status: 200,
+        contentType: "application/javascript",
+        body: "window.supabase={createClient:function(){return{auth:{onAuthStateChange:function(){return {data:{subscription:{unsubscribe:function(){}}}}},getSession:function(){return Promise.resolve({data:{session:null},error:null})}}}}};"
+      });
+    }
     return route.abort();
   });
   page.on("pageerror", (error) => failures.push({ name: "browser page error", error: error.message }));
@@ -94,7 +103,23 @@ try {
           labelledBy !== "fq-helper-title") {
         throw new Error("FQ Helper panel is outside the viewport or lacks its accessible heading at " + width + "px.");
       }
-      console.log("PASS: FQ Helper launcher and panel fit " + width + "px.");
+      await page.keyboard.press("Escape");
+      await page.locator("#fq-helper-panel").waitFor({ state: "hidden" });
+      if (await page.evaluate(() => document.activeElement?.id) !== "fq-helper-launcher") {
+        throw new Error("Closing FQ Helper with Escape must return keyboard focus to the launcher.");
+      }
+
+      await page.setViewportSize({ width, height: 390 });
+      await launcher.click();
+      await panel.waitFor({ state: "visible", timeout: 5000 });
+      const shortPanelBounds = await panel.boundingBox();
+      if (!shortPanelBounds || shortPanelBounds.y < 0 ||
+          shortPanelBounds.y + shortPanelBounds.height > 390) {
+        throw new Error("FQ Helper panel is clipped in a short mobile viewport at " + width + "px.");
+      }
+      await page.keyboard.press("Escape");
+      await page.setViewportSize({ width, height: 844 });
+      console.log("PASS: FQ Helper launcher/panel fit " + width + "px, support Escape, restore focus, and fit a short viewport.");
     }
   } catch (error) {
     record("FQ Helper responsive and accessible launcher", error);
@@ -232,24 +257,172 @@ try {
   try {
     await page.goto(baseUrl + "/custom-quiz/", { waitUntil: "domcontentloaded" });
     await page.locator("#fqName").waitFor({ state: "visible" });
+    await page.locator("#fqNext").click();
+    if (!(await page.locator("#fqMessage").getAttribute("class")).includes("error")) {
+      throw new Error("The custom quiz builder must reject an empty title/details step.");
+    }
     await page.locator("#fqName").fill("Browser test draft");
     await page.locator("#fqTopic").fill("Friendship");
     await page.locator("#fqCreator").fill("Local test");
+    await page.locator("#fqNext").click();
+    await page.locator("#fqPane1").waitFor({ state: "visible" });
+    const questions = page.locator(".fq-q");
+    if (await questions.count() !== 10) throw new Error("The builder must render exactly ten questions.");
+    for (let index = 0; index < 10; index += 1) {
+      const question = questions.nth(index);
+      await question.locator('input[data-q]').fill("Question " + (index + 1));
+      for (let option = 0; option < 4; option += 1) {
+        await question.locator('input[data-o="' + option + '"]').fill("Option " + (option + 1));
+      }
+      await question.locator('input[type="radio"]').first().check();
+    }
+    await page.locator("#fqNext").click();
+    await page.locator("#fqPane2").waitFor({ state: "visible" });
+    if (await page.locator("#fqPreview .fq-preview").count() !== 10) {
+      throw new Error("The preview must display all ten completed questions.");
+    }
+    await page.locator("#fqNext").click();
+    await page.locator("#fqPane3").waitFor({ state: "visible" });
+    if (!(await page.locator("#fqSummary").innerText()).includes("100")) {
+      throw new Error("The summary should disclose the proposed base price.");
+    }
     await page.locator("#fqSave").click();
-    await page.locator("#fqMessage").waitFor({ state: "visible" });
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.locator("#fqLoad").click();
     await page.locator("#fqName").waitFor();
     const restored = await page.locator("#fqName").inputValue();
     if (restored !== "Browser test draft") throw new Error("The local draft did not restore after reload.");
-    await page.evaluate(() => {
-      for (const key of Object.keys(localStorage)) {
-        if (key.toLowerCase().includes("custom") || key.toLowerCase().includes("quiz")) localStorage.removeItem(key);
-      }
-    });
-    console.log("PASS: custom quiz draft saved locally, restored after reload, and test storage was cleared.");
+    page.once("dialog", dialog => dialog.accept());
+    await page.locator("#fqClear").click();
+    const draftAfterClear = await page.evaluate(() => localStorage.getItem("fqCustomQuizDraftV1"));
+    if (draftAfterClear !== null) throw new Error("The clear action must remove only the builder's local draft.");
+    console.log("PASS: custom quiz validates details, completes 10 questions, previews, summarizes, saves, restores and clears a local draft.");
   } catch (error) {
     record("custom quiz local draft", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
+    const languageGate = page.locator("#langGate.show");
+    if (await languageGate.count()) {
+      await page.locator("#langList .lang-btn").first().click();
+    }
+    if (await page.locator('script[data-fq-profile-script]').count() !== 0 ||
+        await page.locator('link[data-fq-profile-style]').count() !== 0 ||
+        mockedExternalRequests.length !== 0) {
+      throw new Error("The homepage must not fetch the profile module, its stylesheet, or Supabase SDK before an account action.");
+    }
+    await page.locator("#profileBtn").click();
+    await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 15000 });
+    if (await page.locator('script[data-fq-profile-script]').count() !== 1 ||
+        await page.locator('link[data-fq-profile-style]').count() !== 1 ||
+        mockedExternalRequests.length !== 1 ||
+        !(await page.evaluate(() => !!window.FriendQuizAuth))) {
+      throw new Error("Opening the profile should load one CSS file, one profile module, and one SDK instance.");
+    }
+    await page.locator("#fqProfileModal .fq-profile-close").click();
+    await page.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
+    console.log("PASS: homepage defers Supabase and profile assets until the profile is opened; modal opens and closes with a mocked local-only auth session.");
+  } catch (error) {
+    record("Lazy profile and Supabase loading", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
+    const contrast = await page.evaluate(() => {
+      function rgb(value) {
+        const match = value.match(/[\\d.]+/g);
+        return match ? match.slice(0, 3).map(Number) : null;
+      }
+      function luminance(value) {
+        const channels = rgb(value);
+        if (!channels) return null;
+        const linear = channels.map(channel => {
+          const c = channel / 255;
+          return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+      }
+      function background(node) {
+        for (let current = node; current && current !== document.documentElement; current = current.parentElement) {
+          const color = getComputedStyle(current).backgroundColor;
+          if (color && !color.includes("rgba(0, 0, 0, 0)") && !color.includes("transparent")) return color;
+        }
+        return getComputedStyle(document.body).backgroundColor;
+      }
+      return [
+        "#activityEyebrow", "#activityHeading", "#activityIntro", "#activityTodayLabel",
+        "#dailyActivityText", "#dailyActivityDate", "#dailyActivityStatus",
+        "#activityDoneBtn", "#activityShareBtn", ".credentials-cta"
+      ].map(selector => {
+        const node = document.querySelector(selector);
+        if (!node) return { selector, ratio: null, missing: true };
+        const fg = getComputedStyle(node).color;
+        const bg = background(node);
+        const a = luminance(fg), b = luminance(bg);
+        const ratio = a === null || b === null ? null : (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return { selector, ratio, fg, bg };
+      });
+    });
+    const failed = contrast.filter(item => item.missing || item.ratio === null || item.ratio < 4.5);
+    if (failed.length) throw new Error("WCAG AA contrast checks failed: " + JSON.stringify(failed));
+    console.log("PASS: key daily-activity and friendship-award text/buttons meet 4.5:1 computed contrast on the Persian homepage.");
+  } catch (error) {
+    record("Homepage accessible color contrast", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("2");
+    await page.locator("#start").click();
+    const turns = [
+      { roll: 4, next: "بازیکن ۲" }, { roll: 1, next: "بازیکن ۱" },
+      { roll: 6, next: "بازیکن ۲" }, { roll: 1, next: "بازیکن ۱" },
+      { roll: 6, next: "بازیکن ۲" }, { roll: 1, next: "بازیکن ۱" }
+    ];
+    for (const turn of turns) {
+      await page.evaluate(value => { Math.random = () => value; }, (turn.roll - 1) / 6);
+      await page.locator("#roll").click();
+      await page.waitForFunction(name => document.querySelector("#turnName")?.textContent?.includes(name), turn.next, { timeout: 15000 });
+    }
+    const firstPlayer = await page.locator("#players .player").first().innerText();
+    if (!firstPlayer.includes("خانه ۷") || !(await page.locator("#log").innerText()).includes("مار")) {
+      throw new Error("A deterministic landing on square 17 must send player one down the snake to square 7.");
+    }
+    console.log("PASS: deterministic Snakes & Ladders movement checks a real snake transition from 17 to 7.");
+  } catch (error) {
+    record("Snakes & Ladders snake transition", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("2");
+    await page.locator("#start").click();
+    const playerOneRolls = [2, 6, 4, 6, 6, 2, 6];
+    for (let index = 0; index < playerOneRolls.length; index += 1) {
+      const roll = playerOneRolls[index];
+      await page.evaluate(value => { Math.random = () => value; }, (roll - 1) / 6);
+      await page.locator("#roll").click();
+      if (index === playerOneRolls.length - 1) {
+        await page.locator("#winner:not(.hidden)").waitFor({ state: "visible", timeout: 15000 });
+      } else {
+        await page.waitForFunction(() => document.querySelector("#turnName")?.textContent?.includes("بازیکن ۲"), null, { timeout: 15000 });
+        await page.evaluate(() => { Math.random = () => 0; });
+        await page.locator("#roll").click();
+        await page.waitForFunction(() => document.querySelector("#turnName")?.textContent?.includes("بازیکن ۱"), null, { timeout: 15000 });
+      }
+    }
+    if (!(await page.locator("#winnerName").innerText()).includes("بازیکن ۱")) {
+      throw new Error("The player who reaches square 100 exactly should be announced as the winner.");
+    }
+    await page.locator("#again").click();
+    if (await page.locator("#winner:not(.hidden)").count()) throw new Error("Restart must hide the previous winner.");
+    if (!(await page.locator("#turnPos").innerText()).includes("خانه ۱")) {
+      throw new Error("Restart must return all players to square 1.");
+    }
+    console.log("PASS: deterministic Snakes & Ladders path checks ladder climbs, exact arrival at square 100, winner, and restart.");
+  } catch (error) {
+    record("Snakes & Ladders ladder, exact-100 win and restart", error);
   }
 
   if (failures.length) {
