@@ -47,7 +47,7 @@ try {
       return route.fulfill({
         status: 200,
         contentType: "application/javascript",
-        body: "window.__fqAuthLifecycle = { created: 0, disposed: 0, listeners: 0, activeListeners: 0, sessionReads: 0 }; window.__fqLifecycleSession = { access_token: 'mock-lifecycle-access-token', token_type: 'bearer', user: { id: '00000000-0000-4000-8000-000000000789', email: 'lifecycle-test@example.invalid', user_metadata: { display_name: 'Lifecycle Test Player' } } }; window.supabase = { createClient: function () { window.__fqAuthLifecycle.created += 1; return { auth: { onAuthStateChange: function () { window.__fqAuthLifecycle.listeners += 1; window.__fqAuthLifecycle.activeListeners += 1; return { data: { subscription: { unsubscribe: function () { window.__fqAuthLifecycle.activeListeners = Math.max(0, window.__fqAuthLifecycle.activeListeners - 1); } } } }; }, getSession: function () { window.__fqAuthLifecycle.sessionReads += 1; return Promise.resolve({ data: { session: window.__fqLifecycleSession }, error: null }); }, dispose: async function () { window.__fqAuthLifecycle.disposed += 1; window.__fqAuthLifecycle.activeListeners = 0; } } }; } };"
+        body: "window.__fqAuthLifecycle = { created: 0, disposed: 0, listeners: 0, activeListeners: 0, sessionReads: 0 }; window.__fqLifecycleSession = { access_token: 'mock-lifecycle-access-token', token_type: 'bearer', user: { id: '00000000-0000-4000-8000-000000000789', email: 'lifecycle-test@example.invalid', user_metadata: { display_name: 'Lifecycle Test Player' } } }; window.supabase = { createClient: function () { window.__fqAuthLifecycle.created += 1; return { auth: { onAuthStateChange: function () { window.__fqAuthLifecycle.listeners += 1; window.__fqAuthLifecycle.activeListeners += 1; return { data: { subscription: { unsubscribe: function () { window.__fqAuthLifecycle.activeListeners = Math.max(0, window.__fqAuthLifecycle.activeListeners - 1); } } } }; }, getSession: function () { window.__fqAuthLifecycle.sessionReads += 1; return new Promise(function (resolve) { setTimeout(function () { resolve({ data: { session: window.__fqLifecycleSession }, error: null }); }, 80); }); }, dispose: async function () { window.__fqAuthLifecycle.disposed += 1; window.__fqAuthLifecycle.activeListeners = 0; await new Promise(function (resolve) { setTimeout(resolve, 100); }); } } }; } };"
       });
     }
     return route.abort();
@@ -618,44 +618,55 @@ try {
         initialLifecycleSession.accessToken !== "mock-lifecycle-access-token") {
       throw new Error("Initial Auth client should expose the persisted mock session.");
     }
-    await lazyPage.evaluate(() => {
-      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+    const setVisibility = async (visibilityState) => lazyPage.evaluate((state) => {
+      Object.defineProperty(document, "visibilityState", { configurable: true, value: state });
       document.dispatchEvent(new Event("visibilitychange"));
-    });
+    }, visibilityState);
+
+    // Exercise two rapid hide/show cycles while dispose() and getSession() are still pending.
+    await setVisibility("hidden");
     await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 1, null, { timeout: 5000 });
-    await lazyPage.evaluate(() => {
-      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
-      document.dispatchEvent(new Event("visibilitychange"));
-    });
+    await setVisibility("visible");
     await lazyPage.waitForFunction(() =>
       window.__fqAuthLifecycle?.created === 2 &&
-      window.__fqAuthLifecycle?.listeners === 2 &&
       window.__fqAuthLifecycle?.sessionReads >= 2, null, { timeout: 10000 });
+    await setVisibility("hidden");
+    await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 2, null, { timeout: 5000 });
+    await setVisibility("visible");
+    await lazyPage.waitForFunction(() =>
+      window.__fqAuthLifecycle?.created === 3 &&
+      window.__fqAuthLifecycle?.listeners === 3 &&
+      window.__fqAuthLifecycle?.sessionReads >= 3 &&
+      window.__fqAuthLifecycle?.activeListeners === 1, null, { timeout: 15000 });
+
+    // A persisted BFCache pagehide/pageshow must use the same serialized lifecycle.
     await lazyPage.evaluate(() => {
       window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
     });
-    await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 2, null, { timeout: 5000 });
+    await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 3, null, { timeout: 5000 });
     await lazyPage.evaluate(() => {
       window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
     });
     await lazyPage.waitForFunction(() =>
-      window.__fqAuthLifecycle?.created === 3 &&
-      window.__fqAuthLifecycle?.listeners === 3 &&
-      window.__fqAuthLifecycle?.sessionReads >= 3, null, { timeout: 10000 });
+      window.__fqAuthLifecycle?.created === 4 &&
+      window.__fqAuthLifecycle?.listeners === 4 &&
+      window.__fqAuthLifecycle?.sessionReads >= 4 &&
+      window.__fqAuthLifecycle?.activeListeners === 1, null, { timeout: 15000 });
+
     const resumedLifecycleSession = await lazyPage.evaluate(async () => {
       const session = await window.FriendQuizAuth.getSession();
       return { userId: session?.user?.id, accessToken: session?.access_token };
     });
     const lifecycle = await lazyPage.evaluate(() => window.__fqAuthLifecycle);
-    if (lifecycle.disposed !== 2 || lifecycle.created !== 3 || lifecycle.listeners !== 3 ||
+    if (lifecycle.disposed !== 3 || lifecycle.created !== 4 || lifecycle.listeners !== 4 ||
         lifecycle.activeListeners !== 1 ||
         resumedLifecycleSession.userId !== initialLifecycleSession.userId ||
         resumedLifecycleSession.accessToken !== initialLifecycleSession.accessToken) {
-      throw new Error("Auth lifecycle must dispose once per inactive transition, keep one active listener, and restore the same session: " +
+      throw new Error("Rapid Auth hide/show and BFCache transitions must restore the same session with one listener: " +
         JSON.stringify({ lifecycle, initialLifecycleSession, resumedLifecycleSession }));
     }
     await lazyPage.close();
-    console.log("PASS: lazy Supabase/profile assets; Auth BroadcastChannel cleanup and session rebind work on hidden/visible and BFCache pagehide/pageshow transitions.");
+    console.log("PASS: lazy Supabase/profile assets; rapid hide/show and BFCache disposal restore the same Auth session with exactly one active listener.");
   } catch (error) {
     record("Lazy profile and Supabase loading", error);
   }
