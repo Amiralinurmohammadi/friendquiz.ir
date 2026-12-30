@@ -2892,7 +2892,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       let path = url.pathname.replace(/^\/(?:en|de|es)(?=\/)/, "");
       if (path.startsWith("/assets/") || path.startsWith("/supabase/")) return;
       if (path === "/fortune/") {
-        anchor.setAttribute("href", "/fortune/?lang=" + lang);
+        anchor.setAttribute("href", lang === "fa" ? "/fortune/" : "/" + lang + "/fortune/");
         return;
       }
       let localized = null;
@@ -2900,6 +2900,7 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
       else if (path === "/about/") localized = lang === "fa" ? "/about/" : "/" + lang + "/about/";
       else if (path === "/university/" || path.startsWith("/university/articles/")) localized = lang === "fa" ? path : "/" + lang + path;
       else if (path === "/games/friend-coin/") localized = lang === "fa" ? path : "/" + lang + path;
+      else if (path === "/games/snakes-and-ladders/") localized = lang === "fa" ? path : "/" + lang + path;
       else if (path === "/custom-quiz/") localized = lang === "fa" ? path : "/" + lang + path;
       if (localized) anchor.setAttribute("href", localized + url.search + url.hash);
     });
