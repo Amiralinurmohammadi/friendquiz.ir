@@ -610,13 +610,26 @@ try {
     await lazyPage.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
     await lazyPage.locator("#fqProfileModal .fq-profile-close").click();
     await lazyPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
-    const initialLifecycleSession = await lazyPage.evaluate(async () => {
-      const session = await window.FriendQuizAuth.getSession();
-      return { userId: session?.user?.id, accessToken: session?.access_token };
+    const initialLifecycleState = await lazyPage.evaluate(async () => {
+      let session = null;
+      let sessionError = null;
+      try { session = await window.FriendQuizAuth.getSession(); }
+      catch (error) { sessionError = String(error); }
+      const config = window.FRIENDQUIZ_REVIEW_CONFIG || {};
+      return {
+        session: session ? { userId: session.user?.id, accessToken: session.access_token } : null,
+        sessionError,
+        configUrlValid: /^https:\/\//.test(config.supabaseUrl || ""),
+        configKeyLength: (config.supabaseAnonKey || "").length,
+        hasCreateClient: typeof window.supabase?.createClient === "function",
+        lifecycle: window.__fqAuthLifecycle || null,
+        mockSessionPresent: !!window.__fqLifecycleSession
+      };
     });
+    const initialLifecycleSession = initialLifecycleState.session || {};
     if (initialLifecycleSession.userId !== "00000000-0000-4000-8000-000000000789" ||
         initialLifecycleSession.accessToken !== "mock-lifecycle-access-token") {
-      throw new Error("Initial Auth client should expose the persisted mock session.");
+      throw new Error("Initial Auth client should expose the persisted mock session: " + JSON.stringify(initialLifecycleState));
     }
     const setVisibility = async (visibilityState) => lazyPage.evaluate((state) => {
       Object.defineProperty(document, "visibilityState", { configurable: true, value: state });
