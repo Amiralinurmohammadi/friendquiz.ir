@@ -428,10 +428,11 @@ try {
 
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
-  const approvedSnakesCopy = "نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید";
+  const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";
   if (!snakes.includes(approvedSnakesCopy) ||
-      !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy))) {
-    errors.push("Snakes & Ladders approved Persian introduction changed or is missing.");
+      !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy)) ||
+      /مجازات|تحقیرآمیز|اجباری/.test(snakes)) {
+    errors.push("Snakes & Ladders must keep its safe, voluntary Persian introduction and avoid punitive challenge wording.");
   }
 
   // Guard the localized SEO titles and descriptions improved in this maintenance branch.
