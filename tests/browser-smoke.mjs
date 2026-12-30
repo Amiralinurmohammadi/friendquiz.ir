@@ -495,10 +495,16 @@ try {
         consoleErrors: lazyConsoleErrors
       }));
     }
-    if (await lazyPage.locator('script[data-fq-profile-script]').count() !== 1 ||
+    const profileScriptSources = await lazyPage.locator('script[data-fq-profile-script]').evaluateAll(nodes =>
+      nodes.map(node => node.src)
+    );
+    if (profileScriptSources.length !== 2 ||
+        !profileScriptSources.some(source => source.includes("/assets/js/profile.js")) ||
+        !profileScriptSources.some(source => source.includes("@supabase/supabase-js@2")) ||
         await lazyPage.locator('link[data-fq-profile-style]').count() !== 1 ||
         lazySdkRequests.length !== 1) {
-      throw new Error("Opening the profile should load one CSS file, one profile module, and one SDK instance.");
+      throw new Error("Opening the profile should load one profile CSS file, the Supabase SDK and profile.js exactly once. " +
+        JSON.stringify({ profileScriptSources, sdkRequests: lazySdkRequests }));
     }
     await lazyPage.evaluate(() => window.FriendQuizAuth.open());
     await lazyPage.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
