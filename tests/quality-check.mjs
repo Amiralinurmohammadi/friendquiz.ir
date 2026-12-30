@@ -420,6 +420,44 @@ try {
     }
   }
 
+  // Social metadata should be complete and self-consistent on every public HTML page.
+  function metaContent(html, attribute, value) {
+    const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Account switches must not show stale FQ Coin balances, leaderboard rows, or batch responses.");
+    const tag = html.match(new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\\'\\\"]" + escaped + "[\\\'\\\"])[^>]*>", "i"))?.[0] || "";
+    const content = tag.match(/\\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    return (content?.[1] ?? content?.[2] ?? "").trim();
+  }
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const page = rel(file);
+    if (page === "404.html") continue;
+    const canonicalTag = html.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
+    const canonical = canonicalTag.match(/\\bhref=["']([^"']+)["']/i)?.[1] || "";
+    const ogTitle = metaContent(html, "property", "og:title");
+    const ogDescription = metaContent(html, "property", "og:description");
+    const ogUrl = metaContent(html, "property", "og:url");
+    const ogImage = metaContent(html, "property", "og:image");
+    const twitterCard = metaContent(html, "name", "twitter:card");
+    const twitterTitle = metaContent(html, "name", "twitter:title");
+    const twitterDescription = metaContent(html, "name", "twitter:description");
+    const twitterImage = metaContent(html, "name", "twitter:image");
+    if (!ogTitle || !ogDescription || !ogUrl || !ogImage) {
+      errors.push(page + ": missing Open Graph title, description, URL, or image metadata.");
+    }
+    if (canonical && ogUrl && ogUrl.replace(/\\/$/, "") !== canonical.replace(/\\/$/, "")) {
+      errors.push(page + ": Open Graph URL must match the canonical URL.");
+    }
+    if (!twitterCard || !twitterTitle || !twitterDescription || !twitterImage) {
+      errors.push(page + ": missing Twitter Card metadata.");
+    }
+    if (ogImage && !/^https:\\/\\/[^\\s]+/i.test(ogImage)) {
+      errors.push(page + ": Open Graph image must be an absolute HTTPS URL.");
+    }
+    if (twitterImage && !/^https:\\/\\/[^\\s]+/i.test(twitterImage)) {
+      errors.push(page + ": Twitter image must be an absolute HTTPS URL.");
+    }
+  }
+
   // Account switches must not show stale FQ Coin balances, leaderboard rows, or batch responses.
   const coinRaceSource = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
   for (const token of [
