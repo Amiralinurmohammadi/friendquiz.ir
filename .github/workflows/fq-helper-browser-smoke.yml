@@ -125,7 +125,7 @@ jobs:
             const launcher = page.locator("#fq-helper-launcher");
             await launcher.waitFor({ state: "visible", timeout: 25000 });
             const label = await launcher.getAttribute("aria-label");
-            if (!label || !label.includes("FQ CHAT") && label.includes("FQ Helper")) {
+            if (!label || !label.includes("FQ CHAT") || !label.includes("FQ Helper")) {
               throw new Error("FQ Helper launcher is visible but has no accessible label.");
             }
 
