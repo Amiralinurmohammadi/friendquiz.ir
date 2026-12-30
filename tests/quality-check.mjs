@@ -128,14 +128,14 @@ try {
     const html = await readFile(file, "utf8");
     const route = htmlToRoute.get(file);
     const edges = new Set();
-    for (const match of html.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)) {
+    for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)) {
       const href = match[1].trim();
-      if (!href || /^(?:mailto:|tel:|data:|javascript:|#|\\/\\/)/i.test(href)) continue;
+      if (!href || /^(?:mailto:|tel:|data:|javascript:|#|\/\/)/i.test(href)) continue;
       let target;
       try { target = new URL(href, "https://local.test" + route); } catch { continue; }
-      if (target.origin !== "https://local.test") continue;
+      if (!["https://local.test", "https://friendquiz.ir", "https://www.friendquiz.ir"].includes(target.origin)) continue;
       let targetRoute = target.pathname;
-      if (!targetRoute.endsWith("/") && !/\\.[a-z0-9]{1,8}$/i.test(targetRoute)) targetRoute += "/";
+      if (!targetRoute.endsWith("/") && !/\.[a-z0-9]{1,8}$/i.test(targetRoute)) targetRoute += "/";
       if (routeToHtml.has(targetRoute)) edges.add(targetRoute);
     }
     routeEdges.set(route, edges);
