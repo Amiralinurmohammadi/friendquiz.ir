@@ -9,9 +9,17 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   // These browser journeys must never make authenticated or data-changing requests to production.
   const mockedExternalRequests = [];
+  const mockedSupabaseRequests = [];
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+    if (url.hostname.endsWith(".supabase.co")) {
+      mockedSupabaseRequests.push({ url: url.href, method: route.request().method() });
+      if (route.request().method() === "GET" && url.pathname === "/rest/v1/friendquiz_reviews") {
+        return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+      }
+      return route.abort();
+    }
     if (url.hostname === "cdn.jsdelivr.net" && url.pathname.startsWith("/npm/@supabase/supabase-js@2")) {
       mockedExternalRequests.push(url.href);
       return route.fulfill({
@@ -107,6 +115,18 @@ try {
       await page.locator("#fq-helper-panel").waitFor({ state: "hidden" });
       if (await page.evaluate(() => document.activeElement?.id) !== "fq-helper-launcher") {
         throw new Error("Closing FQ Helper with Escape must return keyboard focus to the launcher.");
+      }
+      if (width === 320) {
+        await launcher.click();
+        await panel.waitFor({ state: "visible", timeout: 5000 });
+        await page.locator(".fq-input").fill("How do FQ Coins work?");
+        await page.locator(".fq-send").click();
+        await page.waitForFunction(() => {
+          const replies = [...document.querySelectorAll("#fq-helper-panel .fq-message.fq-assistant")];
+          return replies.some(node => /FQ Coin|کوین/i.test(node.textContent || ""));
+        }, null, { timeout: 5000 });
+        await page.locator(".fq-close").click();
+        await page.locator("#fq-helper-panel").waitFor({ state: "hidden" });
       }
 
       await page.setViewportSize({ width, height: 390 });
@@ -389,9 +409,21 @@ try {
     }
     if (await page.locator('script[data-fq-profile-script]').count() !== 0 ||
         await page.locator('link[data-fq-profile-style]').count() !== 0 ||
-        mockedExternalRequests.length !== requestsBeforeHomepage) {
-      throw new Error("The homepage must not fetch the profile module, its stylesheet, or Supabase SDK before an account action.");
+        mockedExternalRequests.length !== requestsBeforeHomepage ||
+        mockedSupabaseRequests.length !== 0) {
+      throw new Error("The homepage must not fetch the profile module, its stylesheet, Supabase SDK, or review data before those sections are needed.");
     }
+    const reviewResponsePromise = page.waitForResponse(response =>
+      response.url().includes("/rest/v1/friendquiz_reviews") &&
+      response.request().method() === "GET", { timeout: 10000 });
+    await page.locator("#user-reviews").scrollIntoViewIfNeeded();
+    const reviewResponse = await reviewResponsePromise;
+    if (!reviewResponse.ok() || mockedSupabaseRequests.length !== 1 ||
+        mockedSupabaseRequests[0].method !== "GET") {
+      throw new Error("Scrolling to the reviews section should trigger only one read-only approved-review request.");
+    }
+    await page.locator("#reviewList .review-empty").waitFor({ state: "visible" });
+    await page.locator("#profileBtn").scrollIntoViewIfNeeded();
     await page.locator("#profileBtn").click();
     await page.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 15000 });
     await page.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
