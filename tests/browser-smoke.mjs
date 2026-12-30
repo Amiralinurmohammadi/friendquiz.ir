@@ -411,7 +411,12 @@ try {
         await page.locator('link[data-fq-profile-style]').count() !== 0 ||
         mockedExternalRequests.length !== requestsBeforeHomepage ||
         mockedSupabaseRequests.length !== 0) {
-      throw new Error("The homepage must not fetch the profile module, its stylesheet, Supabase SDK, or review data before those sections are needed.");
+      throw new Error("The homepage must not fetch profile assets, Supabase SDK, or reviews before those sections are needed. " + JSON.stringify({
+        profileScripts: await page.locator('script[data-fq-profile-script]').count(),
+        profileStyles: await page.locator('link[data-fq-profile-style]').count(),
+        sdkRequests: mockedExternalRequests.slice(requestsBeforeHomepage),
+        supabaseRequests: mockedSupabaseRequests
+      }));
     }
     const reviewResponsePromise = page.waitForResponse(response =>
       response.url().includes("/rest/v1/friendquiz_reviews") &&
