@@ -83,6 +83,25 @@ Production دست‌نخورده است. انتقال Migration به Production 
 - هیچ کلید Service Role به فرانت‌اند یا مستندات اضافه نشد.
 
 
+
+## بازبینی مجدد Supabase Advisors — ۳۰ دسامبر ۲۰۲۶
+
+پس از اجرای تغییرات روی Staging، ابزار Issues/Advisors برای هر دو پروژه به‌صورت خواندنی اجرا شد:
+
+### Staging
+- ۱ هشدار برای اجرای عمومی `get_fq_coin_leaderboard()` به‌صورت `SECURITY DEFINER`؛ این RPC عمداً برای جدول رتبه‌بندی عمومی و فقط با خروجی نام نمایشی/امتیاز/رتبه طراحی شده است.
+- ۵ مورد برای اجرا توسط `authenticated` شامل leaderboard، دو تابع collect، دریافت موجودی شخصی و بررسی نظر. مجوزها با توجه به نیاز عملی محصول حفظ شدند؛ تست نوشتن با حساب staging هنوز اجرا نشده است.
+- دو هشدار اطلاعاتی RLS-enabled/no-policy مربوط به `fq_coin_scores` و `fq_helper_rate_limits`؛ دسترسی مستقیم عمداً با GRANT/RPC محدود شده است.
+- سه unused-index warning در شاخص‌های draft orders/answers و approved reviews. به دلیل صفر بودن داده و نداشتن شواهد مصرف، هیچ شاخصی حذف نشد.
+- Security, performance و health checks از سمت Advisor پاسخ‌گو بودند.
+
+### Production
+- همان ۶ هشدار مربوط به توابع Leaderboard و FQ Coin/Review و دو مورد RLS-only دیده شدند.
+- Leaked Password Protection همچنان غیرفعال است و Advisor آن را Warning گزارش می‌کند؛ پلن و تنظیمات تغییری نکردند.
+- فقط گزارش Advisor خوانده شد؛ هیچ Migration، SQL تغییر‌دهنده، تنظیم Auth یا عملیات داده‌ای روی Production اجرا نشد.
+
+**نکته:** هشدار Advisor به‌تنهایی اثبات exploit نیست. در این مورد، مجوزهای RPCهای عمداً قابل‌دسترسی و جدول‌های فقط-RPC با RLS روشن باید همراه با تعریف تابع، شرط `auth.uid()`، `search_path = ''` و نبود مجوز جدول مستقیم ارزیابی شوند. لغو EXECUTE بدون طراحی جایگزین می‌تواند رتبه‌بندی یا ثبت امتیاز حساب را خراب کند.
+
 ## نقشهٔ وابستگی‌های حذف حساب — بررسی فقط‌خواندنی Staging
 
 **محیط بررسی‌شده:** پروژهٔ `friendquiz-staging` در EU-West؛ فقط متادیتای Schema، Foreign Keyها، Policyها و تنظیمات Bucket خوانده شدند. هیچ ردیف کاربری یا محتوای حساب خوانده، درج، ویرایش یا حذف نشد.
