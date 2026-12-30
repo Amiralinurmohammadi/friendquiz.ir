@@ -183,7 +183,7 @@
   function t(key) { return COPY[language][key] || COPY.fa[key] || ""; }
 
   function updateBalance() {
-    $("balance").textContent = formatNumber(accountUser ? balance + pendingCoins : balance);
+    $("balance").textContent = accountUser && !serverReady ? "—" : formatNumber(accountUser ? balance + pendingCoins : balance);
     const next = (Math.floor(balance / 100) + 1) * 100;
     const progress = balance % 100;
     $("nextTarget").textContent = formatNumber(next);
@@ -314,6 +314,7 @@
       console.warn("FQ leaderboard could not be loaded:", error);
       if (requestVersion === authRequestVersion &&
           (accountUser ? accountUser.id : null) === requestUserId) {
+        $("leaderboardList").replaceChildren();
         setLeaderboardStatus(t("rankError"), "error");
       }
     }
