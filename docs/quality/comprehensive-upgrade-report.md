@@ -1,11 +1,11 @@
 # گزارش ارتقای جامع FriendQuiz.ir
 
-**تاریخ گزارش:** ۲۹ دسامبر ۲۰۲۶  
+**تاریخ گزارش:** ۳۰ دسامبر ۲۰۲۶  
 **مخزن:** Amiralinurmohammadi/friendquiz.ir  
 **شاخهٔ پایه:** main  
 **SHA پایه:** 2c4fd27ef9795294664d74fbac611f6c892157b4  
 **شاخهٔ کاری:** feature/friendquiz-comprehensive-quality-upgrade  
-**SHA فعلی شاخهٔ کاری:** 4242e19824fdbc473f9513aa917d234666c382a6 (Lighthouse و Quality روی این نسخه سبز شده‌اند؛ اجرای نهایی Browser Journeys در حال تکمیل است.)  
+**SHA فعلی شاخهٔ کاری:** 6f0204cbd09cc52127548f0c0a873266635b18f5 (Quality، FQ Helper، بازیابی رمز و Lighthouse سبز؛ اجرای نهایی Browser Journeys پس از آخرین اصلاحات WCAG در حال تکمیل است.)  
 **وضعیت انتشار:** ادغام نشده؛ هیچ تغییری به Production سایت یا Supabase Production منتشر نشده است.  
 **Pull Request:** [PR #42 — Draft](https://github.com/Amiralinurmohammadi/friendquiz.ir/pull/42)
 
@@ -25,12 +25,12 @@
 |---:|---|---|---|
 | ۱ | Supabase Auth و Leaked Password Protection | BLOCKED | وضعیت و پلن بررسی شد. قابلیت Leaked Password Protection در پلن Free فعلی در دسترس نیست؛ پلن یا پرداخت تغییر نکرد. |
 | ۲ | ممیزی RPC و SECURITY DEFINER | COMPLETED | توابع، نقش‌های اجراکننده، ورودی‌ها، auth.uid()، search_path و دامنهٔ دادهٔ خروجی بررسی شدند. مجوزهای عمدی و محدود RPCها کورکورانه لغو نشدند. |
-| ۳ | کنتراست و دسترس‌پذیری | PARTIAL | رنگ‌های CTA، Badge، منوی اصلی و وضعیت پیشنهاد روزانه اصلاح شدند. axe-core روی صفحهٔ اصلی در چهار زبان و دو پوسته اجرا می‌شود؛ بررسی دستی همهٔ صفحات، حالت‌های Hover/Focus/Disabled و موبایل واقعی باقی است. |
+| ۳ | کنتراست و دسترس‌پذیری | PARTIAL | axe-core روی ۴۹ مسیر HTML قابل‌انتشار افزوده شد؛ نقض‌های کنتراست خانه، سکه، CTA و فال بر اساس لاگ اصلاح شدند. آخرین اسکن سراسری برای تأیید صفر خطای جدی در حال اجراست؛ بررسی دستی صفحه‌کلید، Hover/Focus/Disabled و موبایل واقعی باقی است. |
 | ۴ | FQ Helper موبایل | PARTIAL | نام قابل‌دسترسی Launcher از متن نمایان FQ CHAT می‌آید؛ پنل در عرض‌های ۳۲۰/۳۶۰/۳۹۰/۴۳۰، Escape و بازگرداندن فوکوس تست می‌شود. تست دستی صفحه‌کلید و صفحه‌کلید مجازی روی موبایل واقعی باقی است. |
 | ۵ | ماروپله جنگلی | COMPLETED | متن امن و چالش اختیاری در چهار زبان حفظ شد. تست مرورگر ۲/۳/۴ بازیکن، نوبت AI، رد چالش، هر ۸ مار و هر ۸ نردبان، رسیدن دقیق به خانهٔ ۱۰۰، برنده‌شدن و Restart را بررسی می‌کند. |
 | ۶ | بارگذاری تنبل JavaScript و Supabase | PARTIAL | خواندن نظرات تا اسکرول کاربر به بخش مربوطه عقب افتاده؛ Supabase SDK و ماژول پروفایل فقط با درخواست بازشدن پروفایل بارگذاری می‌شوند و با URL دقیق از هم تفکیک شده‌اند. سایر اسکریپت‌ها defer هستند؛ lazy-load تعاملی همهٔ ماژول‌ها هنوز کامل نیست. |
-| ۷ | CSS مسدودکنندهٔ رندر | PARTIAL | CSSهای FQ Helper، Profile و کارت پیشنهاد روزانه با preload/onload و fallback بدون JavaScript بارگذاری می‌شوند. Workflow Lighthouse موبایل/دسکتاپ اضافه و اجرا شده؛ کاهش CSS/JS بلااستفاده و مقایسهٔ قبل/بعد در شرایط یکسان هنوز باقی است. |
-| ۸ | Back/Forward Cache و BroadcastChannel | PARTIAL | علت احتمالی در چرخهٔ عمر کانال احراز هویت SDK بررسی شد. به API عمومی و امن برای بستن کانال داخلی بدون آسیب به همگام‌سازی نشست چندتبّی دسترسی تأییدشده‌ای وجود نداشت؛ دست‌کاری داخلی SDK انجام نشد. |
+| ۷ | CSS مسدودکنندهٔ رندر | PARTIAL | CSSهای FQ Helper، Profile و کارت پیشنهاد روزانه با preload/onload و fallback بدون JavaScript بارگذاری می‌شوند. Lighthouse روی main و branch در یک CI مقایسه شد: Performance موبایل ۸۲→۹۲ و دسکتاپ ۹۹→۱۰۰؛ LCP موبایل ۳٫۹→۳٫۲ ثانیه و دسکتاپ ۰٫۹→۰٫۷ ثانیه. JavaScript بلااستفاده تخمینی از ۶۶ به ۳۴KB کاهش یافت، اما CSS بلااستفاده ۲KB بیشتر شد و ممیزی render-blocking در Lighthouse در دسترس نبود؛ بنابراین بهینه‌سازی بیشتر باقی است. |
+| ۸ | Back/Forward Cache و BroadcastChannel | PARTIAL | هنگام hidden/pagehide از API عمومی `client.auth.dispose()` برای آزادسازی منابع Auth استفاده و هنگام visible/pageshow کلاینت با همان storage دوباره ساخته می‌شود؛ callbackهای کلاینت قدیمی نادیده گرفته می‌شوند. تست مرورگر با mock دارای تأخیر، دو چرخهٔ سریع hidden/visible و BFCache را با حفظ همان نشست و دقیقاً یک listener فعال پاس کرده است؛ تست دستی با SDK واقعی و حساب Staging باقی است. |
 | ۹ | سئوی فال دوستی | COMPLETED | مسیرهای مستقل fa/en/de/es، canonical، hreflang، OG/Twitter، عنوان و توضیح متا، لینک اشتراک و sitemap تنظیم شدند. |
 | ۱۰ | URL و SEO ماروپله | COMPLETED | مسیرهای مستقل چهار زبان، canonical، hreflang، OG/Twitter و sitemap ایجاد شدند؛ تغییر زبان و URLها با تست مرورگری بررسی شدند. |
 | ۱۱ | تاریخ پیشنهاد روزانه | COMPLETED | فارسی شمسی و en/de/es میلادی با منطقهٔ زمانی Asia/Tehran نمایش داده می‌شوند. تست تاریخ در مرز روز تهران و سال شمسی ۱۴۰۵ موفق است. |
@@ -78,7 +78,7 @@
 
 ## نتایج آزمایش روی شاخه
 
-**آخرین SHA با Quality و Lighthouse سبز:** 4242e19824fdbc473f9513aa917d234666c382a6
+**آخرین SHA با Quality و Lighthouse سبز:** 6f0204cbd09cc52127548f0c0a873266635b18f5
 
 | آزمایش | نتیجه | شواهد |
 |---|---|---|
@@ -90,7 +90,7 @@
 | ثبت‌نام/ورود/بازیابی رمز چهارزبانه | PASS (mock) | اعتبارسنجی ثبت‌نام، Auth signup/login و password recovery با کلاینت ساختگی؛ بدون حساب یا ایمیل واقعی |
 | نظرات کاربران | PASS (mock) | یک نظر Pending، قفل ثبت مجدد و قفل حساب دارای نظر قبلی؛ دیتابیس واقعی نوشته نشد |
 | Lazy loading پروفایل/نظرات | PASS | دادهٔ نظرات بعد از اسکرول؛ SDK و profile.js بعد از کلیک روی پروفایل |
-| اسکن axe صفحهٔ اصلی | PASS (latest run pending final browser result) | اسکن WCAG 2.2 در fa/en/de/es و light/dark |
+| اسکن axe تمام HTMLهای عمومی | IN PROGRESS | ۴۹ مسیر اسکن می‌شوند؛ پس از لاگ ۶ مورد جدی، رنگ‌ها/نام دکمه‌ها اصلاح شدند و اجرای تأییدی آخرین SHA در حال انجام است. |
 | همهٔ انتقال‌های مار/نردبان | PASS | تمام ۸ مار و ۸ نردبان، خانهٔ ۱۰۰، برد و Restart |
 | سازندهٔ آزمون اختصاصی در چهار زبان | PASS | ۱۰ سؤال، noindex و بدون اسکرول افقی در عرض ۳۹۰px |
 | مسیرهای مستقل فال یلدا | PASS | canonical و hreflang زبان‌ها |
@@ -105,7 +105,7 @@
 
 **محدودیت تست:** تست‌ها روی نسخهٔ محلی در GitHub Actions اجرا شده‌اند و درخواست‌های خارجی مرورگر در تست‌های data-isolated مسدود بوده‌اند. بنابراین هیچ API واقعی Production یا دادهٔ کاربر برای این سناریوها استفاده نشد. تست نوشتن نظر، ورود واقعی و RPC حساب‌محور هنوز نیازمند حساب آزمایشی Staging است.
 
-**Lighthouse روی شاخهٔ کاری:** در اجرای موفق Commit `4242e19824fdbc473f9513aa917d234666c382a6`، موبایل Performance=91، Accessibility=100، Best Practices=100 و SEO=100 ثبت شد؛ دسکتاپ در هر چهار دسته 100 بود. موبایل LCP=3.3s، CLS=0 و TBT=50ms؛ دسکتاپ LCP=0.7s، CLS=0.002 و TBT=0ms. حدود 26KiB CSS و 34KiB JS تخمینی قابل‌کاهش بودند. این یک اندازه‌گیری محلی روی Branch است، نه مقایسهٔ قبل/بعد Production؛ امتیازها ممکن است بین اجراها نوسان کنند.
+**Lighthouse مقایسه‌ای main/branch:** در اجرای موفق Commit `6f0204cbd09cc52127548f0c0a873266635b18f5`، موبایل Performance از ۸۲ به ۹۲، Accessibility از ۹۶ به ۱۰۰، Best Practices=۱۰۰ و SEO=۱۰۰ شد؛ دسکتاپ Performance از ۹۹ به ۱۰۰، Accessibility از ۹۶ به ۱۰۰ و Best Practices/SEO=۱۰۰ بود. موبایل LCP از ۳٫۹ به ۳٫۲ ثانیه، CLS=۰ و TBT=۰ms؛ دسکتاپ LCP از ۰٫۹ به ۰٫۷ ثانیه، CLS از ۰ به ۰٫۰۰۲ و TBT=۰ms شد. برآورد JS بلااستفاده از ۶۶ به ۳۴KiB کاهش یافت؛ CSS بلااستفاده از ۲۵ به ۲۷KiB موبایل و ۲۷ به ۲۹KiB دسکتاپ افزایش یافت. ممیزی render-blocking و INP در محیط Lighthouse در دسترس نبودند؛ این نتایج از CI محلی main/branch هستند و معادل اندازه‌گیری کاربران واقعی یا Production نیستند.
 
 ## یافته‌های امنیتی و محدودیت‌ها
 
