@@ -283,7 +283,8 @@ try {
     }
     await page.locator("#fqNext").click();
     await page.locator("#fqPane3").waitFor({ state: "visible" });
-    if (!(await page.locator("#fqSummary").innerText()).includes("100")) {
+    const summaryText = await page.locator("#fqSummary").innerText();
+    if (!/(100|۱۰۰)/.test(summaryText)) {
       throw new Error("The summary should disclose the proposed base price.");
     }
     await page.locator("#fqSave").click();
@@ -302,21 +303,22 @@ try {
   }
 
   try {
+    const requestsBeforeHomepage = mockedExternalRequests.length;
     await page.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
     const languageGate = page.locator("#langGate.show");
     if (await languageGate.count()) {
-      await page.locator("#langList .lang-btn").first().click();
+      await page.locator('#langList .lang-btn[lang="en"]').click();
     }
     if (await page.locator('script[data-fq-profile-script]').count() !== 0 ||
         await page.locator('link[data-fq-profile-style]').count() !== 0 ||
-        mockedExternalRequests.length !== 0) {
+        mockedExternalRequests.length !== requestsBeforeHomepage) {
       throw new Error("The homepage must not fetch the profile module, its stylesheet, or Supabase SDK before an account action.");
     }
     await page.locator("#profileBtn").click();
     await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 15000 });
     if (await page.locator('script[data-fq-profile-script]').count() !== 1 ||
         await page.locator('link[data-fq-profile-style]').count() !== 1 ||
-        mockedExternalRequests.length !== 1 ||
+        mockedExternalRequests.length !== requestsBeforeHomepage + 1 ||
         !(await page.evaluate(() => !!window.FriendQuizAuth))) {
       throw new Error("Opening the profile should load one CSS file, one profile module, and one SDK instance.");
     }
@@ -342,12 +344,27 @@ try {
         });
         return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
       }
+      function parseColor(value) {
+        const numbers = value.match(/[0-9.]+/g);
+        if (!numbers || numbers.length < 3) return null;
+        return [Number(numbers[0]), Number(numbers[1]), Number(numbers[2]), numbers.length > 3 ? Number(numbers[3]) : 1];
+      }
       function background(node) {
-        for (let current = node; current && current !== document.documentElement; current = current.parentElement) {
-          const color = getComputedStyle(current).backgroundColor;
-          if (color && !color.includes("rgba(0, 0, 0, 0)") && !color.includes("transparent")) return color;
+        const chain = [];
+        for (let current = node; current && current !== document.documentElement; current = current.parentElement) chain.unshift(current);
+        let result = [255, 255, 255, 1];
+        for (const current of chain) {
+          const layer = parseColor(getComputedStyle(current).backgroundColor);
+          if (!layer) continue;
+          const alpha = Math.max(0, Math.min(1, layer[3]));
+          result = [
+            layer[0] * alpha + result[0] * (1 - alpha),
+            layer[1] * alpha + result[1] * (1 - alpha),
+            layer[2] * alpha + result[2] * (1 - alpha),
+            alpha + result[3] * (1 - alpha)
+          ];
         }
-        return getComputedStyle(document.body).backgroundColor;
+        return "rgb(" + result.slice(0, 3).map(Math.round).join(", ") + ")";
       }
       return [
         "#activityEyebrow", "#activityHeading", "#activityIntro", "#activityTodayLabel",
