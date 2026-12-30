@@ -353,7 +353,8 @@ try {
     const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
     const lang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
     const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] || "";
-    const description = descriptionTag.match(/\bcontent=["']([^"']*)["']/i)?.[1]?.trim() || "";
+    const descriptionMatch = descriptionTag.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    const description = (descriptionMatch?.[1] ?? descriptionMatch?.[2] ?? "").trim();
     const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
     const canonical = canonicalTag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
     const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] || "";
@@ -432,6 +433,62 @@ try {
       !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy))) {
     errors.push("Snakes & Ladders approved Persian introduction changed or is missing.");
   }
+
+  // Guard the localized SEO titles and descriptions improved in this maintenance branch.
+  const seoTitlePages = [
+    "university/articles/active-listening-friendship/index.html",
+    "university/articles/friendship-games/index.html",
+    "university/articles/healthy-friendship/index.html",
+    "university/articles/questions-to-know-friend/index.html",
+    "en/university/articles/active-listening-friendship/index.html",
+    "en/university/articles/friendship-games/index.html",
+    "en/university/articles/healthy-friendship/index.html",
+    "en/university/articles/questions-to-know-friend/index.html",
+    "de/university/articles/active-listening-friendship/index.html",
+    "de/university/articles/friendship-games/index.html",
+    "de/university/articles/healthy-friendship/index.html",
+    "de/university/articles/questions-to-know-friend/index.html",
+    "de/university/index.html",
+    "es/university/articles/healthy-friendship/index.html",
+    "es/university/articles/questions-to-know-friend/index.html"
+  ];
+  for (const page of seoTitlePages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
+    if (!title) errors.push(page + ": SEO title is missing.");
+    else if ([...title].length > 60) errors.push(page + ": SEO title exceeds 60 characters (" + [...title].length + ").");
+  }
+
+  const seoDescriptionPages = [
+    "en/university/articles/questions-to-know-friend/index.html",
+    "de/university/articles/questions-to-know-friend/index.html",
+    "de/custom-quiz/index.html"
+  ];
+  for (const page of seoDescriptionPages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] || "";
+    const descriptionMatch = descriptionTag.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    const description = (descriptionMatch?.[1] ?? descriptionMatch?.[2] ?? "").trim();
+    if (!description) errors.push(page + ": meta description is missing.");
+    else if ([...description].length > 160) errors.push(page + ": meta description exceeds 160 characters (" + [...description].length + ").");
+  }
+
+  // The visible star glyph must be included in each localized review star's accessible name.
+  const homeForAccessibility = await readFile(path.join(root, "index.html"), "utf8");
+  for (let rating = 1; rating <= 5; rating += 1) {
+    const labelPrefix = "reviewStar" + rating + ":";
+    let searchOffset = 0;
+    let localizedNames = 0;
+    while ((searchOffset = homeForAccessibility.indexOf(labelPrefix, searchOffset)) !== -1) {
+      const afterKey = homeForAccessibility.slice(searchOffset + labelPrefix.length).trimStart();
+      if (afterKey.startsWith('"★') || afterKey.startsWith("'★")) localizedNames += 1;
+      searchOffset += labelPrefix.length;
+    }
+    if (localizedNames !== 4) {
+      errors.push("Review star " + rating + " must have an accessible name containing its visible star glyph in all four languages.");
+    }
+  }
+
 } finally {
   await rm(tempDir, { recursive: true, force: true });
 }
