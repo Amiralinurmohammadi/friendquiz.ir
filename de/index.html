@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>if (new URLSearchParams(window.location.search).get("mode") === "quiz") document.documentElement.classList.add("fq-quiz-mode");</script>
+<script>
+if (new URLSearchParams(window.location.search).get("mode") === "quiz") {
+  const root = document.documentElement;
+  root.classList.add("fq-quiz-mode", "fq-quiz-styles-loading");
+  const guard = document.createElement("style");
+  guard.textContent = "html.fq-quiz-styles-loading body{visibility:hidden}";
+  document.head.appendChild(guard);
+  const css = document.createElement("link");
+  css.rel = "stylesheet"; css.href = "/assets/css/quiz-mode.css?v=1";
+  css.addEventListener("load", () => root.classList.remove("fq-quiz-styles-loading"), { once: true });
+  css.addEventListener("error", () => root.classList.remove("fq-quiz-styles-loading"), { once: true });
+  document.head.appendChild(css);
+}
+</script>
 <meta name="theme-color" content="#ff4f91" />
 <meta name="description" content="Mach das kostenlose FriendQuiz und finde heraus, wie gut du deine Freunde kennst. Teile deine Freundschaftsurkunde und entdecke Spiele." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -830,9 +843,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
-  <link rel="preload" as="style" href="/assets/css/profile.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="/assets/css/profile.css?v=3"></noscript>
-  <link rel="stylesheet" href="/assets/css/quiz-mode.css?v=1">
   <link rel="preload" as="style" href="/assets/css/fq-helper.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="/assets/css/fq-helper.css?v=4"></noscript>
 </head>
@@ -1135,7 +1145,6 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 </div>
 <script src="/assets/js/daily-activities.js?v=20261216-es365fix" defer></script>
 <script src="/reviews-config.js?v=20261223-3"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (() => {
   "use strict";
@@ -2588,6 +2597,40 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:",
   // Community reviews / نظر کاربران
   // ------------------------------------------------------------------
   const REVIEW_CONFIG = window.FRIENDQUIZ_REVIEW_CONFIG || {};
+  let profileModulePromise = null;
+  function loadProfileAsset(kind, source) {
+    return new Promise((resolve, reject) => {
+      const selector = kind === "style" ? "link[data-fq-profile-style]" : "script[data-fq-profile-script]";
+      const existing = document.querySelector(selector);
+      if (existing) {
+        if (kind === "script" && window.FriendQuizAuth) { resolve(); return; }
+        existing.addEventListener("load", resolve, { once: true });
+        existing.addEventListener("error", reject, { once: true });
+        return;
+      }
+      const node = document.createElement(kind === "style" ? "link" : "script");
+      if (kind === "style") { node.rel = "stylesheet"; node.href = source; node.dataset.fqProfileStyle = "true"; }
+      else { node.src = source; node.async = true; node.dataset.fqProfileScript = "true"; }
+      node.addEventListener("load", resolve, { once: true });
+      node.addEventListener("error", () => reject(new Error("Could not load " + source)), { once: true });
+      document.head.appendChild(node);
+    });
+  }
+  async function ensureProfileModule() {
+    if (window.FriendQuizAuth) return window.FriendQuizAuth;
+    if (!profileModulePromise) {
+      profileModulePromise = (async () => {
+        await loadProfileAsset("style", "/assets/css/profile.css?v=3");
+        if (!window.supabase || typeof window.supabase.createClient !== "function") {
+          await loadProfileAsset("script", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+        }
+        await loadProfileAsset("script", "/assets/js/profile.js?v=8");
+        if (!window.FriendQuizAuth) throw new Error("Profile module did not initialize.");
+        return window.FriendQuizAuth;
+      })().catch((error) => { profileModulePromise = null; throw error; });
+    }
+    return profileModulePromise;
+  }
   const REVIEW_TABLE = "friendquiz_reviews";
   const reviewState = { rating: 5, sending: false, items: [], session: null, locked: false, checking: false, accessError: false, authCheckId: 0 };
 
@@ -2624,8 +2667,9 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:",
   }
 
   async function getReviewSession() {
-    if (!window.FriendQuizAuth || typeof window.FriendQuizAuth.getSession !== "function") return null;
-    return window.FriendQuizAuth.getSession();
+    const auth = await ensureProfileModule();
+    if (typeof auth.getSession !== "function") return null;
+    return auth.getSession();
   }
 
   async function hasReviewFromUser(session) {
@@ -3048,10 +3092,22 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:",
   $("shareCertificateBtn").addEventListener("click", shareCertificate);
   $("restartBtn").addEventListener("click", startQuiz);
   $("reviewForm").addEventListener("submit", submitReview);
-  $("reviewLoginBtn").addEventListener("click", () => {
-    if (window.FriendQuizAuth && typeof window.FriendQuizAuth.open === "function") {
-      window.FriendQuizAuth.open();
-    } else {
+  $("reviewLoginBtn").addEventListener("click", async () => {
+    try {
+      const auth = await ensureProfileModule();
+      auth.open();
+    } catch (error) {
+      console.error("FriendQuiz profile could not be opened:", error);
+      setReviewStatus(t("reviewAccessError"), "error");
+    }
+  });
+  $("profileBtn").addEventListener("click", async () => {
+    if (window.FriendQuizAuth) return;
+    try {
+      const auth = await ensureProfileModule();
+      auth.open();
+    } catch (error) {
+      console.error("FriendQuiz profile could not be loaded:", error);
       setReviewStatus(t("reviewAccessError"), "error");
     }
   });
@@ -3122,12 +3178,14 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:",
   updateReviewRatingUI();
   if (!IS_QUIZ_PAGE) loadReviews();
 
+  if (new URLSearchParams(window.location.search).get("profile") === "1") {
+    ensureProfileModule().catch((error) => console.error("FriendQuiz profile could not be loaded:", error));
+  }
   if (ALWAYS_ASK_LANGUAGE || (!hasSavedLang() && !IS_QUIZ_PAGE)) openLangGate();
   if (IS_QUIZ_PAGE) startQuiz();
 
 })();
 </script>
-<script src="/assets/js/profile.js?v=8" defer></script>
 
 
 
