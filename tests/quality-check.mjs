@@ -563,7 +563,7 @@ try {
     }
   }
 
-  // Core browser pages defer their non-critical JavaScript while preserving dependency order.
+  // Keep the landing pages light: profile/auth assets load only after a user asks for account features.
   function hasDeferredScript(html, sourceMarker) {
     const sourceIndex = html.indexOf(sourceMarker);
     if (sourceIndex < 0) return false;
@@ -574,12 +574,27 @@ try {
   }
   for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
     const html = await readFile(path.join(root, page), "utf8");
-    for (const source of ["/assets/js/daily-activities.js?v=20261216-es365fix", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@", "/assets/js/profile.js?v=8", "/assets/js/fq-helper.js?v=20261229-5"]) {
+    for (const source of ["/assets/js/daily-activities.js?v=20261216-es365fix", "/assets/js/fq-helper.js?v=20261229-5"]) {
       if (!hasDeferredScript(html, source)) errors.push(page + ": expected deferred script " + source + ".");
     }
-    if (html.indexOf("daily-activities.js") > html.indexOf("supabase-js") ||
-        html.indexOf("supabase-js") > html.indexOf("profile.js")) {
-      errors.push(page + ": homepage script dependency order must be daily data, Supabase SDK, then profile.");
+    if (html.includes('src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"') ||
+        html.includes('src="/assets/js/profile.js?v=8"')) {
+      errors.push(page + ": Supabase SDK and profile.js must not load before the user opens account features.");
+    }
+    for (const marker of [
+      "async function ensureProfileModule()",
+      'loadProfileAsset("style", "/assets/css/profile.css?v=3")',
+      'loadProfileAsset("script", "/assets/js/profile.js?v=8")',
+      'loadProfileAsset("script", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")'
+    ]) {
+      if (!html.includes(marker)) errors.push(page + ": lazy profile loader is missing " + marker + ".");
+    }
+    if (html.includes('rel="stylesheet" href="/assets/css/quiz-mode.css')) {
+      errors.push(page + ": quiz-only CSS should not block the normal homepage render.");
+    }
+    if (!html.includes('css.href = "/assets/css/quiz-mode.css?v=1"') ||
+        !html.includes("fq-quiz-styles-loading")) {
+      errors.push(page + ": quiz-only CSS needs its guarded conditional loader.");
     }
   }
 
@@ -609,8 +624,9 @@ try {
   }
   for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
     const html = await readFile(path.join(root, page), "utf8");
-    if (!html.includes('rel="preload" as="style"') || !html.includes("profile.css")) {
-      errors.push(page + ": profile stylesheet should not block first rendering.");
+    if (html.includes('rel="preload" as="style" href="/assets/css/profile.css') ||
+        !html.includes('loadProfileAsset("style", "/assets/css/profile.css?v=3")')) {
+      errors.push(page + ": profile CSS should load only when the profile is opened.");
     }
   }
 
