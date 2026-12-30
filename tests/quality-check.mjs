@@ -484,7 +484,7 @@ try {
     errors.push("Fortune page needs localized search descriptions separate from the subtitle.");
   }
 
-  const reviewGrants = await readFile(path.join(root, "supabase/migrations/20261229_friendquiz_reviews_api_grants.sql"), "utf8");
+  const reviewGrants = await readFile(path.join(root, "supabase/migrations/20261230040205_friendquiz_reviews_api_grants.sql"), "utf8");
   for (const token of [
     "GRANT SELECT ON TABLE public.friendquiz_reviews TO anon, authenticated;",
     "GRANT INSERT ON TABLE public.friendquiz_reviews TO authenticated;"
