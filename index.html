@@ -3177,7 +3177,22 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
     if (window.renderFriendQuizDailyActivity) window.renderFriendQuizDailyActivity();
   updateSoundBtn();
   updateReviewRatingUI();
-  if (!IS_QUIZ_PAGE) loadReviews();
+  function scheduleReviewsLoad() {
+    const section = $("user-reviews");
+    if (!section || typeof window.IntersectionObserver !== "function") {
+      loadReviews();
+      return;
+    }
+    let started = false;
+    const observer = new IntersectionObserver((entries) => {
+      if (started || !entries.some((entry) => entry.isIntersecting)) return;
+      started = true;
+      observer.disconnect();
+      loadReviews();
+    }, { rootMargin: "500px 0px" });
+    observer.observe(section);
+  }
+  if (!IS_QUIZ_PAGE) scheduleReviewsLoad();
 
   if (new URLSearchParams(window.location.search).get("profile") === "1") {
     ensureProfileModule().catch((error) => console.error("FriendQuiz profile could not be loaded:", error));
