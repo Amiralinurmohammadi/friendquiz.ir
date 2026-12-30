@@ -644,6 +644,36 @@ try {
   }
 
   try {
+    const builderRoutes = [
+      ["/custom-quiz/", "fa", "سازنده آزمون شخصی"],
+      ["/en/custom-quiz/", "en", "Custom quiz builder"],
+      ["/de/custom-quiz/", "de", "Editor für eigene Quizze"],
+      ["/es/custom-quiz/", "es", "Creador de tests personalizados"]
+    ];
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [route, language, expectedTitle] of builderRoutes) {
+      await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+      const facts = await page.evaluate(() => ({
+        language: document.documentElement.lang,
+        robots: document.querySelector('meta[name="robots"]')?.content || "",
+        canonical: document.querySelector('link[rel="canonical"]')?.href || "",
+        pageWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth,
+        builderTitle: document.querySelector("#fqCustomQuizBuilder .fq-builder h2")?.textContent?.trim() || "",
+        questionCount: document.querySelectorAll("#fqCustomQuizBuilder .fq-q").length
+      }));
+      if (facts.language !== language || !/noindex/i.test(facts.robots) ||
+          !facts.canonical.includes(route) || facts.pageWidth > facts.viewportWidth ||
+          facts.builderTitle !== expectedTitle || facts.questionCount !== 10) {
+        throw new Error(route + " has incomplete localization, draft-only indexing, ten-question builder, or mobile layout: " + JSON.stringify(facts));
+      }
+    }
+    console.log("PASS: custom quiz builder is localized in fa/en/de/es, remains noindex, renders ten questions, and fits a 390px mobile viewport.");
+  } catch (error) {
+    record("Custom quiz four-language and mobile checks", error);
+  }
+
+  try {
     await page.setViewportSize({ width: 390, height: 844 });
     const spanishPages = [
       "/es/university/",
@@ -672,6 +702,11 @@ try {
       }
       if (route.includes("/articles/") && !facts.faq) {
         throw new Error(route + " should include useful Spanish-language FAQ content.");
+      }
+      if (route.includes("friendship-games") &&
+          (!/Juegos para tus amigos según el tamaño del grupo/i.test(await page.locator("body").innerText()) ||
+           !/Un plan sencillo de 30 minutos/i.test(await page.locator("body").innerText()))) {
+        throw new Error("The Spanish games guide must include group-size guidance and a practical 30-minute plan.");
       }
     }
     console.log("PASS: Spanish Academy landing and four guides have localized metadata, one H1, FAQs, and no horizontal overflow at 390px.");
