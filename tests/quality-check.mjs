@@ -476,8 +476,14 @@ try {
   // The visible star glyph must be included in each localized review star's accessible name.
   const homeForAccessibility = await readFile(path.join(root, "index.html"), "utf8");
   for (let rating = 1; rating <= 5; rating += 1) {
-    const pattern = new RegExp("reviewStar" + rating + ":\\s*['\\"]★", "g");
-    const localizedNames = [...homeForAccessibility.matchAll(pattern)].length;
+    const labelPrefix = "reviewStar" + rating + ":";
+    let searchOffset = 0;
+    let localizedNames = 0;
+    while ((searchOffset = homeForAccessibility.indexOf(labelPrefix, searchOffset)) !== -1) {
+      const afterKey = homeForAccessibility.slice(searchOffset + labelPrefix.length).trimStart();
+      if (afterKey.startsWith('"★') || afterKey.startsWith("'★")) localizedNames += 1;
+      searchOffset += labelPrefix.length;
+    }
     if (localizedNames !== 4) {
       errors.push("Review star " + rating + " must have an accessible name containing its visible star glyph in all four languages.");
     }
