@@ -440,8 +440,8 @@ try {
   ]) {
     if (!helperClientUpgrade.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);
   }
-  const helperCss = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
-  if (!helperCss.includes("right:2px") || !helperCss.includes("max-height:calc(100dvh - 100px")) {
+  const helperResponsiveCssUpgrade = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
+  if (!helperResponsiveCssUpgrade.includes("right:2px") || !helperResponsiveCssUpgrade.includes("max-height:calc(100dvh - 100px")) {
     errors.push("FQ Helper badge and mobile panel must fit short and narrow viewports.");
   }
 
