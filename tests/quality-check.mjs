@@ -426,6 +426,76 @@ try {
     }
   }
 
+  // Targeted regression checks for accessibility, language formatting, and truthful feature status.
+  const dailyActivities = await readFile(path.join(root, "assets/js/daily-activities.js"), "utf8");
+  for (const token of ["function formatActivityDate(date, locale)", "en-US-u-ca-gregory", "de-DE-u-ca-gregory", "es-ES-u-ca-gregory", 'timeZone:"Asia/Tehran"']) {
+    if (!dailyActivities.includes(token)) errors.push("Daily activity date localization is missing: " + token);
+  }
+
+  const helperClient = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
+  for (const token of [
+    'launcher.setAttribute("aria-controls","fq-helper-panel")',
+    'launcher.setAttribute("aria-label","FQ CHAT · "+t("launcher"))',
+    'aria-labelledby","fq-helper-title'
+  ]) {
+    if (!helperClient.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);
+  }
+  const helperCss = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
+  if (!helperCss.includes("right:2px") || !helperCss.includes("max-height:calc(100dvh - 100px")) {
+    errors.push("FQ Helper badge and mobile panel must fit short and narrow viewports.");
+  }
+
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("background:#d92f70") || !html.includes("background:#c91d5b") ||
+        !html.includes(".credentials-cta:focus-visible")) {
+      errors.push(page + ": credential CTA requires accessible colors and visible focus.");
+    }
+  }
+
+  const customQuizPages = ["custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"];
+  const obsoleteCustomQuizClaims = [
+    "بعد آزمون را با لینک اختصاصی برای دوستانت بفرست.",
+    "Then share your custom quiz with friends using its own link.",
+    "Teile dein Quiz anschließend über einen eigenen Link mit deinen Freunden.",
+    "comparte el test con tus amigos mediante un enlace personalizado."
+  ];
+  for (const page of customQuizPages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("price-note")) errors.push(page + ": proposal-only price notice is missing.");
+    if (obsoleteCustomQuizClaims.some((claim) => html.includes(claim))) {
+      errors.push(page + ": custom quiz must not claim public share links are currently available.");
+    }
+    if (!/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) {
+      errors.push(page + ": custom quiz information pages must remain noindex until publication is ready.");
+    }
+  }
+
+  const snakesPage = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
+  for (const token of ['"description":', 'setMeta(\'meta[property="og:description"]\'', 'setMeta(\'meta[name="twitter:description"]\'']) {
+    if (!snakesPage.includes(token)) errors.push("Snakes & Ladders localized social metadata is missing: " + token);
+  }
+  if (/مجازات|تحقیرآمیز|اجباری/.test(snakesPage)) {
+    errors.push("Snakes & Ladders challenge copy must remain respectful, optional, and non-punitive.");
+  }
+
+  const fortuneScript = await readFile(path.join(root, "fortune/fortune.js"), "utf8");
+  if (!fortuneScript.includes("description:") || !fortuneScript.includes('description.content=tr("description")')) {
+    errors.push("Fortune page needs localized search descriptions separate from the subtitle.");
+  }
+
+  const reviewGrants = await readFile(path.join(root, "supabase/migrations/20261229_friendquiz_reviews_api_grants.sql"), "utf8");
+  for (const token of [
+    "GRANT SELECT ON TABLE public.friendquiz_reviews TO anon, authenticated;",
+    "GRANT INSERT ON TABLE public.friendquiz_reviews TO authenticated;"
+  ]) {
+    if (!reviewGrants.includes(token)) errors.push("Review API migration is missing least-privilege grant: " + token);
+  }
+  if (/GRANT\s+(?:INSERT|UPDATE|DELETE)\s+ON\s+TABLE\s+public\.friendquiz_reviews\s+TO\s+anon/i.test(reviewGrants) ||
+      /GRANT\s+(?:UPDATE|DELETE)\s+ON\s+TABLE\s+public\.friendquiz_reviews\s+TO\s+authenticated/i.test(reviewGrants)) {
+    errors.push("Review API migration must not grant anonymous writes or authenticated updates/deletes.");
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";

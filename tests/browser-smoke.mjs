@@ -1,0 +1,89 @@
+import { chromium } from "playwright";
+
+const baseUrl = process.env.FRIENDQUIZ_BASE_URL || "http://127.0.0.1:4173";
+const browser = await chromium.launch({ headless: true });
+const failures = [];
+const record = (name, error) => failures.push({ name, error: String(error?.stack || error) });
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  // These browser journeys must never make authenticated or data-changing requests to production.
+  await page.route("**/*", (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+    return route.abort();
+  });
+  page.on("pageerror", (error) => failures.push({ name: "browser page error", error: error.message }));
+
+  try {
+    await page.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
+    await page.locator("#startBtn").click();
+    await page.waitForURL(/mode=quiz/);
+    await page.locator("#quiz.active").waitFor({ state: "visible" });
+
+    for (let question = 0; question < 10; question += 1) {
+      const option = page.locator("#options .option").first();
+      await option.waitFor({ state: "visible" });
+      await option.click();
+      const next = page.locator("#nextBtn");
+      await next.waitFor({ state: "visible" });
+      await next.click();
+    }
+
+    await page.locator("#result.active").waitFor({ state: "visible" });
+    const finalScore = (await page.locator("#finalScore").innerText()).trim();
+    if (!finalScore) throw new Error("The result screen did not show a score.");
+    await page.locator("#restartBtn").click();
+    await page.locator("#quiz.active").waitFor({ state: "visible" });
+    console.log("PASS: demo quiz completed all 10 questions, showed a result, and restarted.");
+  } catch (error) {
+    record("demo quiz flow", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#setup").waitFor({ state: "visible" });
+    await page.locator("#count").selectOption("2");
+    await page.locator("#start").click();
+    await page.locator("#setup.hidden").waitFor({ state: "attached" });
+    const before = (await page.locator("#turnPos").innerText()).trim();
+    await page.locator("#roll").click();
+    await page.waitForFunction((previous) => {
+      const current = document.querySelector("#turnPos")?.textContent?.trim() || "";
+      return current !== previous;
+    }, before, { timeout: 8000 });
+    console.log("PASS: Snakes & Ladders started with two players and advanced after a dice roll.");
+  } catch (error) {
+    record("Snakes & Ladders flow", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/custom-quiz/", { waitUntil: "domcontentloaded" });
+    await page.locator("#fqName").waitFor({ state: "visible" });
+    await page.locator("#fqName").fill("Browser test draft");
+    await page.locator("#fqTopic").fill("Friendship");
+    await page.locator("#fqCreator").fill("Local test");
+    await page.locator("#fqSave").click();
+    await page.locator("#fqMessage").waitFor({ state: "visible" });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.locator("#fqLoad").click();
+    await page.locator("#fqName").waitFor();
+    const restored = await page.locator("#fqName").inputValue();
+    if (restored !== "Browser test draft") throw new Error("The local draft did not restore after reload.");
+    await page.evaluate(() => {
+      for (const key of Object.keys(localStorage)) {
+        if (key.toLowerCase().includes("custom") || key.toLowerCase().includes("quiz")) localStorage.removeItem(key);
+      }
+    });
+    console.log("PASS: custom quiz draft saved locally, restored after reload, and test storage was cleared.");
+  } catch (error) {
+    record("custom quiz local draft", error);
+  }
+
+  if (failures.length) {
+    for (const failure of failures) console.error("FAIL:", failure.name, failure.error);
+    process.exitCode = 1;
+  }
+} finally {
+  await browser.close();
+}
