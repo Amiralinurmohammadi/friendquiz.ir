@@ -41,6 +41,35 @@ try {
   }
 
   try {
+    await page.clock.install({ time: new Date("2026-12-29T21:00:00.000Z") });
+    for (const [route, language] of [["/", "fa"], ["/en/", "en"], ["/de/", "de"], ["/es/", "es"]]) {
+      await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => {
+        const node = document.querySelector("#dailyActivityDate");
+        return !!node && !!node.textContent.trim();
+      }, null, { timeout: 10000 });
+      const displayedDate = (await page.locator("#dailyActivityDate").innerText()).trim();
+      if (language === "fa") {
+        if (!displayedDate.includes("۱۴۰۵") || displayedDate.includes("2026")) {
+          throw new Error("Persian daily date must use the Persian calendar: " + displayedDate);
+        }
+      } else if (!displayedDate.includes("2026") || !displayedDate.includes("30")) {
+        throw new Error(language + " daily date must use the Gregorian Tehran date (30 Dec 2026): " + displayedDate);
+      }
+    }
+    await page.clock.setFixedTime(new Date("2026-03-21T00:00:00.000Z"));
+    await page.goto(baseUrl + "/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !!document.querySelector("#dailyActivityDate")?.textContent?.trim());
+    const persianNewYearDate = (await page.locator("#dailyActivityDate").innerText()).trim();
+    if (!persianNewYearDate.includes("۱۴۰۵")) {
+      throw new Error("Persian daily calendar should use year 1405 after the Nowruz boundary: " + persianNewYearDate);
+    }
+    console.log("PASS: daily activity dates use the Persian calendar for fa and Gregorian dates for en/de/es in Tehran time.");
+  } catch (error) {
+    record("Daily activity date localization and Tehran timezone", error);
+  }
+
+  try {
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(baseUrl + "/?fq-responsive-check=" + width, { waitUntil: "domcontentloaded" });
