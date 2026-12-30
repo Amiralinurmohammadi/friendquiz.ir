@@ -375,6 +375,87 @@ try {
   }
 
   try {
+    async function runCoinApiState(scenario) {
+      const coinStatePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      await coinStatePage.route("**/*", (route) => {
+        const url = new URL(route.request().url());
+        if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+        return route.abort();
+      });
+      await coinStatePage.addInitScript((mode) => {
+        const state = { calls: [] };
+        const session = {
+          user: {
+            id: "00000000-0000-4000-8000-000000000654",
+            email: "coin-status-test@example.invalid",
+            user_metadata: { display_name: "Status Test Player" }
+          }
+        };
+        window.__fqCoinStatus = state;
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                onAuthStateChange() { return { data: { subscription: { unsubscribe() {} } } }; },
+                getSession() { return Promise.resolve({ data: { session }, error: null }); }
+              },
+              rpc(name) {
+                state.calls.push(name);
+                if (name === "get_my_fq_coin_balance") {
+                  return mode === "error"
+                    ? Promise.resolve({ data: null, error: { message: "mock balance unavailable" } })
+                    : Promise.resolve({ data: 0, error: null });
+                }
+                if (name === "get_fq_coin_leaderboard") {
+                  return mode === "error"
+                    ? Promise.resolve({ data: null, error: { message: "mock leaderboard unavailable" } })
+                    : Promise.resolve({ data: [], error: null });
+                }
+                return Promise.resolve({ data: null, error: { message: "unexpected mock RPC" } });
+              }
+            };
+          }
+        };
+      }, scenario);
+      await coinStatePage.goto(baseUrl + "/en/games/friend-coin/", { waitUntil: "domcontentloaded" });
+      await coinStatePage.locator("#coinButton").waitFor({ state: "visible" });
+      if (scenario === "error") {
+        await coinStatePage.waitForFunction(() =>
+          document.querySelector("#leaderboardStatus")?.classList.contains("error") &&
+          document.querySelector("#storageNote")?.textContent.includes("Check your connection"), null, { timeout: 10000 });
+        const observed = await coinStatePage.evaluate(() => ({
+          balance: document.querySelector("#balance")?.textContent,
+          status: document.querySelector("#leaderboardStatus")?.textContent,
+          rows: document.querySelectorAll("#leaderboardList .leaderboard-row").length
+        }));
+        if (observed.balance !== "—" ||
+            !observed.status.includes("Could not load scores") ||
+            observed.rows !== 0) {
+          throw new Error("RPC failures must not present an unverified balance or stale leaderboard rows: " + JSON.stringify(observed));
+        }
+      } else {
+        await coinStatePage.waitForFunction(() =>
+          document.querySelector("#leaderboardStatus")?.classList.contains("empty"), null, { timeout: 10000 });
+        const observed = await coinStatePage.evaluate(() => ({
+          balance: document.querySelector("#balance")?.textContent,
+          status: document.querySelector("#leaderboardStatus")?.textContent,
+          rows: document.querySelectorAll("#leaderboardList .leaderboard-row").length
+        }));
+        if (!observed.status.includes("No scores yet") || observed.rows !== 0) {
+          throw new Error("An empty leaderboard should show a clear empty state and no placeholder players: " + JSON.stringify(observed));
+        }
+      }
+      await coinStatePage.close();
+    }
+    await runCoinApiState("error");
+    console.log("PASS: failed balance and leaderboard RPCs show an unknown balance and explicit error, with no fabricated rows.");
+    await runCoinApiState("empty");
+    console.log("PASS: successful empty leaderboard shows the empty state without placeholder players.");
+  } catch (error) {
+    record("FQ Coin error and empty-state handling", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/custom-quiz/", { waitUntil: "domcontentloaded" });
     await page.locator("#fqName").waitFor({ state: "visible" });
     await page.locator("#fqNext").click();
