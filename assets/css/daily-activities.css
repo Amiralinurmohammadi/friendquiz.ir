@@ -6,6 +6,8 @@
 .activity-header h3{margin:0;max-width:290px;font-size:20px;line-height:1.55;font-weight:900}
 .activity-count{flex:none;padding:6px 9px;border-radius:8px;background:#f9dce8;color:#542039;font-size:11px;font-weight:900;white-space:nowrap}
 .activity-intro{position:relative;max-width:430px;margin:12px 0 16px;color:#fff3f8;font-size:12px;line-height:1.95}
+/* Override the generic homepage paragraph colour; this card is dark in both themes. */
+.daily-activity .activity-intro{color:#fff3f8}
 .activity-suggestion{padding:15px 16px;border:1px solid rgba(255,255,255,.10);border-radius:14px;background:rgba(255,255,255,.055)}
 .activity-label{display:inline-block;color:#f4b4cd;font-size:11px;font-weight:900;margin-bottom:8px}
 .activity-suggestion p{margin:0;color:#fff7fa;font-size:15px;font-weight:850;line-height:2}
