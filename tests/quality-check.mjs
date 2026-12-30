@@ -454,7 +454,7 @@ try {
   ];
   for (const page of seoTitlePages) {
     const html = await readFile(path.join(root, page), "utf8");
-    const title = html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]*>/g, "").trim() || "";
     if (!title) errors.push(page + ": SEO title is missing.");
     else if ([...title].length > 60) errors.push(page + ": SEO title exceeds 60 characters (" + [...title].length + ").");
   }
@@ -466,8 +466,9 @@ try {
   ];
   for (const page of seoDescriptionPages) {
     const html = await readFile(path.join(root, page), "utf8");
-    const descriptionTag = html.match(/<meta\\b(?=[^>]*\\bname=["']description["'])[^>]*>/i)?.[0] || "";
-    const description = descriptionTag.match(/\\bcontent=["']([^"']*)["']/i)?.[1]?.trim() || "";
+    const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] || "";
+    const descriptionMatch = descriptionTag.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i);
+    const description = (descriptionMatch?.[1] ?? descriptionMatch?.[2] ?? "").trim();
     if (!description) errors.push(page + ": meta description is missing.");
     else if ([...description].length > 160) errors.push(page + ": meta description exceeds 160 characters (" + [...description].length + ").");
   }
