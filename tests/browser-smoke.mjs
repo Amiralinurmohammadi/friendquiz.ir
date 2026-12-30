@@ -611,22 +611,35 @@ try {
     await lazyPage.locator("#fqProfileModal .fq-profile-close").click();
     await lazyPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
     await lazyPage.evaluate(() => {
-      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+      document.dispatchEvent(new Event("visibilitychange"));
     });
     await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 1, null, { timeout: 5000 });
     await lazyPage.evaluate(() => {
-      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      Object.defineProperty(document, "visibilityState", { configurable: true, value: "visible" });
+      document.dispatchEvent(new Event("visibilitychange"));
     });
     await lazyPage.waitForFunction(() =>
       window.__fqAuthLifecycle?.created === 2 &&
       window.__fqAuthLifecycle?.listeners === 2 &&
       window.__fqAuthLifecycle?.sessionReads >= 2, null, { timeout: 10000 });
+    await lazyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    });
+    await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 2, null, { timeout: 5000 });
+    await lazyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    await lazyPage.waitForFunction(() =>
+      window.__fqAuthLifecycle?.created === 3 &&
+      window.__fqAuthLifecycle?.listeners === 3 &&
+      window.__fqAuthLifecycle?.sessionReads >= 3, null, { timeout: 10000 });
     const lifecycle = await lazyPage.evaluate(() => window.__fqAuthLifecycle);
-    if (lifecycle.disposed !== 1 || lifecycle.created !== 2 || lifecycle.listeners !== 2) {
-      throw new Error("BFCache lifecycle should dispose the old Auth client and recreate one client/listener on restore: " + JSON.stringify(lifecycle));
+    if (lifecycle.disposed !== 2 || lifecycle.created !== 3 || lifecycle.listeners !== 3) {
+      throw new Error("Auth lifecycle should dispose and recreate exactly once for visibility and BFCache transitions: " + JSON.stringify(lifecycle));
     }
     await lazyPage.close();
-    console.log("PASS: fresh homepage defers Supabase/profile assets; profile loads on click; Auth BroadcastChannel cleanup and client resubscription run on BFCache pagehide/pageshow.");
+    console.log("PASS: lazy Supabase/profile assets; Auth BroadcastChannel cleanup and session rebind work on hidden/visible and BFCache pagehide/pageshow transitions.");
   } catch (error) {
     record("Lazy profile and Supabase loading", error);
   }
