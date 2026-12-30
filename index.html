@@ -842,11 +842,12 @@ body{background:var(--bg);background-image:radial-gradient(ellipse at 92% -12%,r
 @media(max-width:600px){.custom-quiz-promo{grid-template-columns:minmax(0,1fr);gap:12px;padding:17px;text-align:center}.custom-quiz-promo>.btn{width:100%;max-width:none}}
 
 
-/* WCAG AA: strengthen small pink labels and primary activity controls in both themes. */
-.badge,.nav-profile-copy small{color:#a51f55}
-[data-theme="dark"] .badge,[data-theme="dark"] .nav-profile-copy small{color:#ffb3cb}
-#activityDoneBtn{background:#a51f55;color:#fff}
-#activityDoneBtn:hover{background:#8f1645}
+/* WCAG AA: enforce readable labels and high-contrast primary actions in both themes. */
+.badge,.nav-profile-copy small{color:#8f1645!important}
+[data-theme="dark"] .badge,[data-theme="dark"] .nav-profile-copy small{color:#ffd2e2!important}
+#startBtn{background:#a51f55!important;color:#fff!important;box-shadow:0 6px 16px rgba(165,31,85,.2)}
+#startBtn:hover,#activityDoneBtn:hover{background:#8f1645!important}
+#activityDoneBtn{background:#a51f55!important;color:#fff!important}
 </style>
   <link rel="stylesheet" href="/assets/css/daily-activities.css">
   <link rel="preload" as="style" href="/assets/css/fq-helper.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
@@ -3185,18 +3186,20 @@ footer: "Du möchtest dein eigenes Quiz? Schreib mir auf Telegram:"
   updateReviewRatingUI();
   function scheduleReviewsLoad() {
     const section = $("user-reviews");
-    if (!section || typeof window.IntersectionObserver !== "function") {
-      loadReviews();
-      return;
-    }
+    if (!section) return;
     let started = false;
-    const observer = new IntersectionObserver((entries) => {
-      if (started || !entries.some((entry) => entry.isIntersecting)) return;
+    const loadWhenNear = () => {
+      if (started) return;
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top > window.innerHeight + 180 || bounds.bottom < -180) return;
       started = true;
-      observer.disconnect();
+      window.removeEventListener("scroll", loadWhenNear);
+      window.removeEventListener("resize", loadWhenNear);
       loadReviews();
-    }, { rootMargin: "0px" });
-    observer.observe(section);
+    };
+    window.addEventListener("scroll", loadWhenNear, { passive: true });
+    window.addEventListener("resize", loadWhenNear, { passive: true });
+    if (window.location.hash === "#user-reviews") loadWhenNear();
   }
   if (!IS_QUIZ_PAGE) scheduleReviewsLoad();
 
