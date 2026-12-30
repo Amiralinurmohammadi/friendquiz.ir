@@ -41,6 +41,37 @@ try {
   }
 
   try {
+    for (const width of [320, 360, 390, 430]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(baseUrl + "/?fq-responsive-check=" + width, { waitUntil: "domcontentloaded" });
+      const launcher = page.locator("#fq-helper-launcher");
+      await launcher.waitFor({ state: "visible", timeout: 10000 });
+      const bounds = await launcher.boundingBox();
+      const label = await launcher.getAttribute("aria-label");
+      const controls = await launcher.getAttribute("aria-controls");
+      if (!bounds || bounds.x < 0 || bounds.x + bounds.width > width ||
+          !label?.includes("FQ CHAT") || !label?.includes("FQ Helper") ||
+          controls !== "fq-helper-panel") {
+        throw new Error("FQ Helper launcher is clipped or inaccessible at " + width + "px.");
+      }
+
+      await launcher.click();
+      const panel = page.locator("#fq-helper-panel.fq-open");
+      await panel.waitFor({ state: "visible", timeout: 5000 });
+      const panelBounds = await panel.boundingBox();
+      const labelledBy = await panel.getAttribute("aria-labelledby");
+      if (!panelBounds || panelBounds.x < 0 || panelBounds.x + panelBounds.width > width ||
+          panelBounds.y < 0 || panelBounds.y + panelBounds.height > 844 ||
+          labelledBy !== "fq-helper-title") {
+        throw new Error("FQ Helper panel is outside the viewport or lacks its accessible heading at " + width + "px.");
+      }
+      console.log("PASS: FQ Helper launcher and panel fit " + width + "px.");
+    }
+  } catch (error) {
+    record("FQ Helper responsive and accessible launcher", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
     await page.locator("#setup").waitFor({ state: "visible" });
     await page.locator("#count").selectOption("2");
