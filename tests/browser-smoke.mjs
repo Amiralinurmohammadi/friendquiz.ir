@@ -128,6 +128,50 @@ try {
   }
 
   try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("4");
+    await page.locator("#start").click();
+    const playerRows = page.locator("#players .player");
+    await playerRows.first().waitFor({ state: "visible" });
+    if (await playerRows.count() !== 4) throw new Error("Four-player mode did not create exactly four player rows.");
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.locator("#count").selectOption("2");
+    await page.locator("#challengeSquare").selectOption("2");
+    await page.locator("#challengeText").fill("Optional local test challenge");
+    await page.locator("#addChallenge").click();
+    await page.evaluate(() => { Math.random = () => 0; });
+    await page.locator("#start").click();
+    await page.locator("#roll").click();
+    const challengeModal = page.locator("#challengeModal:not(.hidden)");
+    await challengeModal.waitFor({ state: "visible", timeout: 10000 });
+    if (!(await page.locator("#challengeTask").innerText()).includes("Optional local test challenge")) {
+      throw new Error("The selected optional challenge was not displayed.");
+    }
+    await page.locator("#challengeSkip").click();
+    await page.waitForFunction(() => {
+      const current = document.querySelector("#turnName")?.textContent?.trim() || "";
+      return current.includes("بازیکن ۲");
+    }, null, { timeout: 5000 });
+    console.log("PASS: Snakes & Ladders supports four players and a player can skip an optional challenge.");
+  } catch (error) {
+    record("Snakes & Ladders player count and optional challenge", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/games/friend-coin/", { waitUntil: "domcontentloaded" });
+    const before = await page.evaluate(() => Number(localStorage.getItem("friendQuizFQCoinBalanceV1") || "0"));
+    await page.locator("#coinButton").click();
+    await page.waitForFunction((previous) =>
+      Number(localStorage.getItem("friendQuizFQCoinBalanceV1") || "0") === previous + 1,
+      before, { timeout: 5000 });
+    const rankStatus = page.locator("#leaderboardStatus");
+    await rankStatus.waitFor({ state: "visible" });
+    console.log("PASS: guest FQ Coin records one local point without requiring Supabase.");
+  } catch (error) {
+    record("FQ Coin guest mode", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/custom-quiz/", { waitUntil: "domcontentloaded" });
     await page.locator("#fqName").waitFor({ state: "visible" });
     await page.locator("#fqName").fill("Browser test draft");

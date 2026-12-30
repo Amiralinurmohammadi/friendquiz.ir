@@ -520,6 +520,28 @@ try {
     }
   }
 
+  // Core browser pages defer their non-critical JavaScript while preserving dependency order.
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    for (const src of ["/assets/js/daily-activities.js?v=20261216-es365fix", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@", "/assets/js/profile.js?v=8", "/assets/js/fq-helper.js?v=20261229-5"]) {
+      const escaped = src.replace(/[.*+?^${}()|[\]\\]/g, "\\  // Keep the approved Snakes & Ladders introduction intact.");
+      const tag = [...html.matchAll(/<script\\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].find((match) => match[1].startsWith(src));
+      if (!tag || !/\\bdefer\\b/i.test(tag[0])) errors.push(page + ": expected deferred script " + src + ".");
+    }
+    if (html.indexOf("daily-activities.js") > html.indexOf("supabase-js") ||
+        html.indexOf("supabase-js") > html.indexOf("profile.js")) {
+      errors.push(page + ": homepage script dependency order must be daily data, Supabase SDK, then profile.");
+    }
+  }
+
+  for (const page of ["games/friend-coin/index.html", "en/games/friend-coin/index.html", "de/games/friend-coin/index.html", "es/games/friend-coin/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    for (const token of ["@2.120.1", "/assets/js/fq-coin.js?v=2", "/assets/js/fq-helper.js?v=20261229-5"]) {
+      const tag = [...html.matchAll(/<script\\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].find((match) => match[1].includes(token));
+      if (!tag || !/\\bdefer\\b/i.test(tag[0])) errors.push(page + ": expected deferred script containing " + token + ".");
+    }
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";
