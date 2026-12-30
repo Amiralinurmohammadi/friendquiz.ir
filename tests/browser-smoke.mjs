@@ -682,8 +682,15 @@ try {
     for (const [route, language] of [["/", "fa"], ["/en/", "en"], ["/de/", "de"], ["/es/", "es"]]) {
       await page.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
       const languageGate = page.locator("#langGate.show");
-      if (await languageGate.count()) await page.locator("#langList .lang-btn").first().click();
-      await page.waitForFunction(() => !!document.querySelector("#dailyActivityText")?.textContent?.trim(), null, { timeout: 10000 });
+      if (await languageGate.count()) {
+        await page.locator('#langList .lang-btn[lang="' + language + '"]').click();
+      }
+      await page.waitForFunction((expected) =>
+        document.documentElement.lang === expected &&
+        !document.getElementById("langGate")?.classList.contains("show") &&
+        !document.querySelector(".app")?.classList.contains("blurred") &&
+        !!document.querySelector("#dailyActivityText")?.textContent?.trim(),
+        language, { timeout: 10000 });
       await page.addScriptTag({ content: axe.source });
       await page.waitForFunction(() =>
         Array.from(document.styleSheets).some(sheet =>
@@ -693,6 +700,7 @@ try {
         const isDark = await page.locator("html").getAttribute("data-theme") === "dark";
         if ((theme === "dark") !== isDark) await page.locator("#themeBtn").click();
         await page.waitForFunction(target => (document.documentElement.dataset.theme === "dark") === (target === "dark"), theme);
+        await page.waitForTimeout(300);
         const contrast = await contrastForCurrentPage();
         const failed = contrast.filter(item => item.missing || item.ratio === null || item.ratio < 4.5);
         if (failed.length) throw new Error(language + " " + theme + " WCAG AA contrast failures: " + JSON.stringify(failed));
