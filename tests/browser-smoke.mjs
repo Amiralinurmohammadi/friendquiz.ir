@@ -1,4 +1,7 @@
 import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const axe = require("axe-core");
 
 const baseUrl = process.env.FRIENDQUIZ_BASE_URL || "http://127.0.0.1:4173";
 const browser = await chromium.launch({ headless: true });
@@ -525,6 +528,7 @@ try {
       const languageGate = page.locator("#langGate.show");
       if (await languageGate.count()) await page.locator("#langList .lang-btn").first().click();
       await page.waitForFunction(() => !!document.querySelector("#dailyActivityText")?.textContent?.trim(), null, { timeout: 10000 });
+      await page.addScriptTag({ content: axe.source });
       for (const theme of ["light", "dark"]) {
         const isDark = await page.locator("html").getAttribute("data-theme") === "dark";
         if ((theme === "dark") !== isDark) await page.locator("#themeBtn").click();
@@ -532,9 +536,17 @@ try {
         const contrast = await contrastForCurrentPage();
         const failed = contrast.filter(item => item.missing || item.ratio === null || item.ratio < 4.5);
         if (failed.length) throw new Error(language + " " + theme + " WCAG AA contrast failures: " + JSON.stringify(failed));
+        const audit = await page.evaluate(async () => window.axe.run(document, {
+          runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+        }));
+        const severe = audit.violations.filter(item => item.impact === "critical" || item.impact === "serious");
+        if (severe.length) {
+          throw new Error(language + " " + theme + " axe WCAG violations: " +
+            JSON.stringify(severe.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.slice(0, 3).map(node => node.target) }))));
+        }
       }
     }
-    console.log("PASS: daily-activity and friendship-award text/buttons meet 4.5:1 computed contrast on all four homepages in light and dark themes.");
+    console.log("PASS: homepage contrast checks and axe-core WCAG scans report no critical/serious violations across fa/en/de/es in light and dark themes.");
   } catch (error) {
     record("Homepage accessible color contrast", error);
   }
