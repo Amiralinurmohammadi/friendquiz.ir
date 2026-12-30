@@ -593,6 +593,13 @@ try {
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";
+  for (const page of ["games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("const brand=document.querySelector('.brand');if(brand)brand.href=language==='fa'?'/':'/'+language+'/';")) {
+      errors.push(page + ": brand link must follow the selected language.");
+    }
+  }
+
   if (!snakes.includes(approvedSnakesCopy) ||
       !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy)) ||
       /مجازات|تحقیرآمیز|اجباری/.test(snakes)) {

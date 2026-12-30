@@ -129,8 +129,14 @@ try {
         await page.locator('link[rel="canonical"]').getAttribute("href") !== "https://friendquiz.ir/de/games/snakes-and-ladders/") {
       throw new Error("German Snakes & Ladders route or canonical is incorrect.");
     }
+    if (await page.locator(".brand").getAttribute("href") !== "/de/") {
+      throw new Error("German Snakes & Ladders brand link must point to the German homepage.");
+    }
     await page.goto(baseUrl + "/es/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
     if (await page.locator("html").getAttribute("lang") !== "es") throw new Error("Spanish Snakes & Ladders route must override saved language.");
+    if (await page.locator(".brand").getAttribute("href") !== "/es/") {
+      throw new Error("Spanish Snakes & Ladders brand link must point to the Spanish homepage.");
+    }
     const gameAlternates = await page.locator('link[rel="alternate"][hreflang]').count();
     if (gameAlternates !== 5) throw new Error("Snakes & Ladders pages must expose four language alternates and x-default.");
     console.log("PASS: Snakes & Ladders has independent, canonical locale routes with reciprocal hreflang.");
