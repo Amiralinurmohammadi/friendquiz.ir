@@ -435,7 +435,7 @@ try {
   const helperClientUpgrade = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
   for (const token of [
     'launcher.setAttribute("aria-controls","fq-helper-panel")',
-    'launcher.setAttribute("aria-label","FQ CHAT · "+t("launcher"))',
+    'launcher.setAttribute("aria-label","FQ CHAT")',
     'aria-labelledby","fq-helper-title'
   ]) {
     if (!helperClientUpgrade.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);

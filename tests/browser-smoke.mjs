@@ -50,7 +50,7 @@ try {
       const label = await launcher.getAttribute("aria-label");
       const controls = await launcher.getAttribute("aria-controls");
       if (!bounds || bounds.x < 0 || bounds.x + bounds.width > width ||
-          !label?.includes("FQ CHAT") || !label?.includes("FQ Helper") ||
+          label !== "FQ CHAT" ||
           controls !== "fq-helper-panel") {
         throw new Error("FQ Helper launcher is clipped or inaccessible at " + width + "px.");
       }
