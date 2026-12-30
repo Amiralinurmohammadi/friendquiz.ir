@@ -28,7 +28,7 @@ try {
       return route.fulfill({
         status: 200,
         contentType: "application/javascript",
-        body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function () { return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: null }, error: null }); } } }; } };"
+        body: "window.__fqAuthLifecycle = { created: 0, disposed: 0, listeners: 0, sessionReads: 0 }; window.supabase = { createClient: function () { window.__fqAuthLifecycle.created += 1; return { auth: { onAuthStateChange: function () { window.__fqAuthLifecycle.listeners += 1; return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { window.__fqAuthLifecycle.sessionReads += 1; return Promise.resolve({ data: { session: null }, error: null }); }, dispose: async function () { window.__fqAuthLifecycle.disposed += 1; } } }; } };"
       });
     }
     return route.abort();
@@ -510,8 +510,23 @@ try {
     await lazyPage.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
     await lazyPage.locator("#fqProfileModal .fq-profile-close").click();
     await lazyPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
+    await lazyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+    });
+    await lazyPage.waitForFunction(() => window.__fqAuthLifecycle?.disposed === 1, null, { timeout: 5000 });
+    await lazyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    await lazyPage.waitForFunction(() =>
+      window.__fqAuthLifecycle?.created === 2 &&
+      window.__fqAuthLifecycle?.listeners === 2 &&
+      window.__fqAuthLifecycle?.sessionReads >= 2, null, { timeout: 10000 });
+    const lifecycle = await lazyPage.evaluate(() => window.__fqAuthLifecycle);
+    if (lifecycle.disposed !== 1 || lifecycle.created !== 2 || lifecycle.listeners !== 2) {
+      throw new Error("BFCache lifecycle should dispose the old Auth client and recreate one client/listener on restore: " + JSON.stringify(lifecycle));
+    }
     await lazyPage.close();
-    console.log("PASS: fresh homepage defers reviews, Supabase SDK and profile assets; reviews load as a mocked read-only request on scroll; profile module loads once on click.");
+    console.log("PASS: fresh homepage defers Supabase/profile assets; profile loads on click; Auth BroadcastChannel cleanup and client resubscription run on BFCache pagehide/pageshow.");
   } catch (error) {
     record("Lazy profile and Supabase loading", error);
   }
