@@ -566,6 +566,78 @@ try {
   }
 
   try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      const original = window.setTimeout;
+      window.setTimeout = (callback, _delay, ...args) => original(callback, 0, ...args);
+    });
+    const jumps = new Map([
+      [3, 22], [8, 30], [20, 41], [28, 55], [36, 57], [51, 72], [71, 92], [80, 99],
+      [17, 7], [26, 10], [43, 18], [54, 34], [64, 60], [87, 24], [95, 75], [98, 79]
+    ]);
+    function routeToLanding(target) {
+      const queue = [1];
+      const previous = new Map([[1, null]]);
+      while (queue.length) {
+        const position = queue.shift();
+        for (let roll = 1; roll <= 6; roll += 1) {
+          const landing = position + roll;
+          if (landing > 100) continue;
+          const destination = jumps.get(landing) || landing;
+          if (landing === target) {
+            const rolls = [roll];
+            let cursor = position;
+            while (previous.get(cursor)) {
+              const step = previous.get(cursor);
+              rolls.unshift(step.roll);
+              cursor = step.from;
+            }
+            return rolls;
+          }
+          if (!previous.has(destination)) {
+            previous.set(destination, { from: position, roll });
+            queue.push(destination);
+          }
+        }
+      }
+      throw new Error("No deterministic route reaches square " + target + ".");
+    }
+    const targets = [...jumps.keys()];
+    await page.locator("#count").selectOption("2");
+    await page.locator("#start").click();
+    for (let targetIndex = 0; targetIndex < targets.length; targetIndex += 1) {
+      if (targetIndex > 0) {
+        await page.locator("#new").click();
+        await page.locator("#start").click();
+      }
+      const target = targets[targetIndex];
+      const rolls = routeToLanding(target);
+      for (let index = 0; index < rolls.length; index += 1) {
+        await page.evaluate(value => { Math.random = () => value; }, (rolls[index] - 1) / 6);
+        await page.locator("#roll").click();
+        await page.waitForFunction(() =>
+          document.querySelector("#turnName")?.textContent?.includes("بازیکن ۲"), null, { timeout: 5000 });
+        if (index < rolls.length - 1) {
+          await page.evaluate(() => { Math.random = () => 0; });
+          await page.locator("#roll").click();
+          await page.waitForFunction(() =>
+            document.querySelector("#turnName")?.textContent?.includes("بازیکن ۱"), null, { timeout: 5000 });
+        }
+      }
+      const expected = jumps.get(target);
+      const expectedLabel = await page.evaluate(square =>
+        new Intl.NumberFormat("fa-IR").format(square), expected);
+      const playerOne = await page.locator("#players .player").first().innerText();
+      if (!playerOne.includes("خانه " + expectedLabel)) {
+        throw new Error("Landing on " + target + " should move player one to " + expected + "; observed: " + playerOne);
+      }
+    }
+    console.log("PASS: deterministic browser paths exercise all 8 ladders and all 8 snakes and verify every resulting square.");
+  } catch (error) {
+    record("Snakes & Ladders all ladder and snake transitions", error);
+  }
+
+  try {
     await page.setViewportSize({ width: 390, height: 844 });
     const spanishPages = [
       "/es/university/",
