@@ -14,7 +14,7 @@
       gameLabel:"بازی کوین دوستی", progressLabel:"پیشرفت تا هدف بعدی",
       title:"کوین دوستی", intro:"روی سکه بزن و با هر بار لمس دقیقاً یک FQ Coin مجازی جمع کن. با حساب کاربری در جدول جهانی رقابت کن.",
       balanceLabel:"موجودی تو", tapHint:"برای دریافت کوین، سکه را لمس کن",
-      tapLabel:"برای دریافت دقیقاً یک FQ Coin روی سکه بزن",
+      tapLabel:"FQ FRIEND COIN. برای دریافت دقیقاً یک FQ Coin روی سکه بزن",
       nextMilestone:"هدف بعدی", milestoneNote:"تا هدف بعدی {remaining} کوین مانده است.",
       guestLocal:"حالت مهمان: این سکه‌ها فقط روی همین دستگاه ذخیره می‌شوند و در رتبه‌بندی حساب نمی‌شوند.",
       storageUnavailable:"ذخیره‌سازی مرورگر در دسترس نیست؛ موجودی مهمان فقط تا پایان این نشست باقی می‌ماند.",
@@ -48,7 +48,7 @@
       gameLabel:"Friend Coin game", progressLabel:"Progress to next milestone",
       title:"Friend Coin", intro:"Tap the coin to collect one virtual FQ Coin. Sign in to compete on the global leaderboard.",
       balanceLabel:"Your balance", tapHint:"Tap the coin to collect a coin",
-      tapLabel:"Tap the coin to receive exactly one FQ Coin",
+      tapLabel:"FQ FRIEND COIN. Tap the coin to receive exactly one FQ Coin",
       nextMilestone:"Next milestone", milestoneNote:"{remaining} coins left to the next milestone.",
       guestLocal:"Guest mode: these coins are saved only on this device and do not count toward rankings.",
       storageUnavailable:"Browser storage is unavailable. Guest balance lasts only for this session.",
@@ -79,7 +79,7 @@
       gameLabel:"Juego Friend Coin", progressLabel:"Progreso hacia el siguiente objetivo",
       title:"Moneda de la amistad", intro:"Toca la moneda para conseguir una FQ Coin virtual. Inicia sesión para competir en la clasificación global.",
       balanceLabel:"Tu saldo", tapHint:"Toca la moneda para conseguir una moneda",
-      tapLabel:"Toca la moneda para recibir exactamente una FQ Coin",
+      tapLabel:"FQ FRIEND COIN. Toca la moneda para recibir exactamente una FQ Coin",
       nextMilestone:"Siguiente objetivo", milestoneNote:"Te faltan {remaining} monedas para el siguiente objetivo.",
       guestLocal:"Modo invitado: estas monedas solo se guardan en este dispositivo y no cuentan para la clasificación.",
       storageUnavailable:"El almacenamiento del navegador no está disponible. El saldo de invitado solo durará esta sesión.",
@@ -111,7 +111,7 @@
       gameLabel:"Freundschafts-Coin-Spiel", progressLabel:"Fortschritt bis zum nächsten Ziel",
       title:"Freundschafts-Coin", intro:"Tippe auf die Münze und sammle virtuelle FQ Coins. Melde dich an, um in der globalen Rangliste mitzuspielen.",
       balanceLabel:"Dein Guthaben", tapHint:"Tippe auf die Münze, um einen Coin zu erhalten",
-      tapLabel:"Tippe auf die Münze, um genau einen FQ Coin zu erhalten",
+      tapLabel:"FQ FRIEND COIN. Tippe auf die Münze, um genau einen FQ Coin zu erhalten",
       nextMilestone:"Nächstes Ziel", milestoneNote:"Noch {remaining} Coins bis zum nächsten Ziel.",
       guestLocal:"Gastmodus: Diese Coins werden nur auf diesem Gerät gespeichert und zählen nicht für die Rangliste.",
       storageUnavailable:"Der Browserspeicher ist nicht verfügbar. Das Gastguthaben bleibt nur für diese Sitzung erhalten.",
@@ -183,7 +183,7 @@
   function t(key) { return COPY[language][key] || COPY.fa[key] || ""; }
 
   function updateBalance() {
-    $("balance").textContent = formatNumber(accountUser ? balance + pendingCoins : balance);
+    $("balance").textContent = accountUser && !serverReady ? "—" : formatNumber(accountUser ? balance + pendingCoins : balance);
     const next = (Math.floor(balance / 100) + 1) * 100;
     const progress = balance % 100;
     $("nextTarget").textContent = formatNumber(next);
@@ -314,6 +314,7 @@
       console.warn("FQ leaderboard could not be loaded:", error);
       if (requestVersion === authRequestVersion &&
           (accountUser ? accountUser.id : null) === requestUserId) {
+        $("leaderboardList").replaceChildren();
         setLeaderboardStatus(t("rankError"), "error");
       }
     }

@@ -112,6 +112,49 @@ try {
     }
   }
 
+  // Check that every published HTML page is reachable through ordinary internal links.
+  const routeToHtml = new Map();
+  const htmlToRoute = new Map();
+  for (const file of htmlFiles) {
+    const relative = rel(file);
+    const route = relative === "index.html" ? "/" :
+      relative.endsWith("/index.html") ? "/" + relative.slice(0, -"index.html".length) :
+      "/" + relative;
+    routeToHtml.set(route, file);
+    htmlToRoute.set(file, route);
+  }
+  const routeEdges = new Map();
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const route = htmlToRoute.get(file);
+    const edges = new Set();
+    for (const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)) {
+      const href = match[1].trim();
+      if (!href || href.startsWith("//") || /^(?:mailto:|tel:|data:|javascript:|#)/i.test(href)) continue;
+      let target;
+      try { target = new URL(href, "https://local.test" + route); } catch { continue; }
+      if (!["https://local.test", "https://friendquiz.ir", "https://www.friendquiz.ir"].includes(target.origin)) continue;
+      let targetRoute = target.pathname;
+      if (!targetRoute.endsWith("/") && path.extname(targetRoute) === "") targetRoute += "/";
+      if (routeToHtml.has(targetRoute)) edges.add(targetRoute);
+    }
+    routeEdges.set(route, edges);
+  }
+  const reached = new Set(["/", "/en/", "/de/", "/es/"]);
+  const queue = [...reached];
+  while (queue.length) {
+    const current = queue.shift();
+    for (const next of routeEdges.get(current) || []) {
+      if (!reached.has(next)) { reached.add(next); queue.push(next); }
+    }
+  }
+  const orphanPages = [...routeToHtml.keys()]
+    .filter((route) => route !== "/404.html" && !reached.has(route))
+    .sort();
+  if (orphanPages.length) {
+    errors.push("Published HTML pages are not reachable from a language homepage: " + orphanPages.join(", "));
+  }
+
   const home = await readFile(path.join(root, "index.html"), "utf8");
 
   // Profile avatar photos must remain constrained to the fixed circular avatar frames.
@@ -377,6 +420,37 @@ try {
     }
   }
 
+  // Social metadata should be complete and self-consistent on every public HTML page.
+  function metaContent(html, attribute, value) {
+    for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+      const tag = match[0];
+      const descriptor = tag.match(new RegExp("\\b" + attribute + "=[\"']([^\"']+)[\"']", "i"))?.[1];
+      if (descriptor !== value) continue;
+      return (tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] || "").trim();
+    }
+    return "";
+  }
+  for (const file of htmlFiles) {
+    const html = await readFile(file, "utf8");
+    const page = rel(file);
+    if (page === "404.html") continue;
+    const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0] || "";
+    const canonical = canonicalTag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
+    const ogTitle = metaContent(html, "property", "og:title");
+    const ogDescription = metaContent(html, "property", "og:description");
+    const ogUrl = metaContent(html, "property", "og:url");
+    const ogImage = metaContent(html, "property", "og:image");
+    const twitterCard = metaContent(html, "name", "twitter:card");
+    const twitterTitle = metaContent(html, "name", "twitter:title");
+    const twitterDescription = metaContent(html, "name", "twitter:description");
+    const twitterImage = metaContent(html, "name", "twitter:image");
+    if (!ogTitle || !ogDescription || !ogUrl || !ogImage) errors.push(page + ": missing Open Graph title, description, URL, or image metadata.");
+    if (canonical && ogUrl && ogUrl.replace(/\/$/, "") !== canonical.replace(/\/$/, "")) errors.push(page + ": Open Graph URL must match the canonical URL.");
+    if (!twitterCard || !twitterTitle || !twitterDescription || !twitterImage) errors.push(page + ": missing Twitter Card metadata.");
+    if (ogImage && !/^https:\/\/\S+/i.test(ogImage)) errors.push(page + ": Open Graph image must be an absolute HTTPS URL.");
+    if (twitterImage && !/^https:\/\/\S+/i.test(twitterImage)) errors.push(page + ": Twitter image must be an absolute HTTPS URL.");
+  }
+
   // Account switches must not show stale FQ Coin balances, leaderboard rows, or batch responses.
   const coinRaceSource = await readFile(path.join(root, "assets/js/fq-coin.js"), "utf8");
   for (const token of [
@@ -426,12 +500,214 @@ try {
     }
   }
 
+  // Targeted regression checks for accessibility, language formatting, and truthful feature status.
+  const dailyActivities = await readFile(path.join(root, "assets/js/daily-activities.js"), "utf8");
+  for (const token of ["function formatActivityDate(date, locale)", "en-US-u-ca-gregory", "de-DE-u-ca-gregory", "es-ES-u-ca-gregory", 'timeZone:"Asia/Tehran"']) {
+    if (!dailyActivities.includes(token)) errors.push("Daily activity date localization is missing: " + token);
+  }
+
+  const helperClientUpgrade = await readFile(path.join(root, "assets/js/fq-helper.js"), "utf8");
+  for (const token of [
+    'launcher.setAttribute("aria-controls","fq-helper-panel")',
+    'launcher.setAttribute("aria-label","FQ CHAT")',
+    'aria-labelledby","fq-helper-title'
+  ]) {
+    if (!helperClientUpgrade.includes(token)) errors.push("FQ Helper accessible launcher/dialog relationship is missing: " + token);
+  }
+  const helperResponsiveCssUpgrade = await readFile(path.join(root, "assets/css/fq-helper.css"), "utf8");
+  if (!helperResponsiveCssUpgrade.includes("right:2px") || !helperResponsiveCssUpgrade.includes("max-height:calc(100dvh - 100px")) {
+    errors.push("FQ Helper badge and mobile panel must fit short and narrow viewports.");
+  }
+
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("background:#d92f70") || !html.includes("background:#c91d5b") ||
+        !html.includes(".credentials-cta:focus-visible")) {
+      errors.push(page + ": credential CTA requires accessible colors and visible focus.");
+    }
+    for (const token of ["#a51f55", "#8f1645", "#ffd2e2"]) {
+      if (!html.includes(token)) errors.push(page + ": missing strengthened WCAG color token " + token + ".");
+    }
+  }
+
+  const customQuizPages = ["custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"];
+  const obsoleteCustomQuizClaims = [
+    "بعد آزمون را با لینک اختصاصی برای دوستانت بفرست.",
+    "Then share your custom quiz with friends using its own link.",
+    "Teile dein Quiz anschließend über einen eigenen Link mit deinen Freunden.",
+    "comparte el test con tus amigos mediante un enlace personalizado."
+  ];
+  for (const page of customQuizPages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("price-note")) errors.push(page + ": proposal-only price notice is missing.");
+    if (obsoleteCustomQuizClaims.some((claim) => html.includes(claim))) {
+      errors.push(page + ": custom quiz must not claim public share links are currently available.");
+    }
+    if (!/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html)) {
+      errors.push(page + ": custom quiz information pages must remain noindex until publication is ready.");
+    }
+  }
+
+  const snakesPage = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
+  for (const token of ['"description":', 'setMeta(\'meta[property="og:description"]\'', 'setMeta(\'meta[name="twitter:description"]\'']) {
+    if (!snakesPage.includes(token)) errors.push("Snakes & Ladders localized social metadata is missing: " + token);
+  }
+  if (/مجازات|تحقیرآمیز|اجباری/.test(snakesPage)) {
+    errors.push("Snakes & Ladders challenge copy must remain respectful, optional, and non-punitive.");
+  }
+
+  const fortuneScript = await readFile(path.join(root, "fortune/fortune.js"), "utf8");
+  if (!fortuneScript.includes("description:") || !fortuneScript.includes('description.content=tr("description")')) {
+    errors.push("Fortune page needs localized search descriptions separate from the subtitle.");
+  }
+
+  const reviewGrants = await readFile(path.join(root, "supabase/migrations/20261230040205_friendquiz_reviews_api_grants.sql"), "utf8");
+  for (const token of [
+    "GRANT SELECT ON TABLE public.friendquiz_reviews TO anon, authenticated;",
+    "GRANT INSERT ON TABLE public.friendquiz_reviews TO authenticated;"
+  ]) {
+    if (!reviewGrants.includes(token)) errors.push("Review API migration is missing least-privilege grant: " + token);
+  }
+  if (/GRANT\s+(?:INSERT|UPDATE|DELETE)\s+ON\s+TABLE\s+public\.friendquiz_reviews\s+TO\s+anon/i.test(reviewGrants) ||
+      /GRANT\s+(?:UPDATE|DELETE)\s+ON\s+TABLE\s+public\.friendquiz_reviews\s+TO\s+authenticated/i.test(reviewGrants)) {
+    errors.push("Review API migration must not grant anonymous writes or authenticated updates/deletes.");
+  }
+
+  // Independent locale routes must match their canonical, hreflang and HTML language.
+  for (const [prefix, paths] of [
+    ["fortune", ["fortune/index.html", "en/fortune/index.html", "de/fortune/index.html", "es/fortune/index.html"]],
+    ["snakes", ["games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html"]]
+  ]) {
+    for (const [i, page] of paths.entries()) {
+      const html = await readFile(path.join(root, page), "utf8");
+      const locale = ["fa", "en", "de", "es"][i];
+      const route = prefix === "fortune"
+        ? (locale === "fa" ? "/fortune/" : "/" + locale + "/fortune/")
+        : (locale === "fa" ? "/games/snakes-and-ladders/" : "/" + locale + "/games/snakes-and-ladders/");
+      if (!html.includes('<html lang="' + locale + '"')) errors.push(page + ": HTML language must match its locale route.");
+      if (!html.includes('rel="canonical" href="https://friendquiz.ir' + route + '"')) errors.push(page + ": canonical URL must match its locale route.");
+      for (const alternate of ["fa", "en", "de", "es", "x-default"]) {
+        const altRoute = prefix === "fortune"
+          ? (alternate === "fa" || alternate === "x-default" ? "/fortune/" : "/" + alternate + "/fortune/")
+          : (alternate === "fa" || alternate === "x-default" ? "/games/snakes-and-ladders/" : "/" + alternate + "/games/snakes-and-ladders/");
+        if (!html.includes('hreflang="' + alternate + '" href="https://friendquiz.ir' + altRoute + '"')) {
+          errors.push(page + ": missing or incorrect hreflang " + alternate + ".");
+        }
+      }
+    }
+  }
+
+  // Keep the landing pages light: profile/auth assets load only after a user asks for account features.
+  function hasDeferredScript(html, sourceMarker) {
+    const sourceIndex = html.indexOf(sourceMarker);
+    if (sourceIndex < 0) return false;
+    const tagStart = html.lastIndexOf("<script", sourceIndex);
+    const tagEnd = html.indexOf(">", sourceIndex);
+    if (tagStart < 0 || tagEnd < 0) return false;
+    return html.slice(tagStart, tagEnd + 1).includes(" defer");
+  }
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    for (const source of ["/assets/js/daily-activities.js?v=20261216-es365fix", "/assets/js/fq-helper.js?v=20261229-5"]) {
+      if (!hasDeferredScript(html, source)) errors.push(page + ": expected deferred script " + source + ".");
+    }
+    if (html.includes('src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"') ||
+        html.includes('src="/assets/js/profile.js?v=8"')) {
+      errors.push(page + ": Supabase SDK and profile.js must not load before the user opens account features.");
+    }
+    for (const marker of [
+      "async function ensureProfileModule()",
+      'loadProfileAsset("style", "/assets/css/profile.css?v=3")',
+      'loadProfileAsset("script", "/assets/js/profile.js?v=8")',
+      'loadProfileAsset("script", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2")'
+    ]) {
+      if (!html.includes(marker)) errors.push(page + ": lazy profile loader is missing " + marker + ".");
+    }
+    if (!html.includes('Array.from(document.querySelectorAll(selector))') ||
+        !html.includes('(kind === "style" ? node.href : node.src) === absoluteSource') ||
+        !html.includes('existing.dataset.fqLoaded === "true"')) {
+      errors.push(page + ": lazy asset loader must distinguish SDK and profile.js by exact URL and remember completed loads.");
+    }
+    const htmlWithoutNoscript = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
+    if (!html.includes('rel="preload" as="style" href="/assets/css/daily-activities.css"') ||
+        !html.includes('<noscript><link rel="stylesheet" href="/assets/css/daily-activities.css">') ||
+        htmlWithoutNoscript.includes('<link rel="stylesheet" href="/assets/css/daily-activities.css">')) {
+      errors.push(page + ": daily activity CSS should preload without blocking and retain a no-JavaScript fallback.");
+    }
+    if (html.includes('rel="stylesheet" href="/assets/css/quiz-mode.css')) {
+      errors.push(page + ": quiz-only CSS should not block the normal homepage render.");
+    }
+    if (!html.includes('css.href = "/assets/css/quiz-mode.css?v=1"') ||
+        !html.includes("fq-quiz-styles-loading")) {
+      errors.push(page + ": quiz-only CSS needs its guarded conditional loader.");
+    }
+  }
+
+  for (const page of ["games/friend-coin/index.html", "en/games/friend-coin/index.html", "de/games/friend-coin/index.html", "es/games/friend-coin/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    for (const source of ["@2.120.1", "/assets/js/fq-coin.js?v=2", "/assets/js/fq-helper.js?v=20261229-5"]) {
+      if (!hasDeferredScript(html, source)) errors.push(page + ": expected deferred script containing " + source + ".");
+    }
+  }
+
+  // Auxiliary stylesheets must not block first render; noscript keeps graceful fallback.
+  const auxiliaryStylePages = [
+    "index.html", "en/index.html", "de/index.html", "es/index.html",
+    "games/friend-coin/index.html", "en/games/friend-coin/index.html", "de/games/friend-coin/index.html", "es/games/friend-coin/index.html",
+    "fortune/index.html", "en/fortune/index.html", "de/fortune/index.html", "es/fortune/index.html",
+    "games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html",
+    "custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"
+  ];
+  for (const page of auxiliaryStylePages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes('rel="preload" as="style"') || !html.includes("fq-helper.css")) {
+      errors.push(page + ": FQ Helper CSS should preload without blocking initial rendering.");
+    }
+    if (!html.includes("<noscript><link rel=" + '"stylesheet"' + ' href="/assets/css/fq-helper.css')) {
+      errors.push(page + ": FQ Helper CSS needs a no-JavaScript fallback.");
+    }
+  }
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (html.includes('rel="preload" as="style" href="/assets/css/profile.css') ||
+        !html.includes('loadProfileAsset("style", "/assets/css/profile.css?v=3")')) {
+      errors.push(page + ": profile CSS should load only when the profile is opened.");
+    }
+  }
+
+  // Every Academy article exposes at least one source link, with clear disclosure on original game suggestions.
+  const academyLanguages = ["", "en/", "de/", "es/"];
+  const academySlugs = ["questions-to-know-friend", "friendship-games", "active-listening-friendship", "healthy-friendship"];
+  for (const prefix of academyLanguages) {
+    for (const slug of academySlugs) {
+      const page = prefix + "university/articles/" + slug + "/index.html";
+      const html = await readFile(path.join(root, page), "utf8");
+      if (!html.includes('id="sources-heading"') ||
+          !/href="https:\/\/www\.unicef\.org\/adolescentkit\//i.test(html) &&
+          !/href="https:\/\/www\.apa\.org\/topics\/friendship"/i.test(html) &&
+          !/href="https:\/\/greatergood\.berkeley\.edu\//i.test(html)) {
+        errors.push(page + ": Academy guide must disclose relevant external sources.");
+      }
+      if (slug === "friendship-games" && !/original|originale|redaktion|redacción|تألیفی|تأليف/i.test(html)) {
+        errors.push(page + ": game activity suggestions should be identified as editorial suggestions.");
+      }
+    }
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
-  const approvedSnakesCopy = "نکته :این بازی رو میتوانید برایش مجازات تایین کنید یا مثلا روی خونه بیوفتید می توانید از قبل تایین کنید چه کاری انجام بشه تاکیید میکنم هرکاری میتونید بنوسید بازی کنید لذت ببرید";
+  const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";
+  for (const page of ["games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes("const brand=document.querySelector('.brand');if(brand)brand.href=language==='fa'?'/':'/'+language+'/';")) {
+      errors.push(page + ": brand link must follow the selected language.");
+    }
+  }
+
   if (!snakes.includes(approvedSnakesCopy) ||
-      !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy))) {
-    errors.push("Snakes & Ladders approved Persian introduction changed or is missing.");
+      !snakes.includes('"hero":' + JSON.stringify(approvedSnakesCopy)) ||
+      /مجازات|تحقیرآمیز|اجباری/.test(snakes)) {
+    errors.push("Snakes & Ladders must keep its safe, voluntary Persian introduction and avoid punitive challenge wording.");
   }
 
   // Guard the localized SEO titles and descriptions improved in this maintenance branch.

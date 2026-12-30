@@ -13,6 +13,15 @@
   function lang(){const route=/^\/(en|de|es)\//.exec(window.location.pathname);if(route)return route[1];try{const v=localStorage.getItem(LANG_KEY);if(["fa","en","de","es"].includes(v))return v;}catch(e){}return "fa";}
   function t(key){const l=lang();return (COPY[l]&&COPY[l][key])||COPY.fa[key]||key;}
   function number(value){try{return new Intl.NumberFormat(lang()==="fa"?"fa-IR":lang(),{useGrouping:false}).format(value);}catch(e){return String(value);}}
+  function formatActivityDate(date, locale){
+    const dateLocales={fa:"fa-IR-u-ca-persian",en:"en-US-u-ca-gregory",de:"de-DE-u-ca-gregory",es:"es-ES-u-ca-gregory"};
+    try{return new Intl.DateTimeFormat(dateLocales[locale]||dateLocales.en,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(date);}
+    catch(e){
+      const fallbackLocales={fa:"fa-IR",en:"en-US",de:"de-DE",es:"es-ES"};
+      try{return new Intl.DateTimeFormat(fallbackLocales[locale]||"en-US",{timeZone:"Asia/Tehran",dateStyle:"full"}).format(date);}
+      catch(_){return "";}
+    }
+  }
   function persianParts(date){
     try{
       const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{timeZone:"Asia/Tehran",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(date);
@@ -42,8 +51,7 @@
     if(!data||data.items.length!==365){
       const now=new Date(),p=persianParts(now),day=dayNumber(p);
       $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
-      const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":l==="es"?"es-ES-u-ca-persian":"en-US-u-ca-persian";
-      try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}catch(e){}
+      $("dailyActivityDate").textContent=formatActivityDate(now,l);
       const loading={fa:"در حال بارگذاری پیشنهاد امروز…",en:"Loading today's idea…",de:"Die heutige Idee wird geladen…",es:"Cargando la idea de hoy…"};
       $("dailyActivityText").textContent=loading[l]||loading.en;
       $("activityDoneBtn").disabled=true;
@@ -54,9 +62,7 @@
     const now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
     $("activityDayNumber").textContent=t("day").replace("{day}",number(day));
     $("dailyActivityText").textContent=item[l]||item.en||item.fa;
-    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":l==="es"?"es-ES-u-ca-persian":"en-US-u-ca-persian";
-    try{$("dailyActivityDate").textContent=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
-    catch(e){$("dailyActivityDate").textContent=new Intl.DateTimeFormat(l,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);}
+    $("dailyActivityDate").textContent=formatActivityDate(now,l);
     let done=false;try{done=localStorage.getItem(DONE_PREFIX+key(p))==="done";}catch(e){}
     $("activityDoneBtn").disabled=done;
     $("activityDoneBtn").textContent=t(done?"doneButton":"mark");
@@ -101,8 +107,7 @@
     const button=$("activityShareBtn");
     const status=$("dailyActivityStatus");
     const l=lang(),now=new Date(),p=persianParts(now),day=dayNumber(p),item=data.items[day-1];
-    const locale=l==="fa"?"fa-IR-u-ca-persian":l==="de"?"de-DE-u-ca-persian":"en-US-u-ca-persian";
-    const date=new Intl.DateTimeFormat(locale,{timeZone:"Asia/Tehran",dateStyle:"full"}).format(now);
+    const date=formatActivityDate(now,l);
     const message=t("share")+"\n"+t("day").replace("{day}",number(day))+" · "+date+"\n"+(item[l]||item.fa)+"\nhttps://friendquiz.ir/";
     button.disabled=true;
     try{

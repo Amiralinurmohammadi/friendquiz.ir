@@ -88,7 +88,21 @@
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     @media(max-width:560px){.page-shell{padding:15px 12px 24px}.topbar{margin-bottom:25px}.hero{margin-bottom:18px}.game-panel{border-radius:16px}.coin-stage{min-height:295px}.coin-button{width:190px;height:190px}.orbit{width:242px;height:242px}.balance-value{font-size:39px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-  </style>
+  
+    /* WCAG AA: ensure leaderboard status and sign-in link remain readable in both themes. */
+    #leaderboardLogin,#leaderboardLogin:link,#leaderboardLogin:visited{background:#741238!important;color:#fff!important;border-color:#741238!important}
+    :root[data-theme="dark"] #leaderboardStatus{color:#ffd2e2!important}
+  
+
+/* WCAG AA: gold micro-labels remain readable on both light and dark surfaces. */
+.balance-unit,.leaderboard-kicker{color:#755000!important}
+:root[data-theme="dark"] .balance-unit,
+:root[data-theme="dark"] .leaderboard-kicker{color:#f6d58a!important}
+
+/* WCAG AA: darken gold labels on light surfaces; retain luminous gold on dark surfaces. */
+.balance-unit,.leaderboard-kicker{color:#765000!important}
+:root[data-theme="dark"] .balance-unit,:root[data-theme="dark"] .leaderboard-kicker{color:#e4b75e!important}
+</style>
 <link rel="stylesheet" href="/assets/css/fq-leaderboard.css?v=1">
   <link rel="stylesheet" href="/assets/css/fq-coin-batch.css?v=1">
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/games/friend-coin/">
@@ -96,7 +110,9 @@
   <link rel="alternate" hreflang="de" href="https://friendquiz.ir/de/games/friend-coin/">
   <link rel="alternate" hreflang="es" href="https://friendquiz.ir/es/games/friend-coin/">
   <link rel="alternate" hreflang="x-default" href="https://friendquiz.ir/games/friend-coin/">
-  <link rel="stylesheet" href="/assets/css/fq-helper.css?v=3">
+  <link rel="preload" as="style" href="/assets/css/fq-helper.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/assets/css/fq-helper.css?v=4"></noscript>
+  <meta name="twitter:image" content="https://friendquiz.ir/assets/friendquiz-og.svg">
 </head>
 <body>
   <div class="page-shell">
@@ -130,12 +146,12 @@
 
         <div id="coinStage" class="coin-stage">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="coinButton" class="coin-button" type="button" aria-label="Tippe auf die Münze, um genau einen FQ Coin zu erhalten" data-i18n-aria="tapLabel">
-            <span class="coin-shell" aria-hidden="true">
-              <span class="coin-face"><span class="coin-monogram">FQ</span><span class="coin-caption">FRIEND COIN</span></span>
+          <button id="coinButton" class="coin-button" type="button" aria-labelledby="coinMonogramLabel coinCaptionLabel" aria-describedby="coinTapHint">
+            <span class="coin-shell">
+              <span class="coin-face"><span class="coin-monogram" id="coinMonogramLabel">FQ</span> <span class="coin-caption" id="coinCaptionLabel">FRIEND COIN</span></span>
             </span>
           </button>
-          <span class="tap-hint" data-i18n="tapHint">Tippe auf die Münze, um einen Coin zu erhalten</span>
+          <span class="tap-hint" id="coinTapHint" data-i18n="tapHint">Tippe auf die Münze, um einen Coin zu erhalten</span>
         </div>
 
         <div class="milestone-card">
@@ -143,7 +159,7 @@
             <span data-i18n="nextMilestone">Nächstes Ziel</span>
             <strong id="nextTarget">100</strong>
           </div>
-          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="پیشرفت تا Nächstes Ziel" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Fortschritt bis zum nächsten Ziel" data-i18n-aria="progressLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="progressFill" class="progress-fill"></div>
           </div>
           <p id="milestoneNote" class="milestone-note">Noch 100 Coins bis zum nächsten Ziel.</p>
@@ -167,7 +183,7 @@
         </header>
         <p id="leaderboardStatus" class="leaderboard-status" role="status" aria-live="polite"></p>
         <ol id="leaderboardList" class="leaderboard-list" aria-label="FQ Coin top players"></ol>
-        <a id="leaderboardLogin" class="leaderboard-login" href="/?profile=1" data-i18n="signInToRank">Anmelden oder registrieren, um mitzuspielen</a>
+        <a id="leaderboardLogin" class="leaderboard-login" href="/de/?profile=1" data-i18n="signInToRank">Anmelden oder registrieren, um mitzuspielen</a>
         <p class="leaderboard-note" data-i18n="rankPublicNote">Dein Anzeigename erscheint in der öffentlichen Rangliste. Verwende einen Spitznamen, nicht deinen echten Namen oder persönliche Daten.</p>
         <p class="leaderboard-note" data-i18n="rankGuestNote">Melde dich an, damit Coins in der globalen Rangliste zählen. Gast-Coins werden nicht übertragen.</p>
       </section>
@@ -181,9 +197,9 @@
     <footer class="page-footer"><a href="/de/#special-games" data-i18n="footerBack">Zurück zu allen FriendQuiz-Spielen</a></footer>
   </div>
 
-  <script src="/reviews-config.js?v=20261223-3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
-  <script src="/assets/js/fq-coin.js?v=2"></script>
-  <script src="/assets/js/fq-helper.js?v=20261223-4"></script>
+  <script src="/reviews-config.js?v=20261223-3" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" defer></script>
+  <script src="/assets/js/fq-coin.js?v=2" defer></script>
+  <script src="/assets/js/fq-helper.js?v=20261229-5" defer></script>
 </body>
 </html>

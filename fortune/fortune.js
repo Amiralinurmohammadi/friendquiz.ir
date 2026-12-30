@@ -25,7 +25,7 @@
   const LOCALES = { fa: "fa-IR", en: "en-US", de: "de-DE", es: "es-ES" };
   const COPY = {
     fa: {
-      title:"فال دوستی شب یلدا", subtitle:"در بلندترین شب سال، یک پیام روشن برای دوستی‌هایت دریافت کن.",
+      title:"فال دوستی شب یلدا", subtitle:"در بلندترین شب سال، یک پیام روشن برای دوستی‌هایت دریافت کن.", description:"۵۰ فال مثبت و پیام کوتاه برای دوستی در شب یلدا؛ این بخش هر سال فقط در بازهٔ زمانی مشخص به وقت تهران فعال است.",
       back:"بازگشت به FriendQuiz", languageLabel:"زبان", season:"ویژه شب یلدا",
       panelTitle:"کتاب فال دوستی", instruction:"در شب یلدا، از ساعت ۱۶ تا ۸ صبح به وقت تهران، فقط یک بار روی کتاب یا دکمه زیر بزن.",
       bookInside:"یک پیام خوب در انتظار توست", bookTitle:"فال دوستی", yalda:"شب یلدا",
@@ -51,7 +51,7 @@
       tapBook:"برای دریافت تنها فال امسال، یک بار کتاب را باز کن."
     },
     en: {
-      title:"Yalda Friendship Fortune", subtitle:"On the longest night of the year, receive a bright message for your friendships.",
+      title:"Yalda Friendship Fortune", subtitle:"On the longest night of the year, receive a bright message for your friendships.", description:"Explore 50 positive friendship messages for Yalda Night. The seasonal feature is available during a limited Tehran-time window each year.",
       back:"Back to FriendQuiz", languageLabel:"Language", season:"Yalda special",
       panelTitle:"The Friendship Fortune Book", instruction:"On Yalda Night, from 16:00 to 08:00 Tehran time, tap the book or button once. You can receive one fortune per Yalda night.",
       bookInside:"A kind message is waiting for you", bookTitle:"Friendship Fortune", yalda:"Yalda Night",
@@ -77,7 +77,7 @@
       tapBook:"Open the book once to receive your only fortune this year."
     },
     de: {
-      title:"Freundschaftsorakel zur Yalda-Nacht", subtitle:"Erhalte in der längsten Nacht des Jahres eine positive Botschaft für deine Freundschaften.",
+      title:"Freundschaftsorakel zur Yalda-Nacht", subtitle:"Erhalte in der längsten Nacht des Jahres eine positive Botschaft für deine Freundschaften.", description:"Entdecke 50 positive Freundschaftsbotschaften zur Yalda-Nacht. Das saisonale Angebot ist jedes Jahr nur in einem begrenzten Zeitraum verfügbar.",
       back:"Zurück zu FriendQuiz", languageLabel:"Sprache", season:"Yalda-Special",
       panelTitle:"Das Buch der Freundschaft", instruction:"In der Yalda-Nacht, von 16:00 bis 08:00 Uhr Teheraner Zeit, kannst du einmal auf das Buch oder die Schaltfläche tippen.",
       bookInside:"Eine schöne Botschaft wartet auf dich", bookTitle:"Freundschaftsorakel", yalda:"Yalda-Nacht",
@@ -103,7 +103,7 @@
       tapBook:"Öffne das Buch einmal, um dein einziges Orakel für dieses Jahr zu erhalten."
     },
     es: {
-      title:"Fortuna de amistad de Yalda", subtitle:"En la noche más larga del año, recibe un mensaje positivo para tus amistades.",
+      title:"Fortuna de amistad de Yalda", subtitle:"En la noche más larga del año, recibe un mensaje positivo para tus amistades.", description:"Descubre 50 mensajes positivos sobre la amistad para la noche de Yalda. Esta función estacional solo está disponible durante un horario limitado.",
       back:"Volver a FriendQuiz", languageLabel:"Idioma", season:"Edición especial de Yalda",
       panelTitle:"El libro de la amistad", instruction:"En la noche de Yalda, de 16:00 a 08:00 (hora de Teherán), toca el libro o el botón una sola vez para recibir tu fortuna.",
       bookInside:"Hay un bonito mensaje esperándote", bookTitle:"Fortuna de amistad", yalda:"Noche de Yalda",
@@ -137,12 +137,20 @@
   let busy = false;
   let storageAvailable = true;
 
+  function fortunePath(value) {
+    return value === "fa" ? "/fortune/" : "/" + value + "/fortune/";
+  }
+
   function getInitialLocale() {
-    let query = new URLSearchParams(window.location.search).get("lang");
-    let saved = null;
-    try { saved = localStorage.getItem("friendQuizLang"); } catch (_) {}
-    const value = (query || saved || document.documentElement.lang || "fa").toLowerCase().slice(0, 2);
-    return LANGS.includes(value) ? value : "fa";
+    const route = /^\/(en|de|es)\/fortune\/?$/.exec(window.location.pathname);
+    if (route) return route[1];
+    const query = new URLSearchParams(window.location.search).get("lang");
+    const legacy = query ? query.toLowerCase().slice(0, 2) : "";
+    if (LANGS.includes(legacy) && legacy !== "fa") {
+      window.location.replace(fortunePath(legacy));
+      return legacy;
+    }
+    return "fa";
   }
 
   function tr(key) {
@@ -302,15 +310,18 @@
     });
     document.title=tr("title")+" | FriendQuiz";
     const description=document.querySelector('meta[name="description"]');
-    if(description)description.content=tr("subtitle");
+    if(description)description.content=tr("description");
     const backLink=root.querySelector('a[data-i18n="back"]');
     if(backLink)backLink.href=locale==="fa"?"/":"/"+locale+"/";
     const setMeta=(selector,value)=>{const node=document.querySelector(selector);if(node)node.setAttribute("content",value);};
     setMeta('meta[property="og:title"]',tr("title")+" | FriendQuiz");
-    setMeta('meta[property="og:description"]',tr("subtitle"));
+    setMeta('meta[property="og:description"]',tr("description"));
     setMeta('meta[name="twitter:title"]',tr("title")+" | FriendQuiz");
-    setMeta('meta[name="twitter:description"]',tr("subtitle"));
+    setMeta('meta[name="twitter:description"]',tr("description"));
     setMeta('meta[property="og:locale"]',({fa:"fa_IR",en:"en_US",de:"de_DE",es:"es_ES"})[locale]);
+    setMeta('meta[property="og:url"]',"https://friendquiz.ir"+fortunePath(locale));
+    const canonical=document.querySelector('link[rel="canonical"]');
+    if(canonical)canonical.href="https://friendquiz.ir"+fortunePath(locale);
     languageSelect.value=locale;
     try{localStorage.setItem("friendQuizLang",locale);}catch(_){}
     updateYearLabels();
@@ -321,7 +332,7 @@
   function fortuneMessage() {
     const text = fortuneTextEl.textContent;
     const year = fortuneRecord ? fortuneRecord.yalda_year : "";
-    return tr("shareCaption") + year + "\n\n" + text + "\n\nFriendQuiz · https://friendquiz.ir/fortune/";
+    return tr("shareCaption") + year + "\n\n" + text + "\n\nFriendQuiz · https://friendquiz.ir"+fortunePath(locale)+"";
   }
 
   function roundedRect(ctx, x, y, w, h, r) {
@@ -454,7 +465,11 @@
     });
   }
 
-  languageSelect.addEventListener("change", () => applyLocale(languageSelect.value));
+  languageSelect.addEventListener("change", () => {
+    const next=LANGS.includes(languageSelect.value)?languageSelect.value:"fa";
+    try{localStorage.setItem("friendQuizLang",next);}catch(_){}
+    window.location.assign(fortunePath(next));
+  });
   book.addEventListener("click", tapBook);
   tapButton.addEventListener("click", tapBook);
   copyButton.addEventListener("click", copyFortune);
@@ -463,7 +478,7 @@
 
 
   initTheme();
-  applyLocale(locale);
+  applyLocale(locale,false);
   try {
     const probe="fq-yalda-storage-check";
     localStorage.setItem(probe,"1");

@@ -1,5 +1,9 @@
 name: FriendQuiz quality checks
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -25,5 +29,11 @@ jobs:
         run: node --check assets/js/fq-helper.js
       - name: Validate FQ Coin browser JavaScript syntax
         run: node --check assets/js/fq-coin.js
+      - name: Validate all repository JavaScript files
+        shell: bash
+        run: |
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find . -type f \( -name '*.js' -o -name '*.mjs' \) -not -path './.git/*' -print0)
       - name: Run project quality checks
         run: node tests/quality-check.mjs

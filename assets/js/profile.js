@@ -703,15 +703,19 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     });
-    try {
-      const validUrl = new URL(String(CONFIG.supabaseUrl || ""));
-      const validKey = typeof CONFIG.supabaseAnonKey === "string" && CONFIG.supabaseAnonKey.trim().length > 20;
-      if (validUrl.protocol === "https:" && validKey && window.supabase && typeof window.supabase.createClient === "function") {
-        client = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
-          auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
-        });
-      }
-    } catch (_) { client = null; }
+    const createAuthClient = () => {
+      if (client) return true;
+      try {
+        const validUrl = new URL(String(CONFIG.supabaseUrl || ""));
+        const validKey = typeof CONFIG.supabaseAnonKey === "string" && CONFIG.supabaseAnonKey.trim().length > 20;
+        if (validUrl.protocol === "https:" && validKey && window.supabase && typeof window.supabase.createClient === "function") {
+          client = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
+            auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+          });
+        }
+      } catch (_) { client = null; }
+      return !!client;
+    };
 
     window.FriendQuizAuth = {
       getSession: async function () {
@@ -727,37 +731,98 @@
         detail: { session: session || null, user: session && session.user ? session.user : null }
       }));
     };
-
-    if (client) {
-      client.auth.onAuthStateChange((event, session) => {
-        activeUser = session && session.user ? session.user : null;
+    const handleAuthStateChange = (event, session) => {
+      activeUser = session && session.user ? session.user : null;
+      updateNav();
+      announceAuth(session);
+      const modal = byId("fqProfileModal");
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryPending = true;
+        if (modal && modal.hidden) openModal();
+        else showRecoveryPanel();
+        return;
+      }
+      if (modal && !modal.hidden) {
+        if (recoveryPending) showRecoveryPanel();
+        else if (activeUser) showAccountPanel(activeUser);
+        else if (event === "SIGNED_OUT") showAuthPanel();
+      }
+    };
+    const bindAuthClient = async () => {
+      if (!client) {
         updateNav();
-        announceAuth(session);
-        const modal = byId("fqProfileModal");
-        if (event === "PASSWORD_RECOVERY") {
-          recoveryPending = true;
-          if (modal && modal.hidden) openModal();
-          else showRecoveryPanel();
-          return;
-        }
-        if (modal && !modal.hidden) {
-          if (recoveryPending) showRecoveryPanel();
-          else if (activeUser) showAccountPanel(activeUser);
-          else if (event === "SIGNED_OUT") showAuthPanel();
-        }
+        announceAuth(null);
+        return;
+      }
+      const boundClient = client;
+      boundClient.auth.onAuthStateChange((event, session) => {
+        if (client !== boundClient) return;
+        handleAuthStateChange(event, session);
       });
-      client.auth.getSession().then(({ data }) => {
+      try {
+        const { data, error } = await boundClient.auth.getSession();
+        if (client !== boundClient) return;
+        if (error) throw error;
         activeUser = data && data.session ? data.session.user : null;
         updateNav();
         announceAuth(data && data.session ? data.session : null);
-      }).catch(() => {
+      } catch (_) {
+        if (client !== boundClient) return;
         updateNav();
         announceAuth(null);
-      });
-    } else {
-      updateNav();
-      announceAuth(null);
-    }
+      }
+    };
+
+    let authDisposePromise = Promise.resolve();
+    let authResumePromise = null;
+    let authResumeRequested = false;
+    const disposeAuthForInactivePage = () => {
+      if (!client || typeof client.auth.dispose !== "function") return;
+      const previousClient = client;
+      client = null;
+      authDisposePromise = Promise.resolve()
+        .then(() => previousClient.auth.dispose())
+        .catch((error) => {
+          console.warn("FriendQuiz Auth cleanup while page is inactive:", error);
+        });
+    };
+    const restoreAuthForActivePage = () => {
+      if (document.visibilityState !== "visible") {
+        authResumeRequested = true;
+        return;
+      }
+      if (client) return;
+      if (authResumePromise) {
+        authResumeRequested = true;
+        return;
+      }
+      authResumeRequested = false;
+      authResumePromise = authDisposePromise
+        .then(async () => {
+          if (client || document.visibilityState !== "visible") return;
+          if (!createAuthClient()) return;
+          await bindAuthClient();
+        })
+        .finally(() => {
+          authResumePromise = null;
+          const shouldResumeAgain = authResumeRequested &&
+            document.visibilityState === "visible" && !client;
+          authResumeRequested = false;
+          if (shouldResumeAgain) restoreAuthForActivePage();
+        });
+    };
+    const handleAuthPageVisibility = () => {
+      if (document.visibilityState === "hidden") disposeAuthForInactivePage();
+      else if (document.visibilityState === "visible") restoreAuthForActivePage();
+    };
+
+    createAuthClient();
+    bindAuthClient();
+    document.addEventListener("visibilitychange", handleAuthPageVisibility);
+    window.addEventListener("pagehide", disposeAuthForInactivePage);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted || document.visibilityState === "visible") restoreAuthForActivePage();
+    });
     new MutationObserver(() => applyCopy()).observe(document.documentElement, {
       attributes: true, attributeFilter: ["lang"]
     });

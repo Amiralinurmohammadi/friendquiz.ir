@@ -4,6 +4,7 @@ import { chromium } from "playwright";
 
 const locales = [
   {
+    signupCheck: "حساب ساخته شد. برای تکمیل ثبت‌نام، ایمیلت را بررسی و تأیید کن.", loginDone: "با موفقیت وارد شدی.",
     code: "fa", path: "/", forgot: "رمز عبور را فراموش کرده‌ای؟",
     requestTitle: "بازیابی رمز عبور",
     sent: "اگر حسابی با این ایمیل وجود داشته باشد، لینک بازیابی ارسال می‌شود.",
@@ -12,6 +13,7 @@ const locales = [
     updated: "رمز عبورت با موفقیت تغییر کرد."
   },
   {
+    signupCheck: "Account created. Check your email and confirm your address to finish signing up.", loginDone: "You are now signed in.",
     code: "en", path: "/en/", forgot: "Forgot your password?",
     requestTitle: "Reset your password",
     sent: "If an account exists for this address, a password reset email has been sent.",
@@ -20,6 +22,7 @@ const locales = [
     updated: "Your password has been updated."
   },
   {
+    signupCheck: "Konto erstellt. Bitte bestätige deine E-Mail-Adresse.", loginDone: "Du bist angemeldet.",
     code: "de", path: "/de/", forgot: "Passwort vergessen?",
     requestTitle: "Passwort zurücksetzen",
     sent: "Falls ein Konto mit dieser Adresse existiert, wurde eine E-Mail zum Zurücksetzen gesendet.",
@@ -28,6 +31,7 @@ const locales = [
     updated: "Dein Passwort wurde aktualisiert."
   },
   {
+    signupCheck: "Cuenta creada. Revisa tu correo y confirma la dirección para terminar.", loginDone: "Has iniciado sesión.",
     code: "es", path: "/es/", forgot: "¿Olvidaste tu contraseña?",
     requestTitle: "Restablecer contraseña",
     sent: "Si existe una cuenta con esta dirección, se ha enviado un correo para restablecer la contraseña.",
@@ -92,6 +96,16 @@ const mockSupabase = `(() => {
         for (const listener of listeners) listener("USER_UPDATED", session);
         return { data: { user }, error: null };
       },
+      async signUp(credentials) {
+        window.__fqMockAuth.signUpCalls.push(credentials);
+        return { data: { user, session: null }, error: null };
+      },
+      async signInWithPassword(credentials) {
+        window.__fqMockAuth.signInCalls.push(credentials);
+        currentSession = session;
+        for (const listener of listeners) listener("SIGNED_IN", session);
+        return { data: { user, session }, error: null };
+      },
       async signOut() {
         currentSession = null;
         for (const listener of listeners) listener("SIGNED_OUT", null);
@@ -109,6 +123,8 @@ const mockSupabase = `(() => {
   window.__fqMockAuth = {
     lastResetEmail: null,
     updatedPassword: null,
+    signUpCalls: [],
+    signInCalls: [],
     emitPasswordRecovery() {
       currentSession = session;
       for (const listener of listeners) listener("PASSWORD_RECOVERY", session);
@@ -138,27 +154,22 @@ try {
     await page.addInitScript(mockSupabase);
 
     const pageUrl = new URL(locale.path, baseUrl).toString();
-    const publishDeadline = Date.now() + 60000;
-    let response = null;
-    let latestProfileBundleFound = false;
-    while (Date.now() < publishDeadline) {
-      response = await page.goto(pageUrl, {
-        waitUntil: "domcontentloaded",
-        timeout: 60000
-      });
-      assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
-      const bundleSrc = await page.locator('script[src*="/assets/js/profile.js"]').getAttribute("src");
-      if (bundleSrc && bundleSrc.includes(expectedProfileScriptVersion)) {
-        latestProfileBundleFound = true;
-        break;
-      }
-      await page.waitForTimeout(3000);
-    }
-    assert.ok(latestProfileBundleFound,
-      locale.code + ": live page did not serve the expected cache-busted profile script (" + expectedProfileScriptVersion + ").");
+    const response = await page.goto(pageUrl, {
+      waitUntil: "domcontentloaded",
+      timeout: 60000
+    });
+    assert.ok(response && response.ok(), locale.code + ": homepage did not load.");
 
+    const languageGate = page.locator("#langGate.show");
+    if (await languageGate.count()) {
+      await page.locator('#langList .lang-btn[lang="' + locale.code + '"]').click();
+    }
     await page.locator("#profileBtn").waitFor({ state: "visible", timeout: 20000 });
     await page.locator("#profileBtn").click();
+    await page.locator('script[data-fq-profile-script]').waitFor({ state: "attached", timeout: 20000 });
+    const bundleSrc = await page.locator('script[data-fq-profile-script]').getAttribute("src");
+    assert.ok(bundleSrc && bundleSrc.includes(expectedProfileScriptVersion),
+      locale.code + ": profile script should be loaded on demand with expected cache-busted version (" + expectedProfileScriptVersion + ").");
     await page.locator("#fqProfileModal:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
     await page.locator("#fqAuthForm:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
 
@@ -207,6 +218,51 @@ try {
       testPassword,
       locale.code + ": new password should be sent to Supabase Auth only after validation."
     );
+
+    // Exercise signup validation and both Auth methods with this page's isolated mock.
+    await page.locator("#fqLogout").click();
+    await page.locator("#fqAuthForm:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#fqSignupTab").click();
+    await page.locator("#fqEmail").fill(testEmail);
+    await page.locator("#fqDisplayName").fill("Browser Test Player");
+    await page.locator("#fqPassword").fill(testPassword);
+    await page.locator("#fqConfirmPassword").fill(testPassword + "mismatch");
+    await page.locator("#fqAuthSubmit").click();
+    await page.waitForFunction(
+      (expected) => document.querySelector("#fqAuthStatus")?.textContent === expected,
+      locale.mismatch,
+      { timeout: 10000 }
+    );
+    assert.equal(await page.evaluate(() => window.__fqMockAuth.signUpCalls.length), 0,
+      locale.code + ": invalid signup must not call Supabase Auth.");
+
+    await page.locator("#fqConfirmPassword").fill(testPassword);
+    await page.locator("#fqAuthSubmit").click();
+    await page.waitForFunction(
+      (expected) => document.querySelector("#fqAuthStatus")?.textContent === expected,
+      locale.signupCheck,
+      { timeout: 10000 }
+    );
+    const signupRequest = await page.evaluate(() => window.__fqMockAuth.signUpCalls[0]);
+    assert.equal(signupRequest.email, testEmail, locale.code + ": signup should use the normalized email.");
+    assert.equal(signupRequest.password, testPassword, locale.code + ": signup should pass the validated password.");
+    assert.equal(signupRequest.options?.data?.display_name, "Browser Test Player",
+      locale.code + ": signup should send the selected display name as account metadata.");
+
+    await page.locator("#fqLoginTab").click();
+    await page.locator("#fqEmail").fill(testEmail);
+    await page.locator("#fqPassword").fill(testPassword);
+    await page.locator("#fqAuthSubmit").click();
+    await page.locator("#fqAccountPanel:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
+    await page.waitForFunction(
+      (expected) => document.querySelector("#fqAccountStatus")?.textContent === expected,
+      locale.loginDone,
+      { timeout: 10000 }
+    );
+    const loginRequest = await page.evaluate(() => window.__fqMockAuth.signInCalls[0]);
+    assert.equal(loginRequest.email, testEmail, locale.code + ": login should use the normalized email.");
+    assert.equal(loginRequest.password, testPassword, locale.code + ": login should use the entered password.");
+    console.log("PASS " + locale.code + ": signup validation, email signup request, login request and signed-in UI (mock Auth only).");
 
     const relevantErrors = pageErrors.filter((message) => /fqprofile|password|supabase/i.test(message));
     assert.deepEqual(relevantErrors, [], locale.code + ": profile recovery browser errors.");

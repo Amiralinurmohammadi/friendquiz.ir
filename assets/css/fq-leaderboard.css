@@ -174,3 +174,8 @@
   .leaderboard-refresh{font-size:10px;padding:6px 8px}
   .leaderboard-row{grid-template-columns:36px minmax(0,1fr) auto;padding:9px}
 }
+
+/* WCAG AA contrast for the public leaderboard link and asynchronous status messages. */
+.leaderboard-login{background:#741238;color:#fff}
+.leaderboard-status.error{color:#8e163f}
+:root[data-theme="dark"] .leaderboard-status.error{color:#ffd2e2}
