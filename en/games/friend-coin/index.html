@@ -137,12 +137,12 @@
 
         <div id="coinStage" class="coin-stage">
           <div class="orbit" aria-hidden="true"></div>
-          <button id="coinButton" class="coin-button" type="button" aria-label="FQ FRIEND COIN" data-i18n-aria="tapLabel">
-            <span class="coin-shell" aria-hidden="true">
-              <span class="coin-face"><span class="coin-monogram">FQ</span> <span class="coin-caption">FRIEND COIN</span></span>
+          <button id="coinButton" class="coin-button" type="button" aria-labelledby="coinMonogramLabel coinCaptionLabel" aria-describedby="coinTapHint">
+            <span class="coin-shell">
+              <span class="coin-face"><span class="coin-monogram" id="coinMonogramLabel">FQ</span> <span class="coin-caption" id="coinCaptionLabel">FRIEND COIN</span></span>
             </span>
           </button>
-          <span class="tap-hint" data-i18n="tapHint">Tap the coin to collect a coin</span>
+          <span class="tap-hint" id="coinTapHint" data-i18n="tapHint">Tap the coin to collect a coin</span>
         </div>
 
         <div class="milestone-card">
