@@ -547,6 +547,49 @@ try {
     }
   }
 
+  // Auxiliary stylesheets must not block first render; noscript keeps graceful fallback.
+  const auxiliaryStylePages = [
+    "index.html", "en/index.html", "de/index.html", "es/index.html",
+    "games/friend-coin/index.html", "en/games/friend-coin/index.html", "de/games/friend-coin/index.html", "es/games/friend-coin/index.html",
+    "fortune/index.html", "en/fortune/index.html", "de/fortune/index.html", "es/fortune/index.html",
+    "games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html",
+    "custom-quiz/index.html", "en/custom-quiz/index.html", "de/custom-quiz/index.html", "es/custom-quiz/index.html"
+  ];
+  for (const page of auxiliaryStylePages) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes('rel="preload" as="style"') || !html.includes("fq-helper.css")) {
+      errors.push(page + ": FQ Helper CSS should preload without blocking initial rendering.");
+    }
+    if (!html.includes("<noscript><link rel=" + '"stylesheet"' + ' href="/assets/css/fq-helper.css')) {
+      errors.push(page + ": FQ Helper CSS needs a no-JavaScript fallback.");
+    }
+  }
+  for (const page of ["index.html", "en/index.html", "de/index.html", "es/index.html"]) {
+    const html = await readFile(path.join(root, page), "utf8");
+    if (!html.includes('rel="preload" as="style"') || !html.includes("profile.css")) {
+      errors.push(page + ": profile stylesheet should not block first rendering.");
+    }
+  }
+
+  // Every Academy article exposes at least one source link, with clear disclosure on original game suggestions.
+  const academyLanguages = ["", "en/", "de/", "es/"];
+  const academySlugs = ["questions-to-know-friend", "friendship-games", "active-listening-friendship", "healthy-friendship"];
+  for (const prefix of academyLanguages) {
+    for (const slug of academySlugs) {
+      const page = prefix + "university/articles/" + slug + "/index.html";
+      const html = await readFile(path.join(root, page), "utf8");
+      if (!html.includes('id="sources-heading"') ||
+          !/href="https:\/\/www\.unicef\.org\/adolescentkit\//i.test(html) &&
+          !/href="https:\/\/www\.apa\.org\/topics\/friendship"/i.test(html) &&
+          !/href="https:\/\/greatergood\.berkeley\.edu\//i.test(html)) {
+        errors.push(page + ": Academy guide must disclose relevant external sources.");
+      }
+      if (slug === "friendship-games" && !/original|originale|تألیفی|تأليف/i.test(html)) {
+        errors.push(page + ": game activity suggestions should be identified as editorial suggestions.");
+      }
+    }
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";
