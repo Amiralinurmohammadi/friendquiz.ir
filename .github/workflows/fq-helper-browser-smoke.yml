@@ -118,14 +118,14 @@ jobs:
             }
 
             const deployedHelperScript = await page.locator('script[src*="/assets/js/fq-helper.js"]').getAttribute("src");
-            if (!deployedHelperScript || !deployedHelperScript.includes("v=20261223-4")) {
+            if (!deployedHelperScript || !deployedHelperScript.includes("v=20261229-5")) {
               throw new Error("The deployed homepage is not yet using the latest FQ Helper script version.");
             }
 
             const launcher = page.locator("#fq-helper-launcher");
             await launcher.waitFor({ state: "visible", timeout: 25000 });
             const label = await launcher.getAttribute("aria-label");
-            if (!label || !label.includes("FQ Helper")) {
+            if (!label || !label.includes("FQ CHAT") && label.includes("FQ Helper")) {
               throw new Error("FQ Helper launcher is visible but has no accessible label.");
             }
 
@@ -226,33 +226,41 @@ jobs:
               throw new Error("A late response repopulated chat history after the user cleared it.");
             }
 
-            // Responsive smoke test: launcher and chat panel must fit a narrow mobile viewport.
-            const mobile = await browser.newPage({
-              viewport: { width: 390, height: 844 },
-              isMobile: true,
-              hasTouch: true,
-              locale: "fa-IR"
-            });
-            try {
-              const mobileResponse = await mobile.goto("https://friendquiz.ir/?fq-mobile-check=" + Date.now(), {
-                waitUntil: "domcontentloaded",
-                timeout: 60000
+            // Responsive smoke test at four widths, including narrow phones.
+            for (const width of [320, 360, 390, 430]) {
+              const mobile = await browser.newPage({
+                viewport: { width, height: 844 },
+                isMobile: true,
+                hasTouch: true,
+                locale: "fa-IR"
               });
-              if (!mobileResponse || !mobileResponse.ok()) {
-                throw new Error("FriendQuiz mobile homepage did not return HTTP success.");
+              try {
+                const mobileResponse = await mobile.goto("https://friendquiz.ir/?fq-mobile-check=" + width + "-" + Date.now(), {
+                  waitUntil: "domcontentloaded",
+                  timeout: 60000
+                });
+                if (!mobileResponse || !mobileResponse.ok()) {
+                  throw new Error("FriendQuiz mobile homepage did not return HTTP success at " + width + "px.");
+                }
+                const mobileLauncher = mobile.locator("#fq-helper-launcher");
+                await mobileLauncher.waitFor({ state: "visible", timeout: 25000 });
+                const launcherBounds = await mobileLauncher.boundingBox();
+                const launcherLabel = await mobileLauncher.getAttribute("aria-label");
+                if (!launcherBounds || launcherBounds.x < 0 || launcherBounds.x + launcherBounds.width > width ||
+                    !launcherLabel || !launcherLabel.includes("FQ CHAT")) {
+                  throw new Error("FQ Helper launcher is outside the viewport or lacks its visible-name label at " + width + "px.");
+                }
+                await mobileLauncher.click();
+                const mobilePanel = mobile.locator("#fq-helper-panel.fq-open");
+                await mobilePanel.waitFor({ state: "visible", timeout: 10000 });
+                const panelBounds = await mobilePanel.boundingBox();
+                if (!panelBounds || panelBounds.x < 0 || panelBounds.x + panelBounds.width > width) {
+                  throw new Error("FQ Helper chat panel overflows the " + width + "px mobile viewport.");
+                }
+                console.log("Mobile FQ Helper: launcher and chat panel fit a " + width + "px viewport.");
+              } finally {
+                await mobile.close();
               }
-              const mobileLauncher = mobile.locator("#fq-helper-launcher");
-              await mobileLauncher.waitFor({ state: "visible", timeout: 25000 });
-              await mobileLauncher.click();
-              const mobilePanel = mobile.locator("#fq-helper-panel.fq-open");
-              await mobilePanel.waitFor({ state: "visible", timeout: 10000 });
-              const panelBounds = await mobilePanel.boundingBox();
-              if (!panelBounds || panelBounds.x < 0 || panelBounds.x + panelBounds.width > 390) {
-                throw new Error("FQ Helper chat panel overflows the mobile viewport.");
-              }
-              console.log("Mobile FQ Helper: launcher and chat panel fit a 390px viewport.");
-            } finally {
-              await mobile.close();
             }
 
             console.log("Live homepage: HTTP " + response.status());
