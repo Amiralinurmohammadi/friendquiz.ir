@@ -564,6 +564,8 @@ try {
     const reviewPage = freshReview.reviewPage;
     await reviewPage.locator("#reviewLoginBtn").click();
     await reviewPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    await reviewPage.locator("#fqProfileModal .fq-profile-close").click();
+    await reviewPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
     await reviewPage.waitForFunction(() =>
       document.querySelector("#reviewSubmit")?.disabled === false &&
       window.__fqReviewAuthListener !== undefined, null, { timeout: 10000 });
@@ -594,8 +596,10 @@ try {
 
     const priorReview = await openReviewTestPage(true);
     await priorReview.reviewPage.locator("#reviewLoginBtn").click();
+    await priorReview.reviewPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    await priorReview.reviewPage.locator("#fqProfileModal .fq-profile-close").click();
+    await priorReview.reviewPage.locator("#fqProfileModal[hidden]").waitFor({ state: "attached" });
     await priorReview.reviewPage.waitForFunction(() =>
-      !!window.FriendQuizAuth &&
       document.querySelector("#reviewSubmit")?.disabled === true &&
       document.querySelector("#reviewLoginBtn")?.hidden === true, null, { timeout: 15000 });
     if (priorReview.submittedReviews.length !== 0 ||
@@ -683,7 +687,7 @@ try {
         const severe = audit.violations.filter(item => item.impact === "critical" || item.impact === "serious");
         if (severe.length) {
           throw new Error(language + " " + theme + " axe WCAG violations: " +
-            JSON.stringify(severe.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.slice(0, 3).map(node => node.target) }))));
+            JSON.stringify(severe.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.slice(0, 3).map(node => ({ target: node.target, summary: node.failureSummary })) }))));
         }
       }
     }
