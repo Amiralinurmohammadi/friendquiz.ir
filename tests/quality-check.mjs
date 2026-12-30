@@ -623,6 +623,16 @@ try {
     ]) {
       if (!html.includes(marker)) errors.push(page + ": lazy profile loader is missing " + marker + ".");
     }
+    if (!html.includes('Array.from(document.querySelectorAll(selector))') ||
+        !html.includes('(kind === "style" ? node.href : node.src) === absoluteSource') ||
+        !html.includes('existing.dataset.fqLoaded === "true"')) {
+      errors.push(page + ": lazy asset loader must distinguish SDK and profile.js by exact URL and remember completed loads.");
+    }
+    if (!html.includes('rel="preload" as="style" href="/assets/css/daily-activities.css"') ||
+        !html.includes('<noscript><link rel="stylesheet" href="/assets/css/daily-activities.css">') ||
+        html.includes('<link rel="stylesheet" href="/assets/css/daily-activities.css">')) {
+      errors.push(page + ": daily activity CSS should preload without blocking and retain a no-JavaScript fallback.");
+    }
     if (html.includes('rel="stylesheet" href="/assets/css/quiz-mode.css')) {
       errors.push(page + ": quiz-only CSS should not block the normal homepage render.");
     }
