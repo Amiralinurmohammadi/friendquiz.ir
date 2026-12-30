@@ -517,6 +517,99 @@ try {
   }
 
   try {
+    async function openReviewTestPage(alreadyReviewed) {
+      const reviewPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      const submittedReviews = [];
+      const reviewRequests = [];
+      await reviewPage.route("**/*", (route) => {
+        const url = new URL(route.request().url());
+        if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+        if (url.hostname.endsWith(".supabase.co")) {
+          const method = route.request().method();
+          reviewRequests.push({ method, path: url.pathname });
+          if (method === "GET" && url.pathname === "/rest/v1/friendquiz_reviews") {
+            return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+          }
+          if (method === "POST" && url.pathname === "/rest/v1/rpc/has_friendquiz_review") {
+            return route.fulfill({ status: 200, contentType: "application/json", body: alreadyReviewed ? "true" : "false" });
+          }
+          if (method === "POST" && url.pathname === "/rest/v1/friendquiz_reviews") {
+            submittedReviews.push(route.request().postDataJSON());
+            return route.fulfill({ status: 201, contentType: "application/json", body: "[]" });
+          }
+          return route.abort();
+        }
+        if (url.hostname === "cdn.jsdelivr.net" && url.pathname.startsWith("/npm/@supabase/supabase-js@2")) {
+          return route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function (callback) { window.__fqReviewAuthListener = callback; return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: { access_token: 'mock-access-token', user: { id: '00000000-0000-4000-8000-000000000456', email: 'review-test@example.invalid', user_metadata: { display_name: 'Review Test' } } }, error: null }); } } }; } };"
+          });
+        }
+        return route.abort();
+      });
+      await reviewPage.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
+      const gate = reviewPage.locator("#langGate.show");
+      if (await gate.count()) await reviewPage.locator('#langList .lang-btn[lang="en"]').click();
+      await reviewPage.evaluate(() => {
+        const section = document.querySelector("#user-reviews");
+        const top = window.scrollY + section.getBoundingClientRect().top - window.innerHeight + 80;
+        window.scrollTo(0, Math.max(0, top));
+      });
+      await reviewPage.locator("#reviewLoginBtn:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
+      return { reviewPage, submittedReviews, reviewRequests };
+    }
+
+    const freshReview = await openReviewTestPage(false);
+    const reviewPage = freshReview.reviewPage;
+    await reviewPage.locator("#reviewLoginBtn").click();
+    await reviewPage.waitForFunction(() => !!window.FriendQuizAuth, null, { timeout: 15000 });
+    await reviewPage.waitForFunction(() =>
+      document.querySelector("#reviewSubmit")?.disabled === false &&
+      window.__fqReviewAuthListener !== undefined, null, { timeout: 10000 });
+    await reviewPage.locator("#reviewName").fill("Browser Test");
+    await reviewPage.locator("#reviewComment").fill("A useful and friendly experience for our group of friends.");
+    await reviewPage.locator('#reviewRating [data-rating="4"]').click();
+    await reviewPage.locator("#reviewSubmit").click();
+    await reviewPage.waitForFunction(() =>
+      document.querySelector("#reviewSubmit")?.disabled === true &&
+      document.querySelector("#reviewStatus")?.classList.contains("success"), null, { timeout: 10000 });
+    if (freshReview.submittedReviews.length !== 1) {
+      throw new Error("A signed-in test user should submit exactly one pending review.");
+    }
+    const submitted = freshReview.submittedReviews[0];
+    if (submitted.user_id !== "00000000-0000-4000-8000-000000000456" ||
+        submitted.name !== "Browser Test" ||
+        submitted.rating !== 4 ||
+        submitted.status !== undefined && submitted.status !== "pending") {
+      throw new Error("Review payload did not contain the expected account-bound fields: " + JSON.stringify(submitted));
+    }
+    await reviewPage.locator("#reviewForm").evaluate(form => form.requestSubmit());
+    await reviewPage.waitForFunction(() =>
+      document.querySelector("#reviewStatus")?.classList.contains("success"), null, { timeout: 5000 });
+    if (freshReview.submittedReviews.length !== 1) {
+      throw new Error("A second submit attempt must not send another review.");
+    }
+    console.log("PASS: mock signed-in account submits one pending review; subsequent submit is locally blocked.");
+
+    const priorReview = await openReviewTestPage(true);
+    await priorReview.reviewPage.locator("#reviewLoginBtn").click();
+    await priorReview.reviewPage.waitForFunction(() =>
+      !!window.FriendQuizAuth &&
+      document.querySelector("#reviewSubmit")?.disabled === true &&
+      document.querySelector("#reviewLoginBtn")?.hidden === true, null, { timeout: 15000 });
+    if (priorReview.submittedReviews.length !== 0 ||
+        !priorReview.reviewRequests.some(request => request.path === "/rest/v1/rpc/has_friendquiz_review")) {
+      throw new Error("An account with an existing review must be locked before any new insert.");
+    }
+    console.log("PASS: a mock account with an existing review is locked and cannot submit again.");
+    await reviewPage.close();
+    await priorReview.reviewPage.close();
+  } catch (error) {
+    record("Review submission and duplicate prevention with isolated mock", error);
+  }
+
+  try {
     const contrastForCurrentPage = async () => page.evaluate(() => {
       function rgb(value) {
         const match = value.match(/[0-9.]+/g);
