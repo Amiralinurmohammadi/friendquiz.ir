@@ -72,6 +72,44 @@ try {
   }
 
   try {
+    await page.goto(baseUrl + "/fortune/", { waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "fa") throw new Error("Persian fortune route must declare fa.");
+    const fortuneCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    if (fortuneCanonical !== "https://friendquiz.ir/fortune/") throw new Error("Persian fortune canonical is incorrect.");
+    await page.locator("#fq-language").selectOption("en");
+    await page.waitForURL(/\/en\/fortune\/$/);
+    if (await page.locator("html").getAttribute("lang") !== "en" ||
+        await page.locator('link[rel="canonical"]').getAttribute("href") !== "https://friendquiz.ir/en/fortune/") {
+      throw new Error("English fortune route or canonical is incorrect.");
+    }
+    await page.goto(baseUrl + "/de/fortune/", { waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "de") throw new Error("German fortune route did not override stored language.");
+    const fortuneAlternates = await page.locator('link[rel="alternate"][hreflang]').count();
+    if (fortuneAlternates !== 5) throw new Error("Fortune pages must expose four language alternates and x-default.");
+    console.log("PASS: Yalda Fortune has independent, canonical locale routes with reciprocal hreflang.");
+  } catch (error) {
+    record("Yalda Fortune localized routes", error);
+  }
+
+  try {
+    await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "fa") throw new Error("Persian Snakes & Ladders route must declare fa.");
+    await page.locator("#language").selectOption("de");
+    await page.waitForURL(/\/de\/games\/snakes-and-ladders\/$/);
+    if (await page.locator("html").getAttribute("lang") !== "de" ||
+        await page.locator('link[rel="canonical"]').getAttribute("href") !== "https://friendquiz.ir/de/games/snakes-and-ladders/") {
+      throw new Error("German Snakes & Ladders route or canonical is incorrect.");
+    }
+    await page.goto(baseUrl + "/es/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
+    if (await page.locator("html").getAttribute("lang") !== "es") throw new Error("Spanish Snakes & Ladders route must override saved language.");
+    const gameAlternates = await page.locator('link[rel="alternate"][hreflang]').count();
+    if (gameAlternates !== 5) throw new Error("Snakes & Ladders pages must expose four language alternates and x-default.");
+    console.log("PASS: Snakes & Ladders has independent, canonical locale routes with reciprocal hreflang.");
+  } catch (error) {
+    record("Snakes & Ladders localized routes", error);
+  }
+
+  try {
     await page.goto(baseUrl + "/games/snakes-and-ladders/", { waitUntil: "domcontentloaded" });
     await page.locator("#setup").waitFor({ state: "visible" });
     await page.locator("#count").selectOption("2");

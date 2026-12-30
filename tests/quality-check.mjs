@@ -496,6 +496,30 @@ try {
     errors.push("Review API migration must not grant anonymous writes or authenticated updates/deletes.");
   }
 
+  // Independent locale routes must match their canonical, hreflang and HTML language.
+  for (const [prefix, paths] of [
+    ["fortune", ["fortune/index.html", "en/fortune/index.html", "de/fortune/index.html", "es/fortune/index.html"]],
+    ["snakes", ["games/snakes-and-ladders/index.html", "en/games/snakes-and-ladders/index.html", "de/games/snakes-and-ladders/index.html", "es/games/snakes-and-ladders/index.html"]]
+  ]) {
+    for (const [i, page] of paths.entries()) {
+      const html = await readFile(path.join(root, page), "utf8");
+      const locale = ["fa", "en", "de", "es"][i];
+      const route = prefix === "fortune"
+        ? (locale === "fa" ? "/fortune/" : "/" + locale + "/fortune/")
+        : (locale === "fa" ? "/games/snakes-and-ladders/" : "/" + locale + "/games/snakes-and-ladders/");
+      if (!html.includes('<html lang="' + locale + '"')) errors.push(page + ": HTML language must match its locale route.");
+      if (!html.includes('rel="canonical" href="https://friendquiz.ir' + route + '"')) errors.push(page + ": canonical URL must match its locale route.");
+      for (const alternate of ["fa", "en", "de", "es", "x-default"]) {
+        const altRoute = prefix === "fortune"
+          ? (alternate === "fa" || alternate === "x-default" ? "/fortune/" : "/" + alternate + "/fortune/")
+          : (alternate === "fa" || alternate === "x-default" ? "/games/snakes-and-ladders/" : "/" + alternate + "/games/snakes-and-ladders/");
+        if (!html.includes('hreflang="' + alternate + '" href="https://friendquiz.ir' + altRoute + '"')) {
+          errors.push(page + ": missing or incorrect hreflang " + alternate + ".");
+        }
+      }
+    }
+  }
+
   // Keep the approved Snakes & Ladders introduction intact.
   const snakes = await readFile(path.join(root, "games/snakes-and-ladders/index.html"), "utf8");
   const approvedSnakesCopy = "برای خانه‌های دلخواه چالش‌های دوستانه، داوطلبانه و بی‌خطر تعیین کن. بازیکنان می‌توانند هر چالش را انجام دهند یا رد کنند. با ۲ تا ۴ بازیکن یا هوش مصنوعی بازی کن.";

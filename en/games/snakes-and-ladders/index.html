@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173b2d">
-<title>Jungle Snakes & Ladders | FriendQuiz</title>
+<title>Jungle Snakes &amp; Ladders | FriendQuiz</title>
 <meta name="description" content="Play Jungle Snakes & Ladders on FriendQuiz with 2–4 players or AI. Add safe, optional challenges to make each game your own.">
 <link rel="canonical" href="https://friendquiz.ir/en/games/snakes-and-ladders/">
 <link rel="alternate" hreflang="fa" href="https://friendquiz.ir/games/snakes-and-ladders/">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FriendQuiz">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Jungle Snakes & Ladders | FriendQuiz">
+<meta property="og:title" content="Jungle Snakes &amp; Ladders | FriendQuiz">
 <meta property="og:description" content="Play Jungle Snakes & Ladders on FriendQuiz with 2–4 players or AI. Add safe, optional challenges to make each game your own.">
 <meta property="og:url" content="https://friendquiz.ir/en/games/snakes-and-ladders/">
 <meta property="og:image" content="https://friendquiz.ir/assets/friendquiz-og.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Jungle Snakes & Ladders | FriendQuiz">
+<meta name="twitter:title" content="Jungle Snakes &amp; Ladders | FriendQuiz">
 <meta name="twitter:description" content="Play Jungle Snakes & Ladders on FriendQuiz with 2–4 players or AI. Add safe, optional challenges to make each game your own.">
 <meta name="twitter:image" content="https://friendquiz.ir/assets/friendquiz-og.svg">
 <style>
@@ -338,14 +338,14 @@ function applyLanguage(next,persist=true){
  Object.entries(selectors).forEach(([sel,key])=>{const node=document.querySelector(sel);if(node)node.textContent=t(key)});
  $('status').textContent=t('turnStatus');$('hint').textContent=t('rollHint');$('roll').textContent=t('roll');$('sound').textContent=t(sound?'soundOn':'soundOff');
  $('dice').setAttribute('aria-label',t('roll'));$('board').setAttribute('aria-label',t('boardAria'));$('challengeSquare').setAttribute('aria-label',t('squareAria'));$('language').setAttribute('aria-label',t('lang'));$('challengeText').placeholder=t('challengePlaceholder');
- document.title=t('title')+' | FriendQuiz';const description=t('description');const meta=document.querySelector('meta[name=description]');if(meta)meta.content=description;const setMeta=(selector,value)=>{const node=document.querySelector(selector);if(node)node.setAttribute('content',value)};setMeta('meta[property="og:title"]',t('title')+' | FriendQuiz');setMeta('meta[property="og:description"]',description);setMeta('meta[name="twitter:title"]',t('title')+' | FriendQuiz');setMeta('meta[name="twitter:description"]',description);setMeta('meta[property="og:locale"]',({fa:'fa_IR',en:'en_US',de:'de_DE',es:'es_ES'})[language]);
+ document.title=t('title')+' | FriendQuiz';const description=t('description');const meta=document.querySelector('meta[name=description]');if(meta)meta.content=description;const setMeta=(selector,value)=>{const node=document.querySelector(selector);if(node)node.setAttribute('content',value)};const canonicalUrl='https://friendquiz.ir'+(language==='fa'?'':'/'+language)+'/games/snakes-and-ladders/';const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=canonicalUrl;setMeta('meta[property="og:title"]',t('title')+' | FriendQuiz');setMeta('meta[property="og:description"]',description);setMeta('meta[property="og:url"]',canonicalUrl);setMeta('meta[name="twitter:title"]',t('title')+' | FriendQuiz');setMeta('meta[name="twitter:description"]',description);setMeta('meta[property="og:locale"]',({fa:'fa_IR',en:'en_US',de:'de_DE',es:'es_ES'})[language]);const back=document.querySelector('.back');if(back)back.href=language==='fa'?'/':'/'+language+'/';
  if(persist){try{localStorage.setItem('friendQuizLang',language)}catch(_){}}
  $('log').replaceChildren();addLog('gameStart');
  drawBoard();populateChallengeSquares();renderChallengeList();update();$('sound').textContent=t(sound?'soundOn':'soundOff');
 }
-$('language').addEventListener('change',e=>applyLanguage(e.target.value,true));
+$('language').addEventListener('change',e=>{const next=Object.prototype.hasOwnProperty.call(COPY,e.target.value)?e.target.value:'fa';try{localStorage.setItem('friendQuizLang',next)}catch(_){};const target=(next==='fa'?'':'/'+next)+'/games/snakes-and-ladders/';window.location.assign(target)});
 drawBoard();populateChallengeSquares();renderChallengeList();showDie(1);startGame();$('setup').classList.remove('hidden');
-try{applyLanguage(localStorage.getItem('friendQuizLang')||'fa',false)}catch(_){applyLanguage('fa',false)}
+const routeLanguage=/^\/(en|de|es)\/games\/snakes-and-ladders\/?$/.exec(location.pathname);const initialLanguage=routeLanguage?routeLanguage[1]:'fa';applyLanguage(initialLanguage,false);
 })();
 </script>
   <script src="/reviews-config.js?v=20261223-3"></script>
