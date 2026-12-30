@@ -402,6 +402,7 @@ try {
 
   try {
     const requestsBeforeHomepage = mockedExternalRequests.length;
+    const supabaseRequestsBeforeHomepage = mockedSupabaseRequests.length;
     await page.goto(baseUrl + "/en/", { waitUntil: "domcontentloaded" });
     const languageGate = page.locator("#langGate.show");
     if (await languageGate.count()) {
@@ -410,12 +411,12 @@ try {
     if (await page.locator('script[data-fq-profile-script]').count() !== 0 ||
         await page.locator('link[data-fq-profile-style]').count() !== 0 ||
         mockedExternalRequests.length !== requestsBeforeHomepage ||
-        mockedSupabaseRequests.length !== 0) {
+        mockedSupabaseRequests.length !== supabaseRequestsBeforeHomepage) {
       throw new Error("The homepage must not fetch profile assets, Supabase SDK, or reviews before those sections are needed. " + JSON.stringify({
         profileScripts: await page.locator('script[data-fq-profile-script]').count(),
         profileStyles: await page.locator('link[data-fq-profile-style]').count(),
         sdkRequests: mockedExternalRequests.slice(requestsBeforeHomepage),
-        supabaseRequests: mockedSupabaseRequests
+        supabaseRequests: mockedSupabaseRequests.slice(supabaseRequestsBeforeHomepage)
       }));
     }
     const reviewResponsePromise = page.waitForResponse(response =>
@@ -423,8 +424,8 @@ try {
       response.request().method() === "GET", { timeout: 10000 });
     await page.locator("#user-reviews").scrollIntoViewIfNeeded();
     const reviewResponse = await reviewResponsePromise;
-    if (!reviewResponse.ok() || mockedSupabaseRequests.length !== 1 ||
-        mockedSupabaseRequests[0].method !== "GET") {
+    if (!reviewResponse.ok() || mockedSupabaseRequests.length !== supabaseRequestsBeforeHomepage + 1 ||
+        mockedSupabaseRequests[supabaseRequestsBeforeHomepage].method !== "GET") {
       throw new Error("Scrolling to the reviews section should trigger only one read-only approved-review request.");
     }
     await page.locator("#reviewList .review-empty").waitFor({ state: "visible" });
