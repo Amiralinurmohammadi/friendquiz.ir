@@ -17,7 +17,7 @@ try {
       return route.fulfill({
         status: 200,
         contentType: "application/javascript",
-        body: "window.supabase={createClient:function(){return{auth:{onAuthStateChange:function(){return {data:{subscription:{unsubscribe:function(){}}}}},getSession:function(){return Promise.resolve({data:{session:null},error:null})}}}}};"
+        body: "window.supabase = { createClient: function () { return { auth: { onAuthStateChange: function () { return { data: { subscription: { unsubscribe: function () {} } } }; }, getSession: function () { return Promise.resolve({ data: { session: null }, error: null }); } } }; } };"
       });
     }
     return route.abort();
