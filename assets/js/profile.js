@@ -703,15 +703,19 @@
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     });
-    try {
-      const validUrl = new URL(String(CONFIG.supabaseUrl || ""));
-      const validKey = typeof CONFIG.supabaseAnonKey === "string" && CONFIG.supabaseAnonKey.trim().length > 20;
-      if (validUrl.protocol === "https:" && validKey && window.supabase && typeof window.supabase.createClient === "function") {
-        client = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
-          auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
-        });
-      }
-    } catch (_) { client = null; }
+    const createAuthClient = () => {
+      if (client) return true;
+      try {
+        const validUrl = new URL(String(CONFIG.supabaseUrl || ""));
+        const validKey = typeof CONFIG.supabaseAnonKey === "string" && CONFIG.supabaseAnonKey.trim().length > 20;
+        if (validUrl.protocol === "https:" && validKey && window.supabase && typeof window.supabase.createClient === "function") {
+          client = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey, {
+            auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+          });
+        }
+      } catch (_) { client = null; }
+      return !!client;
+    };
 
     window.FriendQuizAuth = {
       getSession: async function () {
@@ -727,37 +731,69 @@
         detail: { session: session || null, user: session && session.user ? session.user : null }
       }));
     };
-
-    if (client) {
-      client.auth.onAuthStateChange((event, session) => {
-        activeUser = session && session.user ? session.user : null;
+    const handleAuthStateChange = (event, session) => {
+      activeUser = session && session.user ? session.user : null;
+      updateNav();
+      announceAuth(session);
+      const modal = byId("fqProfileModal");
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryPending = true;
+        if (modal && modal.hidden) openModal();
+        else showRecoveryPanel();
+        return;
+      }
+      if (modal && !modal.hidden) {
+        if (recoveryPending) showRecoveryPanel();
+        else if (activeUser) showAccountPanel(activeUser);
+        else if (event === "SIGNED_OUT") showAuthPanel();
+      }
+    };
+    const bindAuthClient = async () => {
+      if (!client) {
         updateNav();
-        announceAuth(session);
-        const modal = byId("fqProfileModal");
-        if (event === "PASSWORD_RECOVERY") {
-          recoveryPending = true;
-          if (modal && modal.hidden) openModal();
-          else showRecoveryPanel();
-          return;
-        }
-        if (modal && !modal.hidden) {
-          if (recoveryPending) showRecoveryPanel();
-          else if (activeUser) showAccountPanel(activeUser);
-          else if (event === "SIGNED_OUT") showAuthPanel();
-        }
-      });
-      client.auth.getSession().then(({ data }) => {
+        announceAuth(null);
+        return;
+      }
+      client.auth.onAuthStateChange(handleAuthStateChange);
+      try {
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
         activeUser = data && data.session ? data.session.user : null;
         updateNav();
         announceAuth(data && data.session ? data.session : null);
-      }).catch(() => {
+      } catch (_) {
         updateNav();
         announceAuth(null);
-      });
-    } else {
-      updateNav();
-      announceAuth(null);
-    }
+      }
+    };
+
+    let authDisposePromise = Promise.resolve();
+    let authResumePromise = null;
+    const disposeAuthForBackForwardCache = (event) => {
+      if (!event.persisted || !client || typeof client.auth.dispose !== "function") return;
+      const previousClient = client;
+      client = null;
+      authDisposePromise = Promise.resolve()
+        .then(() => previousClient.auth.dispose())
+        .catch((error) => {
+          console.warn("FriendQuiz Auth cleanup before BFCache:", error);
+        });
+    };
+    const restoreAuthAfterBackForwardCache = (event) => {
+      if (!event.persisted || client || authResumePromise) return;
+      authResumePromise = authDisposePromise
+        .then(async () => {
+          if (client) return;
+          createAuthClient();
+          await bindAuthClient();
+        })
+        .finally(() => { authResumePromise = null; });
+    };
+
+    createAuthClient();
+    bindAuthClient();
+    window.addEventListener("pagehide", disposeAuthForBackForwardCache);
+    window.addEventListener("pageshow", restoreAuthAfterBackForwardCache);
     new MutationObserver(() => applyCopy()).observe(document.documentElement, {
       attributes: true, attributeFilter: ["lang"]
     });
